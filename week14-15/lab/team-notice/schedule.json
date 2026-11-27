@@ -1,0 +1,112 @@
+{
+  "title": "3B1B 팀 시청 일정",
+  "slack": {
+    "team_id": "T01GNAFL1MX",
+    "team_channel": "C0CLP9HGDCP",
+    "self_dm": "D0BRJ2ADQRG"
+  },
+  "days": [
+    {
+      "day": 1,
+      "date": "2026-11-27",
+      "scope": "DL1 신경망 · DL2 경사 하강법",
+      "media": [
+        {"label": "DL1", "url": "https://www.youtube.com/watch?v=wrguEHxk_EI", "title": "뉴럴네트워크라는걸 들어 보셨다면 보셔야 할 영상. - DL1"},
+        {"label": "DL2", "url": "https://www.youtube.com/watch?v=8861RzFOFs8", "title": "AI가 궁금하다면 봐야할 기초영상 경사하강법 - DL2"}
+      ],
+      "notice": {
+        "headline": "오늘 저녁: DL2 경사 하강법 (20분)",
+        "media": ["DL2"],
+        "lines": [
+          "[핵심 질문] : \"모델은 어떻게 개선될 수 있을까?\"",
+          "",
+          "우리 코드에서의 Gradient Descent : `param -= lr * grad`",
+          "이 한 줄에서 각각의 변수와 연산자가 무엇을 의미할까?"
+        ]
+      }
+    },
+    {
+      "day": 2,
+      "date": "2026-11-28",
+      "scope": "DL3 · DL4 역전파",
+      "media": [
+        {"label": "DL3", "url": "https://www.youtube.com/watch?v=tkH7KgLZc0E", "title": "백프로파게이션 (BackPropagation) 개념적으로 이해하기 (쉬움) - DL3"},
+        {"label": "DL4", "url": "https://www.youtube.com/watch?v=HKqdFQfXVhw", "title": "백프로파게이션 두번째 영상! 실제 계산은 어떻게 하는지 살펴보기 - DL4"}
+      ],
+      "notice": null
+    },
+    {
+      "day": 3,
+      "date": "2026-11-30",
+      "scope": "LLM 요약 · DL5 트랜스포머",
+      "media": [
+        {"label": "LLM 요약", "url": "https://www.youtube.com/watch?v=HnvitMTkXro", "title": "LLM 설명 (요약버전)"},
+        {"label": "DL5", "url": "https://www.youtube.com/watch?v=g38aoGttLhI", "title": "트랜스포머, ChatGPT가 트랜스포머로 만들어졌죠. - DL5"}
+      ],
+      "notice": null
+    },
+    {
+      "day": 4,
+      "date": "2026-12-01",
+      "scope": "mnist 발표·회고 · DL6 어텐션",
+      "media": [
+        {"label": "DL6", "url": "https://www.youtube.com/watch?v=_Z3rXeJahMs", "title": "그 이름도 유명한 어텐션, 이 영상만 보면 이해 완료! - DL6"}
+      ],
+      "notice": null
+    },
+    {
+      "day": 5,
+      "date": "2026-12-02",
+      "scope": "DL7 MLP",
+      "media": [
+        {"label": "DL7", "url": "https://www.youtube.com/watch?v=zHQLPJ8-9Qc", "title": "수많은 정보는 LLM 모델 속 어디에 저장되어있는걸까? | DL 7"}
+      ],
+      "notice": null
+    },
+    {
+      "day": 6,
+      "date": "2026-12-03",
+      "scope": "Tiktokenizer 실습",
+      "media": [
+        {"label": "Tiktokenizer", "url": "https://tiktokenizer.vercel.app/", "title": "Tiktokenizer"}
+      ],
+      "notice": null
+    },
+    {
+      "day": 7,
+      "date": "2026-12-04",
+      "scope": "cross-entropy 2부",
+      "media": [
+        {"label": "cross-entropy 2부", "url": "https://www.youtube.com/watch?v=GlYgs6v2YfU", "title": "What is cross-entropy, and why is it used in ML? | Compression & Intelligence, part 2"}
+      ],
+      "notice": null
+    },
+    {
+      "day": 8,
+      "date": "2026-12-05",
+      "scope": "Transformer Explainer",
+      "media": [
+        {"label": "Transformer Explainer", "url": "https://poloclub.github.io/transformer-explainer/", "title": "Transformer Explainer"}
+      ],
+      "notice": null
+    },
+    {
+      "day": 9,
+      "date": "2026-12-07",
+      "scope": "Karpathy 강연",
+      "media": [
+        {"label": "Karpathy 강연", "url": "https://www.youtube.com/watch?v=zjkBMFhNj_g", "title": "[1hr Talk] Intro to Large Language Models"}
+      ],
+      "notice": null
+    },
+    {
+      "day": 10,
+      "date": "2026-12-08",
+      "scope": "압축 3부 (선택)",
+      "media": [
+        {"label": "압축 3부", "url": "https://www.youtube.com/watch?v=qbsb9DpdZ6s", "title": "This algorithm changed how I think about compression | Compression & Intelligence, part 3"}
+      ],
+      "notice": null
+    }
+  ]
+}

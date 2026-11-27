@@ -165,6 +165,17 @@ globalThis.TN = {
     if (!ok) throw new Error(`table at section ${index} was not removed`);
   },
 
+  // New empty paragraph after the last section. The canvas ends with a
+  // quote line; the first Enter stays in the quote, the second leaves it.
+  async lineAtEnd() {
+    const n = (await TN.sections()).length;
+    await TN.caret(n - 1, 'end');
+    await page.keyboard.press('Enter');
+    await page.keyboard.press('Enter');
+    await page.keyboard.type('ENDSLOT');
+    await TN.clearMarker('ENDSLOT');
+  },
+
   async fold(headingText) {
     const idx = (await TN.sections()).findIndex((s) => s.level === '2' && s.text === headingText);
     if (idx < 0) throw new Error(`heading ${headingText} not found`);

@@ -8,7 +8,7 @@ here between steps, because only a real Ctrl+V converts Markdown and opens
 Slack's "Paste as" -> "Card view" menu.
 
 Commands:
-  canvas-init  [--target self|team] [--create]   summary + every Day up to today
+  canvas-init  [--target self|team] [--create]   every Day up to today, newest first, summary table last
   canvas-add   --day N [--target self|team]      one Day block above the newest Day
   notice       --day N [--target self|team] [--pin] [--yes]
   show         --day N                           print the notice and canvas text
@@ -227,13 +227,12 @@ def cmd_canvas(args, data):
             a.js(f"await TN.createBlank(); await TN.typeTitle({json.dumps(data['title'])}); console.log('ok');")
             today = dt.date.today()
             shown = [d for d in data["days"] if dt.date.fromisoformat(d["date"]) <= today]
-            set_clipboard(summary_markdown(data) + "\n" + "\n".join(day_markdown(d) for d in reversed(shown)))
+            set_clipboard("\n".join(day_markdown(d) for d in reversed(shown)) + "\n" + summary_markdown(data))
             a.js("await TN.paste(); console.log('ok');")
             check_summary(a)
             for d in shown:
                 add_cards(a, d)
-            a.js("await TN.fold('전체 일정'); console.log('ok');")
-            print(f"summary: folded; Days: {[d['day'] for d in shown]}")
+            print(f"Days: {[d['day'] for d in reversed(shown)]}; summary table at the bottom")
         else:
             if state != "exists":
                 sys.exit("this channel has no canvas; run canvas-init first")

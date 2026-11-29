@@ -27,7 +27,7 @@
     <figure class="diagram">
       <svg role="img" aria-labelledby="sgd-update-title sgd-update-desc" viewBox="0 0 400 410">
         <title id="sgd-update-title">SGD.update의 b2 갱신</title>
-        <desc id="sgd-update-desc">key가 b2일 때 params[&quot;b2&quot;] = [0, 0], grads[&quot;b2&quot;] = [0.231059, −0.231059], self.lr = 0.1. 갱신 뒤 params[&quot;b2&quot;] ≈ [−0.023106, 0.023106]. W1, b1, W2도 같은 줄로 갱신.</desc>
+        <desc id="sgd-update-desc">key가 b2일 때 params[&quot;b2&quot;] = [0, 0], grads[&quot;b2&quot;] = [0.114305, −0.114305], self.lr = 0.1. 갱신 뒤 params[&quot;b2&quot;] ≈ [−0.011430, 0.011430]. W1, b1, W2도 같은 줄로 갱신.</desc>
         <g font-family="var(--font-code)" font-size="14" fill="var(--ink)"><text x="12" y="24">params[key] -= self.lr * grads[key]</text><text x="388" y="24" font-size="12" font-weight="600" fill="var(--s3)" text-anchor="end">key = &quot;b2&quot;</text></g>
         <g stroke="var(--line)"><path d="M12 40 H388"/><path d="M12 334 H388"/></g>
         <g fill="none" stroke="var(--line)" stroke-width="1.5"><rect x="130" y="90" width="72" height="40"/><rect x="130" y="180" width="72" height="40"/><rect x="130" y="270" width="72" height="40"/></g>
@@ -35,8 +35,8 @@
         <g font-family="var(--font-code)" font-size="12.5" font-weight="600" fill="var(--ink)"><text x="12" y="66">params[&quot;b2&quot;]<tspan font-family="var(--font-body)" font-weight="400" fill="var(--muted)" font-size="11.5">  갱신 전</tspan></text><text x="12" y="156">grads[&quot;b2&quot;]<tspan font-family="var(--font-body)" font-weight="400" fill="var(--muted)" font-size="11.5">  Backward의 db2</tspan></text>
           <text x="12" y="246">params[&quot;b2&quot;] -= 0.1 * grads[&quot;b2&quot;]<tspan font-family="var(--font-body)" font-weight="400" fill="var(--muted)" font-size="11.5">  같은 배열을 바꿈</tspan></text></g>
         <g font-family="var(--font-body)" font-size="11" fill="var(--muted)"><text x="166" y="86" text-anchor="middle">클래스 0</text><text x="238" y="86" text-anchor="middle">클래스 1</text><text x="122" y="115" text-anchor="end">b2</text><text x="166" y="176" text-anchor="middle">클래스 0</text><text x="238" y="176" text-anchor="middle">클래스 1</text><text x="122" y="205" text-anchor="end">db2</text><text x="166" y="266" text-anchor="middle">클래스 0</text><text x="238" y="266" text-anchor="middle">클래스 1</text><text x="122" y="295" text-anchor="end">b2</text></g>
-        <g font-family="var(--font-code)" font-size="15" fill="var(--ink)" text-anchor="middle"><text x="166" y="116">0</text><text x="238" y="116">0</text><text x="166" y="206">0.231</text><text x="238" y="206">−0.231</text><text x="166" y="296">−0.023</text><text x="238" y="296">0.023</text></g>
-        <g font-family="var(--font-code)" font-size="13.5" fill="var(--ink)" xml:space="preserve"><text x="12" y="360"><tspan fill="var(--s3)" font-weight="600">b2[1]</tspan> = 0 − 0.1 × (−0.231059) ≈ <tspan fill="var(--s3)" font-weight="600">0.023106</tspan></text></g>
+        <g font-family="var(--font-code)" font-size="15" fill="var(--ink)" text-anchor="middle"><text x="166" y="116">0</text><text x="238" y="116">0</text><text x="166" y="206">0.114</text><text x="238" y="206">−0.114</text><text x="166" y="296">−0.011</text><text x="238" y="296">0.011</text></g>
+        <g font-family="var(--font-code)" font-size="13.5" fill="var(--ink)" xml:space="preserve"><text x="12" y="360"><tspan fill="var(--s3)" font-weight="600">b2[1]</tspan> = 0 − 0.1 × (−0.114305) ≈ <tspan fill="var(--s3)" font-weight="600">0.011430</tspan></text></g>
         <g font-family="var(--font-code)" font-size="11" fill="var(--muted)" text-anchor="middle"><text x="81" y="376">params</text><text x="121" y="376">lr</text><text x="202" y="376">grads</text></g>
         <g font-family="var(--font-body)" font-size="11.5" fill="var(--muted)"><text x="12" y="396">for key in params: W1, b1, W2도 같은 줄로 갱신.</text></g>
       </svg>
@@ -53,14 +53,14 @@
 
   <section class="chapter" aria-labelledby="next-title">
     <h2 id="next-title">3. 다음 Forward가 바뀐 값을 읽는 자리</h2>
-    <p>비교를 위해 Update 전후에 같은 샘플 B <code>[1, 2]</code>를 다시 입력. 실제 다음 batch는 다른 이미지를 포함할 수 있어도 바뀐 배열을 읽는 방식은 같음.</p>
-    <p class="lead">같은 B의 클래스 1 logit: <code>1 → <samp data-trace="updated-logit">0.8323</samp></code> (근삿값).</p>
+    <p>비교를 위해 Update 전후에 같은 이미지 샘플 B <code>[1, 2]</code>를 다시 입력. 실제 다음 batch는 다른 이미지를 포함할 수 있어도 바뀐 배열을 읽는 방식은 같음.</p>
+    <p class="lead">같은 B의 클래스 1 logit: <code>1 → <samp data-trace="updated-logit">0.8860</samp></code> (근삿값).</p>
     <table>
       <thead><tr><th scope="col">같은 계산의 입력</th><th scope="col">Update 전</th><th scope="col">Update 후</th></tr></thead>
       <tbody>
-        <tr><th scope="row"><code>h[1, 1]</code></th><td><code>1</code></td><td><samp data-trace="updated-h">0.780682</samp></td></tr>
-        <tr><th scope="row"><code>W2[1, 1]</code></th><td><code>1</code></td><td><samp data-trace="updated-w">1.036553</samp></td></tr>
-        <tr><th scope="row"><code>b2[1]</code></th><td><code>0</code></td><td><samp data-trace="updated-b">0.023106</samp></td></tr>
+        <tr><th scope="row"><code>h[1, 1]</code></th><td><code>1</code></td><td><samp data-trace="updated-h">0.853788</samp></td></tr>
+        <tr><th scope="row"><code>W2[1, 1]</code></th><td><code>1</code></td><td><samp data-trace="updated-w">1.024369</samp></td></tr>
+        <tr><th scope="row"><code>b2[1]</code></th><td><code>0</code></td><td><samp data-trace="updated-b">0.011430</samp></td></tr>
       </tbody>
     </table>
     <p>Update 뒤에도 B의 <code>h[1, 0]</code>은 0. 따라서 클래스 1 점수에는 <code>h[1, 1] × W2[1, 1] + b2[1]</code>만 남음. <code>b2[1]</code>은 늘었지만 첫 Affine도 바뀌어 activation이 작아진 결과. 정답 확률은 이 점수 하나가 아니라 같은 행의 클래스 0 점수와의 차이로 결정.</p>
@@ -86,10 +86,10 @@
         <span class="k">for</span> x_batch, y_batch <span class="k">in</span> iterate_minibatches(
             x_train, y_train, batch_size, rng=rng
         ):
-            logits = model.forward(x_batch, train=<span class="k">True</span>)
-            loss = criterion.forward(logits, y_batch)
-            model.backward(criterion.backward())
-            optimizer.update(model.params, model.grads)
+            <mark>logits = model.forward(x_batch, train=<span class="k">True</span>)</mark>
+            <mark>loss = criterion.forward(logits, y_batch)</mark>
+            <mark>model.backward(criterion.backward())</mark>
+            <mark>optimizer.update(model.params, model.grads)</mark>
             batch_losses.append(loss)
         epoch_loss = float(np.mean(batch_losses))
         loss_history.append(epoch_loss)
@@ -98,17 +98,18 @@
             print(<span class="s">f&quot;epoch {epoch + 1:3d}/{epochs}  loss {epoch_loss:.4f}  ({elapsed:.1f}s)&quot;</span>)
     <span class="k">return</span> loss_history</code></pre>
     </figure>
+    <p>강조한 네 줄이 TODO 1–4. 반복, 기록, 출력은 템플릿이 제공.</p>
     <figure class="diagram">
       <svg role="img" aria-labelledby="train-batch-title train-batch-desc" viewBox="0 0 400 378">
         <title id="train-batch-title">train()에서 한 batch가 지나는 값</title>
-        <desc id="train-batch-desc">x_batch는 A와 B 두 샘플, y_batch = [0, 1]. model.forward의 logits = [[1, 0], [2, 1]]. criterion.forward의 loss ≈ 0.813262. model.backward 뒤 model.grads[&quot;b2&quot;] ≈ [0.231059, −0.231059]. optimizer.update 뒤 model.params[&quot;b2&quot;] ≈ [−0.023106, 0.023106]. batch가 하나여서 epoch_loss와 loss_history도 0.813262.</desc>
+        <desc id="train-batch-desc">x_batch는 이미지 샘플 A, B, C 세 개, y_batch = [0, 1, 0]. model.forward의 logits = [[1, 0], [2, 1], [2, 0]]. criterion.forward의 loss ≈ 0.584484. model.backward 뒤 model.grads[&quot;b2&quot;] ≈ [0.114305, −0.114305]. optimizer.update 뒤 model.params[&quot;b2&quot;] ≈ [−0.011430, 0.011430]. batch가 하나여서 epoch_loss와 loss_history도 0.584484.</desc>
         <g font-family="var(--font-code)" font-size="14" fill="var(--ink)"><text x="12" y="24">for x_batch, y_batch in ...</text><text x="388" y="24" font-size="12" font-weight="600" fill="var(--s3)" text-anchor="end">batch 1개</text></g>
         <path d="M12 40 H388" stroke="var(--line)"/>
         <g font-family="var(--font-code)" font-size="12.5" font-weight="600" fill="var(--ink)"><text x="12" y="66">logits = model.forward(x_batch, train=True)</text><text x="12" y="112">loss = criterion.forward(logits, y_batch)</text><text x="12" y="158">model.backward(criterion.backward())</text><text x="12" y="204">optimizer.update(model.params, model.grads)</text><text x="12" y="250">batch_losses.append(loss)</text><text x="12" y="296">epoch_loss = float(np.mean(batch_losses))</text><text x="12" y="342">return loss_history</text></g>
         <g font-family="var(--font-body)" font-size="11" fill="var(--muted)" text-anchor="end"><text x="388" y="66">Forward</text><text x="388" y="112">Loss</text><text x="388" y="158">Backward</text><text x="388" y="204">Update</text></g>
-        <g font-family="var(--font-code)" font-size="12.5" fill="var(--s3)"><text x="28" y="86">→ [[1, 0], [2, 1]]</text><text x="28" y="132">→ 0.813262</text><text x="28" y="178">→ model.grads[&quot;b2&quot;] ≈ [0.231, −0.231]</text><text x="28" y="224">→ model.params[&quot;b2&quot;] ≈ [−0.023, 0.023]</text><text x="28" y="270">→ [0.813262]</text><text x="28" y="316">→ 0.813262</text><text x="28" y="362">→ [0.813262]</text></g>
+        <g font-family="var(--font-code)" font-size="12.5" fill="var(--s3)"><text x="28" y="86">→ [[1, 0], [2, 1], [2, 0]]</text><text x="28" y="132">→ 0.584484</text><text x="28" y="178">→ model.grads[&quot;b2&quot;] ≈ [0.114, −0.114]</text><text x="28" y="224">→ model.params[&quot;b2&quot;] ≈ [−0.011, 0.011]</text><text x="28" y="270">→ [0.584484]</text><text x="28" y="316">→ 0.584484</text><text x="28" y="362">→ [0.584484]</text></g>
       </svg>
-      <figcaption>같은 두 샘플 A, B를 batch 하나로 넣은 경우. 각 줄이 Forward, Loss, Backward, Update Note의 코드를 차례로 호출.</figcaption>
+      <figcaption>같은 이미지 샘플 A, B, C를 batch 하나로 넣은 경우. 각 줄이 Forward, Loss, Backward, Update Note의 코드를 차례로 호출.</figcaption>
     </figure>
   </section>
 

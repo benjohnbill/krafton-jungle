@@ -38,6 +38,7 @@ pre code, pre samp { padding: 0; background: transparent; font: inherit; }
 .win .mi { color: #8765aa; }
 .win .s { color: #5f7e00; }
 .win .c1 { color: #727478; }
+.win mark { background: #fff1c2; color: inherit; padding: 0 2px; margin: 0 -2px; border-radius: 2px; }
 @media (prefers-color-scheme: dark) {
   .win { background: #1a1820; color: #f7f7f8; }
   .win .source { color: #b4aebd; }
@@ -47,6 +48,7 @@ pre code, pre samp { padding: 0; background: transparent; font: inherit; }
   .win .mi { color: #efb78f; }
   .win .s { color: #8fef8f; }
   .win .c1 { color: #c7b6d8; }
+  .win mark { background: #3b3424; }
 }
 table { width: 100%; margin-top: 10px; border-collapse: collapse; border: 1px solid var(--line); font-size: .85rem; font-variant-numeric: tabular-nums; }
 caption { text-align: left; font-weight: 600; padding-bottom: 5px; }

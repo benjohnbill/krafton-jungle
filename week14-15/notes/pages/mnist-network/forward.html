@@ -16,13 +16,14 @@
   </header>
 
   <section class="chapter" id="affine1" aria-labelledby="affine1-title">
-    <h2 id="affine1-title">1. 첫 Affine: 두 입력에서 neuron 하나로</h2>
-    <p>손계산용 예제는 입력 두 개, hidden layer의 neuron 두 개, 클래스 두 개. 이후 Note에서도 샘플 A는 0행, B는 1행.</p>
+    <h2 id="affine1-title">1. 첫 Affine: 두 픽셀에서 neuron 하나로</h2>
+    <p>손계산용 예제: 이미지 샘플 세 개(A, B, C), 이미지 하나의 픽셀 두 개, hidden layer의 neuron 두 개, 클래스 두 개. 실제 MNIST 이미지 샘플은 픽셀 784개이고 픽셀 밝기는 0~1(<code>src/data.py</code>에서 ÷ 255). 여기서는 손계산을 위해 픽셀을 두 개로 줄이고 밝기도 작은 정수로 둠. 이미지 샘플만 세 개라서 shape에서 크기가 3인 축이 이미지 샘플 축. 이후 Note에서도 A는 0행, B는 1행, C는 2행.</p>
     <table>
-      <thead><tr><th scope="col">샘플</th><th scope="col">입력</th><th scope="col">정답 클래스</th></tr></thead>
+      <thead><tr><th scope="col">이미지 샘플</th><th scope="col">픽셀 밝기</th><th scope="col">정답 클래스</th></tr></thead>
       <tbody>
         <tr><th scope="row">A</th><td><code>[2, 1]</code></td><td><code>0</code></td></tr>
         <tr><th scope="row">B</th><td><code>[1, 2]</code></td><td><code>1</code></td></tr>
+        <tr><th scope="row">C</th><td><code>[3, 1]</code></td><td><code>0</code></td></tr>
       </tbody>
     </table>
     <figure class="win">
@@ -33,9 +34,9 @@
         <span class="k">return</span> x @ self.W + self.b</code></pre>
     </figure>
     <figure class="diagram">
-      <svg role="img" aria-labelledby="affine-forward-title affine-forward-desc" viewBox="0 0 400 500">
+      <svg role="img" aria-labelledby="affine-forward-title affine-forward-desc" viewBox="0 0 400 632">
         <title id="affine-forward-title">return x @ self.W + self.b에 들어가는 배열</title>
-        <desc id="affine-forward-desc">x는 샘플 A [2, 1]과 B [1, 2]를 행으로 담은 배열, self.W는 W1 = [[1, −1], [−1, 1]], self.b는 b1 = [0, 0]. b1은 A와 B 두 행에 같은 값으로 더해짐. 반환값 z = [[1, −1], [−1, 1]]. z[0, 1]은 A 행 [2, 1]과 W1의 neuron 1 열 [−1, 1]을 칸끼리 곱해 더하고 b1[1]을 더한 값, 2×(−1) + 1×1 + 0 = −1.</desc>
+        <desc id="affine-forward-desc">x는 이미지 샘플 A [2, 1], B [1, 2], C [3, 1]을 행으로 담은 배열, self.W는 W1 = [[1, −1], [−1, 1]], self.b는 b1 = [0, 0]. b1 한 줄을 B와 C 행에 복사해 세 행 모두에 더함. 반환값 z = [[1, −1], [−1, 1], [2, −2]]. z[0, 1]은 A 행 [2, 1]과 W1의 neuron 1 열 [−1, 1]을 칸끼리 곱해 더하고 b1[1]을 더한 값, 2×(−1) + 1×1 + 0 = −1.</desc>
         <g font-family="var(--font-code)">
           <text x="12" y="24" font-size="14" fill="var(--ink)">return x @ self.W + self.b</text>
           <text x="388" y="24" font-size="12" font-weight="600" fill="var(--s3)" text-anchor="end">TODO 2</text>
@@ -46,68 +47,74 @@
           <rect x="48" y="134" width="56" height="44"/><rect x="104" y="134" width="56" height="44"/>
           <rect x="232" y="90" width="56" height="44"/><rect x="288" y="90" width="56" height="44"/>
           <rect x="232" y="134" width="56" height="44"/><rect x="288" y="134" width="56" height="44"/>
-          <rect x="232" y="206" width="56" height="44"/><rect x="288" y="206" width="56" height="44"/>
-          <rect x="232" y="250" width="56" height="44" stroke-dasharray="5 4"/><rect x="288" y="250" width="56" height="44" stroke-dasharray="5 4"/>
-          <rect x="232" y="322" width="56" height="44"/><rect x="288" y="322" width="56" height="44"/>
-          <rect x="232" y="366" width="56" height="44"/><rect x="288" y="366" width="56" height="44"/>
+          <rect x="232" y="250" width="56" height="44"/><rect x="288" y="250" width="56" height="44"/>
+          <rect x="232" y="294" width="56" height="44" stroke-dasharray="5 4"/><rect x="288" y="294" width="56" height="44" stroke-dasharray="5 4"/>
+          <rect x="232" y="410" width="56" height="44"/><rect x="288" y="410" width="56" height="44"/>
+          <rect x="232" y="454" width="56" height="44"/><rect x="288" y="454" width="56" height="44"/>
+          <rect x="48" y="178" width="56" height="44"/><rect x="104" y="178" width="56" height="44"/>
+          <rect x="232" y="338" width="56" height="44" stroke-dasharray="5 4"/><rect x="288" y="338" width="56" height="44" stroke-dasharray="5 4"/>
+          <rect x="232" y="498" width="56" height="44"/><rect x="288" y="498" width="56" height="44"/>
         </g>
         <g fill="var(--s3-soft)" stroke="var(--s3)" stroke-width="2">
           <rect x="48" y="90" width="112" height="44"/>
           <rect x="288" y="90" width="56" height="88"/>
-          <rect x="288" y="206" width="56" height="44"/>
-          <rect x="288" y="322" width="56" height="44"/>
+          <rect x="288" y="250" width="56" height="44"/>
+          <rect x="288" y="410" width="56" height="44"/>
         </g>
         <g font-family="var(--font-code)" font-size="15" font-weight="600" fill="var(--ink)">
           <text x="104" y="64" text-anchor="middle">x</text>
           <text x="288" y="64" text-anchor="middle">self.W = W1</text>
-          <text x="176" y="236" text-anchor="end">self.b = b1</text>
-          <text x="176" y="352" text-anchor="end">반환값 = z</text>
+          <text x="176" y="280" text-anchor="end">self.b = b1</text>
+          <text x="176" y="440" text-anchor="end">반환값 = z</text>
         </g>
         <g font-family="var(--font-body)" font-size="11" fill="var(--muted)">
           <g text-anchor="middle">
-            <text x="76" y="82">입력 0</text><text x="132" y="82">입력 1</text>
+            <text x="76" y="82">픽셀 0</text><text x="132" y="82">픽셀 1</text>
             <text x="260" y="82">neuron 0</text><text x="316" y="82">neuron 1</text>
           </g>
-          <text x="40" y="117" text-anchor="end">A</text><text x="40" y="161" text-anchor="end">B</text>
-          <text x="352" y="117">입력 0</text><text x="352" y="161">입력 1</text>
-          <text x="352" y="233">A</text><text x="352" y="277">B</text>
-          <text x="352" y="349">A</text><text x="352" y="393">B</text>
-          <text x="176" y="256" text-anchor="end">점선: B 행에도 같은 값</text>
+          <text x="40" y="117" text-anchor="end">A</text><text x="40" y="161" text-anchor="end">B</text><text x="40" y="205" text-anchor="end">C</text>
+          <text x="352" y="117">픽셀 0</text><text x="352" y="161">픽셀 1</text>
+          <text x="352" y="277">실제 값</text><text x="352" y="321">B 복사</text><text x="352" y="365">C 복사</text>
+          <text x="352" y="437">A</text><text x="352" y="481">B</text><text x="352" y="525">C</text>
+          <text x="176" y="300" text-anchor="end">점선: B, C 행에 복사</text>
         </g>
         <g font-family="var(--font-code)" font-size="17" fill="var(--ink)" text-anchor="middle">
           <text x="76" y="118">2</text><text x="132" y="118">1</text>
           <text x="76" y="162">1</text><text x="132" y="162">2</text>
+          <text x="76" y="206">3</text><text x="132" y="206">1</text>
           <text x="260" y="118">1</text><text x="316" y="118">−1</text>
           <text x="260" y="162">−1</text><text x="316" y="162">1</text>
-          <text x="260" y="234">0</text><text x="316" y="234">0</text>
-          <text x="260" y="278" fill="var(--muted)">0</text><text x="316" y="278" fill="var(--muted)">0</text>
-          <text x="260" y="350">1</text><text x="316" y="350">−1</text>
-          <text x="260" y="394">−1</text><text x="316" y="394">1</text>
+          <text x="260" y="278">0</text><text x="316" y="278">0</text>
+          <text x="260" y="322" fill="var(--muted)">0</text><text x="316" y="322" fill="var(--muted)">0</text>
+          <text x="260" y="366" fill="var(--muted)">0</text><text x="316" y="366" fill="var(--muted)">0</text>
+          <text x="260" y="438">1</text><text x="316" y="438">−1</text>
+          <text x="260" y="482">−1</text><text x="316" y="482">1</text>
+          <text x="260" y="526">2</text><text x="316" y="526">−2</text>
           <text x="196" y="162" font-size="22">@</text>
-          <text x="196" y="262" font-size="22">+</text>
-          <text x="196" y="378" font-size="22">=</text>
+          <text x="196" y="328" font-size="22">+</text>
+          <text x="196" y="488" font-size="22">=</text>
         </g>
-        <path d="M12 428 H388" stroke="var(--line)"/>
+        <path d="M12 560 H388" stroke="var(--line)"/>
         <g font-family="var(--font-code)" font-size="15" fill="var(--ink)" text-anchor="middle">
-          <text x="44" y="458" fill="var(--s3)" font-weight="600">z[0, 1]</text>
-          <text x="90" y="458">=</text>
-          <text x="134" y="458">2×(−1)</text>
-          <text x="176" y="458">+</text>
-          <text x="208" y="458">1×1</text>
-          <text x="238" y="458">+</text>
-          <text x="262" y="458">0</text>
-          <text x="286" y="458">=</text>
-          <text x="314" y="458" fill="var(--s3)" font-weight="600">−1</text>
+          <text x="44" y="590" fill="var(--s3)" font-weight="600">z[0, 1]</text>
+          <text x="90" y="590">=</text>
+          <text x="134" y="590">2×(−1)</text>
+          <text x="176" y="590">+</text>
+          <text x="208" y="590">1×1</text>
+          <text x="238" y="590">+</text>
+          <text x="262" y="590">0</text>
+          <text x="286" y="590">=</text>
+          <text x="314" y="590" fill="var(--s3)" font-weight="600">−1</text>
         </g>
         <g font-family="var(--font-code)" font-size="11" fill="var(--muted)" text-anchor="middle">
-          <text x="134" y="478">x[0,0]</text><text x="134" y="492">×W1[0,1]</text>
-          <text x="208" y="478">x[0,1]</text><text x="208" y="492">×W1[1,1]</text>
-          <text x="262" y="478">b1[1]</text>
+          <text x="134" y="610">x[0,0]</text><text x="134" y="624">×W1[0,1]</text>
+          <text x="208" y="610">x[0,1]</text><text x="208" y="624">×W1[1,1]</text>
+          <text x="262" y="610">b1[1]</text>
         </g>
       </svg>
-      <figcaption>강조한 칸이 <code>z[0, 1]</code>을 만드는 세 곳: A 행, <code>W1</code>의 neuron 1 열, <code>b1[1]</code>. 이 한 칸이 3Blue1Brown 영상에서 neuron 하나가 받는 weighted sum + bias. <code>@</code>는 이 계산을 샘플 2개 × neuron 2개, 네 칸에 한 번에 수행.</figcaption>
+      <figcaption>강조한 칸이 <code>z[0, 1]</code>을 만드는 세 곳: A 행, <code>W1</code>의 neuron 1 열, <code>b1[1]</code>. 이 한 칸이 3Blue1Brown 영상에서 neuron 하나가 받는 weighted sum + bias. <code>@</code>는 이 계산을 이미지 샘플 3개 × neuron 2개, 여섯 칸에 한 번에 수행.</figcaption>
     </figure>
-    <p>TODO 1 <code>self.x = x</code>: 남긴 입력은 Backward에서 weight의 기울기를 계산할 때 사용.</p>
+    <p>TODO 1 <code>self.x = x</code>: 남긴 픽셀 밝기 <code>x</code>는 Backward에서 weight의 기울기를 계산할 때 사용.</p>
   </section>
 
   <section class="chapter" id="relu" aria-labelledby="relu-title">
@@ -122,29 +129,29 @@
         <span class="k">return</span> activated_value</code></pre>
     </figure>
     <figure class="diagram">
-      <svg role="img" aria-labelledby="relu-forward-title relu-forward-desc" viewBox="0 0 400 582">
+      <svg role="img" aria-labelledby="relu-forward-title relu-forward-desc" viewBox="0 0 400 742">
         <title id="relu-forward-title">ReLU.forward에 들어가는 배열</title>
-        <desc id="relu-forward-desc">입력 x는 첫 Affine의 z = [[1, −1], [−1, 1]]. self.mask = x &lt;= 0은 [[False, True], [True, False]]. x를 복사한 뒤 mask 자리를 0으로 바꾼 반환값 h = [[1, 0], [0, 1]]. h[0, 1]은 z[0, 1] = −1이 0 이하여서 0.</desc>
+        <desc id="relu-forward-desc">입력 x는 첫 Affine의 z = [[1, −1], [−1, 1], [2, −2]]. self.mask = x &lt;= 0은 [[False, True], [True, False], [False, True]]. x를 복사한 뒤 mask 자리를 0으로 바꾼 반환값 h = [[1, 0], [0, 1], [2, 0]]. h[0, 1]은 z[0, 1] = −1이 0 이하여서 0.</desc>
         <g font-family="var(--font-code)" font-size="14" fill="var(--ink)"><text x="12" y="24">def forward(self, x)</text><text x="388" y="24" font-size="12" font-weight="600" fill="var(--s3)" text-anchor="end">x = 첫 Affine의 z</text></g>
-        <g stroke="var(--line)"><path d="M12 40 H388"/><path d="M12 542 H388"/></g>
-        <g fill="none" stroke="var(--line)" stroke-width="1.5"><rect x="130" y="90" width="72" height="40"/><rect x="130" y="130" width="72" height="40"/><rect x="202" y="130" width="72" height="40"/><rect x="130" y="206" width="72" height="40"/><rect x="130" y="246" width="72" height="40"/><rect x="202" y="246" width="72" height="40"/><rect x="130" y="322" width="72" height="40"/><rect x="202" y="322" width="72" height="40"/><rect x="130" y="362" width="72" height="40"/><rect x="202" y="362" width="72" height="40"/><rect x="130" y="438" width="72" height="40"/><rect x="130" y="478" width="72" height="40"/><rect x="202" y="478" width="72" height="40"/></g>
-        <g fill="var(--s3-soft)" stroke="var(--s3)" stroke-width="2"><rect x="202" y="90" width="72" height="40"/><rect x="202" y="206" width="72" height="40"/><rect x="202" y="438" width="72" height="40"/></g>
-        <g font-family="var(--font-code)" font-size="12.5" font-weight="600" fill="var(--ink)"><text x="12" y="66">x<tspan font-family="var(--font-body)" font-weight="400" fill="var(--muted)" font-size="11.5">  첫 Affine이 넘긴 z</tspan></text><text x="12" y="196">self.mask = x &lt;= 0</text><text x="12" y="312">activated_value = x.copy()</text><text x="12" y="428">activated_value[self.mask] = 0<tspan font-family="var(--font-body)" font-weight="400" fill="var(--muted)" font-size="11.5">  return</tspan></text></g>
-        <g font-family="var(--font-body)" font-size="11" fill="var(--muted)"><text x="166" y="86" text-anchor="middle">neuron 0</text><text x="238" y="86" text-anchor="middle">neuron 1</text><text x="122" y="115" text-anchor="end">A</text><text x="122" y="155" text-anchor="end">B</text><text x="122" y="231" text-anchor="end">A</text><text x="284" y="231">Backward에서 다시 씀</text><text x="122" y="271" text-anchor="end">B</text><text x="122" y="347" text-anchor="end">A</text><text x="284" y="347">x는 그대로 둠</text><text x="122" y="387" text-anchor="end">B</text><text x="122" y="463" text-anchor="end">A</text><text x="284" y="463">= h</text><text x="122" y="503" text-anchor="end">B</text></g>
-        <g font-family="var(--font-code)" font-size="15" fill="var(--ink)" text-anchor="middle"><text x="166" y="116">1</text><text x="238" y="116">−1</text><text x="166" y="156">−1</text><text x="238" y="156">1</text><text x="166" y="232">False</text><text x="238" y="232">True</text><text x="166" y="272">True</text><text x="238" y="272">False</text><text x="166" y="348">1</text><text x="238" y="348">−1</text><text x="166" y="388">−1</text><text x="238" y="388">1</text><text x="166" y="464">1</text><text x="238" y="464">0</text><text x="166" y="504">0</text><text x="238" y="504">1</text></g>
-        <g font-family="var(--font-code)" font-size="13.5" fill="var(--ink)" xml:space="preserve"><text x="12" y="568"><tspan fill="var(--s3)" font-weight="600">h[0, 1]</tspan>: x[0, 1] = −1 &lt;= 0 → mask True → <tspan fill="var(--s3)" font-weight="600">0</tspan></text></g>
+        <g stroke="var(--line)"><path d="M12 40 H388"/><path d="M12 702 H388"/></g>
+        <g fill="none" stroke="var(--line)" stroke-width="1.5"><rect x="130" y="90" width="72" height="40"/><rect x="130" y="130" width="72" height="40"/><rect x="202" y="130" width="72" height="40"/><rect x="130" y="246" width="72" height="40"/><rect x="130" y="286" width="72" height="40"/><rect x="202" y="286" width="72" height="40"/><rect x="130" y="402" width="72" height="40"/><rect x="202" y="402" width="72" height="40"/><rect x="130" y="442" width="72" height="40"/><rect x="202" y="442" width="72" height="40"/><rect x="130" y="558" width="72" height="40"/><rect x="130" y="598" width="72" height="40"/><rect x="202" y="598" width="72" height="40"/><rect x="130" y="170" width="72" height="40"/><rect x="202" y="170" width="72" height="40"/><rect x="130" y="326" width="72" height="40"/><rect x="202" y="326" width="72" height="40"/><rect x="130" y="482" width="72" height="40"/><rect x="202" y="482" width="72" height="40"/><rect x="130" y="638" width="72" height="40"/><rect x="202" y="638" width="72" height="40"/></g>
+        <g fill="var(--s3-soft)" stroke="var(--s3)" stroke-width="2"><rect x="202" y="90" width="72" height="40"/><rect x="202" y="246" width="72" height="40"/><rect x="202" y="558" width="72" height="40"/></g>
+        <g font-family="var(--font-code)" font-size="12.5" font-weight="600" fill="var(--ink)"><text x="12" y="66">x<tspan font-family="var(--font-body)" font-weight="400" fill="var(--muted)" font-size="11.5">  첫 Affine이 넘긴 z</tspan></text><text x="12" y="236">self.mask = x &lt;= 0</text><text x="12" y="392">activated_value = x.copy()</text><text x="12" y="548">activated_value[self.mask] = 0<tspan font-family="var(--font-body)" font-weight="400" fill="var(--muted)" font-size="11.5">  return</tspan></text></g>
+        <g font-family="var(--font-body)" font-size="11" fill="var(--muted)"><text x="166" y="86" text-anchor="middle">neuron 0</text><text x="238" y="86" text-anchor="middle">neuron 1</text><text x="122" y="115" text-anchor="end">A</text><text x="122" y="155" text-anchor="end">B</text><text x="122" y="195" text-anchor="end">C</text><text x="122" y="271" text-anchor="end">A</text><text x="284" y="271">Backward에서 다시 씀</text><text x="122" y="311" text-anchor="end">B</text><text x="122" y="351" text-anchor="end">C</text><text x="122" y="427" text-anchor="end">A</text><text x="284" y="427">x는 그대로 둠</text><text x="122" y="467" text-anchor="end">B</text><text x="122" y="507" text-anchor="end">C</text><text x="122" y="583" text-anchor="end">A</text><text x="284" y="583">= h</text><text x="122" y="623" text-anchor="end">B</text><text x="122" y="663" text-anchor="end">C</text></g>
+        <g font-family="var(--font-code)" font-size="15" fill="var(--ink)" text-anchor="middle"><text x="166" y="116">1</text><text x="238" y="116">−1</text><text x="166" y="156">−1</text><text x="238" y="156">1</text><text x="166" y="196">2</text><text x="238" y="196">−2</text><text x="166" y="272">False</text><text x="238" y="272">True</text><text x="166" y="312">True</text><text x="238" y="312">False</text><text x="166" y="352">False</text><text x="238" y="352">True</text><text x="166" y="428">1</text><text x="238" y="428">−1</text><text x="166" y="468">−1</text><text x="238" y="468">1</text><text x="166" y="508">2</text><text x="238" y="508">−2</text><text x="166" y="584">1</text><text x="238" y="584">0</text><text x="166" y="624">0</text><text x="238" y="624">1</text><text x="166" y="664">2</text><text x="238" y="664">0</text></g>
+        <g font-family="var(--font-code)" font-size="13.5" fill="var(--ink)" xml:space="preserve"><text x="12" y="728"><tspan fill="var(--s3)" font-weight="600">h[0, 1]</tspan>: x[0, 1] = −1 &lt;= 0 → mask True → <tspan fill="var(--s3)" font-weight="600">0</tspan></text></g>
       </svg>
     </figure>
-    <p>ReLU가 없다면 두 Affine은 하나의 Affine으로 합칠 수 있음. ReLU를 사이에 두면 입력에 따라 통과하는 neuron이 달라짐: A는 neuron 0, B는 neuron 1의 값만 남김.</p>
+    <p>ReLU가 없다면 두 Affine은 하나의 Affine으로 합칠 수 있음. ReLU를 사이에 두면 이미지 샘플에 따라 통과하는 neuron이 달라짐: A와 C는 neuron 0, B는 neuron 1의 값만 남김.</p>
   </section>
 
   <section class="chapter" id="affine2" aria-labelledby="affine2-title">
     <h2 id="affine2-title">3. 두 번째 Affine: 클래스 1의 점수</h2>
     <p>같은 <code>Affine.forward</code>에 이번에는 픽셀 대신 <code>h</code>, <code>W1</code>과 <code>b1</code> 대신 <code>W2</code>와 <code>b2</code>를 넣는 계산.</p>
     <figure class="diagram">
-      <svg role="img" aria-labelledby="affine2-forward-title affine2-forward-desc" viewBox="0 0 400 500">
+      <svg role="img" aria-labelledby="affine2-forward-title affine2-forward-desc" viewBox="0 0 400 632">
         <title id="affine2-forward-title">두 번째 Affine에서 return x @ self.W + self.b에 들어가는 배열</title>
-        <desc id="affine2-forward-desc">x는 ReLU를 지난 h = [[1, 0], [0, 1]], self.W는 W2 = [[1, 0], [2, 1]], self.b는 b2 = [0, 0]. b2는 A와 B 두 행에 같은 값으로 더해짐. 반환값 logits = [[1, 0], [2, 1]]. logits[1, 1]은 B 행 [0, 1]과 W2의 클래스 1 열 [0, 1]을 칸끼리 곱해 더하고 b2[1]을 더한 값, 0×0 + 1×1 + 0 = 1.</desc>
+        <desc id="affine2-forward-desc">x는 ReLU를 지난 h = [[1, 0], [0, 1], [2, 0]], self.W는 W2 = [[1, 0], [2, 1]], self.b는 b2 = [0, 0]. b2 한 줄을 B와 C 행에 복사해 세 행 모두에 더함. 반환값 logits = [[1, 0], [2, 1], [2, 0]]. logits[1, 1]은 B 행 [0, 1]과 W2의 클래스 1 열 [0, 1]을 칸끼리 곱해 더하고 b2[1]을 더한 값, 0×0 + 1×1 + 0 = 1.</desc>
         <g font-family="var(--font-code)">
           <text x="12" y="24" font-size="14" fill="var(--ink)">return x @ self.W + self.b</text>
           <text x="388" y="24" font-size="12" font-weight="600" fill="var(--s3)" text-anchor="end">같은 TODO 2</text>
@@ -155,63 +162,69 @@
           <rect x="48" y="134" width="56" height="44"/><rect x="104" y="134" width="56" height="44"/>
           <rect x="232" y="90" width="56" height="44"/><rect x="288" y="90" width="56" height="44"/>
           <rect x="232" y="134" width="56" height="44"/><rect x="288" y="134" width="56" height="44"/>
-          <rect x="232" y="206" width="56" height="44"/><rect x="288" y="206" width="56" height="44"/>
-          <rect x="232" y="250" width="56" height="44" stroke-dasharray="5 4"/><rect x="288" y="250" width="56" height="44" stroke-dasharray="5 4"/>
-          <rect x="232" y="322" width="56" height="44"/><rect x="288" y="322" width="56" height="44"/>
-          <rect x="232" y="366" width="56" height="44"/><rect x="288" y="366" width="56" height="44"/>
+          <rect x="232" y="250" width="56" height="44"/><rect x="288" y="250" width="56" height="44"/>
+          <rect x="232" y="294" width="56" height="44" stroke-dasharray="5 4"/><rect x="288" y="294" width="56" height="44" stroke-dasharray="5 4"/>
+          <rect x="232" y="410" width="56" height="44"/><rect x="288" y="410" width="56" height="44"/>
+          <rect x="232" y="454" width="56" height="44"/><rect x="288" y="454" width="56" height="44"/>
+          <rect x="48" y="178" width="56" height="44"/><rect x="104" y="178" width="56" height="44"/>
+          <rect x="232" y="338" width="56" height="44" stroke-dasharray="5 4"/><rect x="288" y="338" width="56" height="44" stroke-dasharray="5 4"/>
+          <rect x="232" y="498" width="56" height="44"/><rect x="288" y="498" width="56" height="44"/>
         </g>
         <g fill="var(--s3-soft)" stroke="var(--s3)" stroke-width="2">
           <rect x="48" y="134" width="112" height="44"/>
           <rect x="288" y="90" width="56" height="88"/>
-          <rect x="288" y="250" width="56" height="44"/>
-          <rect x="288" y="366" width="56" height="44"/>
+          <rect x="288" y="294" width="56" height="44"/>
+          <rect x="288" y="454" width="56" height="44"/>
         </g>
         <g font-family="var(--font-code)" font-size="15" font-weight="600" fill="var(--ink)">
           <text x="104" y="64" text-anchor="middle">x = h</text>
           <text x="288" y="64" text-anchor="middle">self.W = W2</text>
-          <text x="176" y="236" text-anchor="end">self.b = b2</text>
-          <text x="176" y="352" text-anchor="end">logits</text>
+          <text x="176" y="280" text-anchor="end">self.b = b2</text>
+          <text x="176" y="440" text-anchor="end">logits</text>
         </g>
         <g font-family="var(--font-body)" font-size="11" fill="var(--muted)">
           <g text-anchor="middle">
             <text x="76" y="82">neuron 0</text><text x="132" y="82">neuron 1</text>
             <text x="260" y="82">클래스 0</text><text x="316" y="82">클래스 1</text>
           </g>
-          <text x="40" y="117" text-anchor="end">A</text><text x="40" y="161" text-anchor="end">B</text>
+          <text x="40" y="117" text-anchor="end">A</text><text x="40" y="161" text-anchor="end">B</text><text x="40" y="205" text-anchor="end">C</text>
           <text x="352" y="117">neuron 0</text><text x="352" y="161">neuron 1</text>
-          <text x="352" y="233">A</text><text x="352" y="277">B</text>
-          <text x="352" y="349">A</text><text x="352" y="393">B</text>
-          <text x="176" y="256" text-anchor="end">점선: B 행에도 같은 값</text>
+          <text x="352" y="277">실제 값</text><text x="352" y="321">B 복사</text><text x="352" y="365">C 복사</text>
+          <text x="352" y="437">A</text><text x="352" y="481">B</text><text x="352" y="525">C</text>
+          <text x="176" y="300" text-anchor="end">점선: B, C 행에 복사</text>
         </g>
         <g font-family="var(--font-code)" font-size="17" fill="var(--ink)" text-anchor="middle">
           <text x="76" y="118">1</text><text x="132" y="118">0</text>
           <text x="76" y="162">0</text><text x="132" y="162">1</text>
+          <text x="76" y="206">2</text><text x="132" y="206">0</text>
           <text x="260" y="118">1</text><text x="316" y="118">0</text>
           <text x="260" y="162">2</text><text x="316" y="162">1</text>
-          <text x="260" y="234">0</text><text x="316" y="234">0</text>
-          <text x="260" y="278" fill="var(--muted)">0</text><text x="316" y="278" fill="var(--muted)">0</text>
-          <text x="260" y="350">1</text><text x="316" y="350">0</text>
-          <text x="260" y="394">2</text><text x="316" y="394">1</text>
+          <text x="260" y="278">0</text><text x="316" y="278">0</text>
+          <text x="260" y="322" fill="var(--muted)">0</text><text x="316" y="322" fill="var(--muted)">0</text>
+          <text x="260" y="366" fill="var(--muted)">0</text><text x="316" y="366" fill="var(--muted)">0</text>
+          <text x="260" y="438">1</text><text x="316" y="438">0</text>
+          <text x="260" y="482">2</text><text x="316" y="482">1</text>
+          <text x="260" y="526">2</text><text x="316" y="526">0</text>
           <text x="196" y="162" font-size="22">@</text>
-          <text x="196" y="262" font-size="22">+</text>
-          <text x="196" y="378" font-size="22">=</text>
+          <text x="196" y="328" font-size="22">+</text>
+          <text x="196" y="488" font-size="22">=</text>
         </g>
-        <path d="M12 428 H388" stroke="var(--line)"/>
+        <path d="M12 560 H388" stroke="var(--line)"/>
         <g font-family="var(--font-code)" font-size="15" fill="var(--ink)" text-anchor="middle">
-          <text x="12" y="458" fill="var(--s3)" font-weight="600" text-anchor="start">logits[1, 1]</text>
-          <text x="130" y="458">=</text>
-          <text x="162" y="458">0×0</text>
-          <text x="194" y="458">+</text>
-          <text x="226" y="458">1×1</text>
-          <text x="258" y="458">+</text>
-          <text x="282" y="458">0</text>
-          <text x="306" y="458">=</text>
-          <text x="328" y="458" fill="var(--s3)" font-weight="600">1</text>
+          <text x="12" y="590" fill="var(--s3)" font-weight="600" text-anchor="start">logits[1, 1]</text>
+          <text x="130" y="590">=</text>
+          <text x="162" y="590">0×0</text>
+          <text x="194" y="590">+</text>
+          <text x="226" y="590">1×1</text>
+          <text x="258" y="590">+</text>
+          <text x="282" y="590">0</text>
+          <text x="306" y="590">=</text>
+          <text x="328" y="590" fill="var(--s3)" font-weight="600">1</text>
         </g>
         <g font-family="var(--font-code)" font-size="11" fill="var(--muted)" text-anchor="middle">
-          <text x="162" y="478">h[1,0]</text><text x="162" y="492">×W2[0,1]</text>
-          <text x="226" y="478">h[1,1]</text><text x="226" y="492">×W2[1,1]</text>
-          <text x="282" y="478">b2[1]</text>
+          <text x="162" y="610">h[1,0]</text><text x="162" y="624">×W2[0,1]</text>
+          <text x="226" y="610">h[1,1]</text><text x="226" y="624">×W2[1,1]</text>
+          <text x="282" y="610">b2[1]</text>
         </g>
       </svg>
     </figure>
@@ -220,7 +233,7 @@
 
   <section class="chapter" id="video" aria-labelledby="video-title">
     <h2 id="video-title">4. 3Blue1Brown의 <code>Wa + b</code></h2>
-    <p>영상은 샘플 하나를 열 <code>a</code>로, 과제는 여러 샘플을 <code>x</code>의 행으로 배치. 샘플을 놓는 방향은 달라도 연결선의 weight를 입력에 곱해 더하는 계산은 동일.</p>
+    <p>영상은 이미지 샘플 하나를 열 <code>a</code>로, 과제는 여러 이미지 샘플을 <code>x</code>의 행으로 배치. 이미지 샘플을 놓는 방향은 달라도 연결선의 weight를 입력에 곱해 더하는 계산은 동일.</p>
     <p>영상의 <code>σ(Wa + b)</code> 전체가 <code>Affine</code>은 아님. 영상은 <code>Wa + b</code> 뒤에 sigmoid, 과제는 첫 Affine 뒤에 ReLU. 마지막 Affine의 logits를 확률로 바꾸는 일은 Loss 단계.</p>
   </section>
 

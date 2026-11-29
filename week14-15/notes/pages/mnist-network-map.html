@@ -1,0 +1,122 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>MNIST 코드와 신경망 지도</title>
+<link rel="stylesheet" href="https://benjohnbill.github.io/assets/site.css">
+<link rel="stylesheet" href="mnist-network/note.css">
+<style>
+  .train-map { margin-top: 14px; padding: clamp(12px, 2.4vw, 22px); border: 1px solid var(--line); border-radius: 4px; }
+  .map-top, .lane { display: flex; align-items: baseline; flex-wrap: wrap; gap: 4px 12px; }
+  .map-top { justify-content: space-between; padding-bottom: 10px; border-bottom: 1px solid var(--line); }
+  .map-top a, .op a { font-weight: 600; }
+  .pill { display: inline-block; padding: 0 5px; border: 1px solid var(--line); border-radius: 3px; font: 600 .78rem/1.55 var(--font-code); }
+  .lane { margin: 18px 0 8px; }
+  .lane span { font: 400 .85rem/1.65 var(--font-body); }
+  .steps { display: grid; grid-template-columns: minmax(0, 1.05fr) repeat(3, minmax(0, 1fr)) minmax(0, 1.55fr); gap: 18px; margin: 0; padding: 0; list-style: none; }
+  .op { position: relative; min-width: 0; padding: 7px 6px; border: 1px solid var(--line); border-radius: 3px; font-size: .85rem; line-height: 1.5; }
+  .op code, .map-top code { padding: 0; background: transparent; font-size: 1em; }
+  .op .kind, .op samp { display: block; font: inherit; }
+  .op samp { margin-top: 3px; }
+  .op:not(:last-child)::after { content: '→'; position: absolute; top: 34%; left: calc(100% + 2px); color: var(--ink); font: 600 14px/1 var(--font-code); }
+  .reverse .op { grid-row: 1; }
+  .reverse .op:not(:last-child)::after { content: '←'; left: auto; right: calc(100% + 2px); }
+  .reverse .op:nth-child(1) { grid-column: 5; }
+  .reverse .op:nth-child(2) { grid-column: 4; }
+  .reverse .op:nth-child(3) { grid-column: 3; }
+  .reverse .op:nth-child(4) { grid-column: 2; }
+  .reverse .op:nth-child(5) { grid-column: 1; }
+  .update-line { margin-top: 18px; padding-block: 9px; border-block: 1px solid var(--line); }
+  .update-line p { margin-top: 3px; }
+  .handoff { margin-top: 14px; }
+  @media (max-width: 880px) {
+    .steps { grid-template-columns: 1fr; gap: 15px; }
+    .steps.reverse .op { grid-area: auto; }
+    .steps .op:not(:last-child)::after { content: '↓'; inset: auto auto -15px 10px; }
+    .op { padding: 5px 9px; }
+    .op .kind, .op samp { display: inline; }
+    .op .kind { margin-right: 6px; }
+    .op samp { margin-left: 6px; }
+  }
+  @media print {
+    .train-map { break-inside: avoid; }
+  }
+</style>
+</head>
+<body>
+<main class="wrap">
+  <a class="home" href="https://benjohnbill.github.io/">← 학습 기록</a>
+  <header>
+    <h1>MNIST 코드와 신경망 지도</h1>
+    <nav class="note-links" aria-label="MNIST 세부 Note">
+      <a href="mnist-network/forward.html">Forward</a>
+      <a href="mnist-network/loss.html">Loss</a>
+      <a href="mnist-network/backward.html">Backward</a>
+      <a href="mnist-network/update.html">Update</a>
+    </nav>
+  </header>
+
+  <section class="chapter" id="batch" aria-labelledby="batch-title">
+    <h2 id="batch-title">1. 한 batch에서 맡은 TODO</h2>
+    <div class="train-map" aria-label="train의 한 batch에 들어가는 네 단계">
+      <div class="map-top">
+        <strong data-todo="train"><a href="mnist-network/update.html#train"><code>train()</code></a> <span class="pill">TODO</span></strong>
+        <span class="detail-line">TODO = 직접 구현 범위. 완료 여부와 별개</span>
+      </div>
+      <p class="handoff">제공된 반복문이 <code>x_batch</code>와 <code>y_batch</code>를 꺼낼 때마다 네 단계를 연결하는 함수. Update가 다음 batch의 Forward에 쓰일 값을 바꾸는 구조.</p>
+      <h3 class="lane">Forward와 Loss <span>입력에서 loss로 값 전달</span></h3>
+      <ol class="steps" aria-label="Forward와 Loss의 실행 순서">
+        <li class="op"><span class="kind">제공 코드</span><code>iterate_<wbr>minibatches</code><samp>x_batch (B, 784)</samp></li>
+        <li class="op"><span class="kind">TODO ① 첫 Affine</span><a href="mnist-network/forward.html#affine1" data-todo="Affine.forward"><code>Affine<wbr>.forward</code></a><samp>hidden layer 입력 (B, 128)</samp></li>
+        <li class="op"><span class="kind">TODO</span><a href="mnist-network/forward.html#relu" data-todo="ReLU.forward"><code>ReLU<wbr>.forward</code></a><samp>activation (B, 128)</samp></li>
+        <li class="op"><span class="kind">TODO ② 두 번째 Affine</span><a href="mnist-network/forward.html#affine2" data-todo="Affine.forward"><code>Affine<wbr>.forward</code></a><samp>logits (B, 10)</samp></li>
+        <li class="op"><span class="kind">TODO</span><a href="mnist-network/loss.html" data-todo="SoftmaxWithLoss.forward"><code>SoftmaxWithLoss<wbr>.forward</code></a><samp>logits, y_batch → loss</samp></li>
+      </ol>
+      <h3 class="lane">Backward <span>loss에서 입력으로 기울기 전달</span></h3>
+      <ol class="steps reverse" aria-label="Backward의 실행 순서">
+        <li class="op"><span class="kind">TODO</span><a href="mnist-network/backward.html#logits" data-todo="SoftmaxWithLoss.backward"><code>SoftmaxWithLoss<wbr>.backward</code></a><samp>logits 기울기 (B, 10)</samp></li>
+        <li class="op"><span class="kind">TODO ② 두 번째 Affine</span><a href="mnist-network/backward.html#affine2" data-todo="Affine.backward"><code>Affine<wbr>.backward</code></a><samp>dW2, db2 저장</samp></li>
+        <li class="op"><span class="kind">TODO</span><a href="mnist-network/backward.html#relu" data-todo="ReLU.backward"><code>ReLU<wbr>.backward</code></a><samp>막힌 자리의 기울기 = 0</samp></li>
+        <li class="op"><span class="kind">TODO ① 첫 Affine</span><a href="mnist-network/backward.html#affine1" data-todo="Affine.backward"><code>Affine<wbr>.backward</code></a><samp>dW1, db1 저장</samp></li>
+        <li class="op"><span class="kind">반환값</span><code>input_grads</code><samp>입력 기울기 (B, 784)</samp></li>
+      </ol>
+      <div class="update-line">
+        <h3>Update <span class="pill">TODO</span></h3>
+        <p><code>model.grads</code> → <a href="mnist-network/update.html#sgd" data-todo="SGD.update"><code>SGD.update</code></a> → <code>model.params</code>의 <code>W1</code>, <code>b1</code>, <code>W2</code>, <code>b2</code> 값 갱신</p>
+      </div>
+      <p class="detail-line handoff"><code>B</code> = batch에 들어 있는 이미지 수.<br>두 Affine은 같은 메서드를 사용. 첫 layer는 <code>W1, b1</code>, 마지막은 <code>W2, b2</code>.</p>
+      <p class="detail-line">제공된 반복문이 batch마다 loss를 모으고, <code>train()</code>은 epoch별 평균을 <code>loss_history</code>로 반환.</p>
+    </div>
+
+    <div class="handoff">
+      <h3>제공 코드의 역할</h3>
+      <table aria-label="제공 함수의 위치와 역할">
+        <thead><tr><th scope="col">함수</th><th scope="col">어느 값을 준비하거나 넘기나</th></tr></thead>
+        <tbody>
+          <tr><th scope="row"><code>load_mnist()</code></th><td>이미지와 정답 읽기</td></tr>
+          <tr><th scope="row"><code>iterate_minibatches()</code></th><td>이미지와 정답을 batch 단위로 반환</td></tr>
+          <tr><th scope="row"><code>TwoLayerNet.forward()</code></th><td>layer를 순서대로 호출해 <code>logits</code> 반환</td></tr>
+          <tr><th scope="row"><code>TwoLayerNet.backward()</code></th><td>layer를 역순으로 호출하고 <code>dW</code>와 <code>db</code>를 <code>model.grads</code>에 저장</td></tr>
+          <tr><th scope="row"><code>gradient_check()</code></th><td>직접 잰 loss 변화율과 Backward 결과 비교</td></tr>
+        </tbody>
+      </table>
+      <p class="detail-line handoff">기본 모델 기준. BatchNorm, Dropout, Adam은 제외.</p>
+    </div>
+  </section>
+
+  <section class="chapter" id="trace" aria-labelledby="trace-title">
+    <h2 id="trace-title">2. 영상의 계산을 코드에서 찾기</h2>
+    <p class="handoff"><a href="mnist-network/forward.html#video">3Blue1Brown의 <code>Wa + b</code>와 NumPy의 <code>x @ W + b</code></a>: 같은 곱셈과 합산, 다른 배열 방향. 영상의 sigmoid 자리에 과제에서는 첫 Affine 뒤의 ReLU.</p>
+    <p><a href="mnist-network/update.html#direction">영상의 <code>−∇C</code>와 SGD</a>: <code>model.grads</code>에 저장하는 기울기와 값을 움직이는 방향의 차이.</p>
+  </section>
+
+  <section class="chapter" id="talk" aria-labelledby="talk-title">
+    <h2 id="talk-title">3. 발표에서 보여줄 한 값</h2>
+    <p class="handoff"><a href="mnist-network/backward.html#talk"><code>b2[1]</code>의 loss 변화율과 <code>db[1]</code> 비교</a>: 편향 하나를 움직여 직접 잰 기울기와 두 샘플이 보낸 기울기의 합이 일치하는지 확인.</p>
+  </section>
+
+  <footer class="detail-line">근거: <code>mnist/README.md</code>, <code>mnist/src/</code>, <a href="https://benjohnbill.github.io/study/week14-15/nn-video1-quiz.html">3Blue1Brown 영상 토론 Note</a>.</footer>
+</main>
+</body>
+</html>

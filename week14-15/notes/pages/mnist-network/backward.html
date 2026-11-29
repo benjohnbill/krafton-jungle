@@ -1,0 +1,191 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>MNIST Backward: 연결선과 출력에 돌아가는 기울기</title>
+<link rel="stylesheet" href="https://benjohnbill.github.io/assets/site.css">
+<link rel="stylesheet" href="note.css">
+</head>
+<body>
+<main class="wrap">
+  <a class="home" href="https://benjohnbill.github.io/">← 학습 기록</a>
+  <header>
+    <h1>Backward: 연결선과 출력에 돌아가는 기울기</h1>
+    <nav class="note-links" aria-label="MNIST Note 이동"><a href="../mnist-network-map.html">← 전체 지도</a></nav>
+  </header>
+
+  <section class="chapter" id="logits" aria-labelledby="logits-title">
+    <h2 id="logits-title">1. SoftmaxWithLoss: B의 정답 점수를 올리면</h2>
+    <figure class="win">
+      <figcaption class="bar"><span class="lights" aria-hidden="true"><i></i><i></i><i></i></span><span class="source">src/losses.py</span></figcaption>
+      <pre class="hl"><code class="language-python"><span class="k">class</span> <span class="nc">SoftmaxWithLoss</span>:
+    <span class="k">def</span> <span class="nf">backward</span>(self):
+        grad = self.y_prob.copy()
+        batch_size = grad.shape[<span class="mi">0</span>]
+        grad[np.arange(batch_size), self.y_true] -= <span class="mi">1</span>
+        <span class="k">return</span> grad / batch_size</code></pre>
+    </figure>
+    <figure class="diagram">
+      <svg role="img" aria-labelledby="softmax-backward-title softmax-backward-desc" viewBox="0 0 400 486">
+        <title id="softmax-backward-title">SoftmaxWithLoss.backward의 배열</title>
+        <desc id="softmax-backward-desc">grad는 self.y_prob의 복사본 [[0.731059, 0.268941], [0.731059, 0.268941]]. 정답 칸 [0, 0]과 [1, 1]에서 1을 빼면 [[−0.268941, 0.268941], [0.731059, −0.731059]]. batch_size 2로 나눈 G = [[−0.134471, 0.134471], [0.365529, −0.365529]]가 두 번째 Affine의 dout.</desc>
+        <g font-family="var(--font-code)" font-size="14" fill="var(--ink)"><text x="12" y="24">def backward(self)</text></g>
+        <g stroke="var(--line)"><path d="M12 40 H388"/><path d="M12 426 H388"/></g>
+        <g fill="none" stroke="var(--line)" stroke-width="1.5"><rect x="130" y="90" width="72" height="40"/><rect x="202" y="90" width="72" height="40"/><rect x="130" y="130" width="72" height="40"/><rect x="202" y="206" width="72" height="40"/><rect x="130" y="246" width="72" height="40"/><rect x="130" y="322" width="72" height="40"/><rect x="202" y="322" width="72" height="40"/><rect x="130" y="362" width="72" height="40"/></g>
+        <g fill="var(--s3-soft)" stroke="var(--s3)" stroke-width="2"><rect x="202" y="130" width="72" height="40"/><rect x="130" y="206" width="72" height="40"/><rect x="202" y="246" width="72" height="40"/><rect x="202" y="362" width="72" height="40"/></g>
+        <g font-family="var(--font-code)" font-size="12.5" font-weight="600" fill="var(--ink)"><text x="12" y="66">grad = self.y_prob.copy()</text><text x="12" y="196">grad[np.arange(batch_size), self.y_true] -= 1</text><text x="12" y="312">return grad / batch_size<tspan font-family="var(--font-body)" font-weight="400" fill="var(--muted)" font-size="11.5">  = G</tspan></text></g>
+        <g font-family="var(--font-body)" font-size="11" fill="var(--muted)"><text x="166" y="86" text-anchor="middle">클래스 0</text><text x="238" y="86" text-anchor="middle">클래스 1</text><text x="122" y="115" text-anchor="end">A</text><text x="122" y="155" text-anchor="end">B</text><text x="122" y="231" text-anchor="end">A</text><text x="284" y="231">정답 0</text><text x="122" y="271" text-anchor="end">B</text><text x="284" y="271">정답 1</text><text x="122" y="347" text-anchor="end">A</text><text x="284" y="347">두 번째 Affine의</text><text x="122" y="387" text-anchor="end">B</text><text x="284" y="387">dout</text></g>
+        <g font-family="var(--font-code)" font-size="15" fill="var(--ink)" text-anchor="middle"><text x="166" y="116">0.731</text><text x="238" y="116">0.269</text><text x="166" y="156">0.731</text><text x="238" y="156">0.269</text><text x="166" y="232">−0.269</text><text x="238" y="232">0.269</text><text x="166" y="272">0.731</text><text x="238" y="272">−0.731</text><text x="166" y="348">−0.134</text><text x="238" y="348">0.134</text><text x="166" y="388">0.366</text><text x="238" y="388">−0.366</text></g>
+        <g font-family="var(--font-code)" font-size="13.5" fill="var(--ink)" xml:space="preserve"><text x="12" y="452"><tspan fill="var(--s3)" font-weight="600">G[1, 1]</tspan> = (0.268941 − 1) ÷ 2 ≈ <tspan fill="var(--s3)" font-weight="600">−0.365529</tspan></text></g>
+        <g font-family="var(--font-body)" font-size="11.5" fill="var(--muted)"><text x="12" y="472">0.268941 = y_prob[1, 1], 1 = 정답 칸에서 빼는 값, 2 = batch_size</text></g>
+      </svg>
+    </figure>
+    <p>음수라는 뜻: 다른 점수를 그대로 두고 B의 정답 점수만 조금 올리면 batch 평균 loss가 감소. 반대로 A의 클래스 1은 정답이 아니므로 <code>G[0, 1]</code>은 양수.</p>
+    <p>샘플 하나의 loss는 <code>log(Σ exp(logits)) − 정답 점수</code>. 앞 항을 클래스 1 점수로 미분하면 클래스 1 확률, 뒤 항을 미분하면 정답인 행에서만 <code>−1</code>. batch 평균을 미분하므로 두 샘플의 값에 각각 <code>÷ 2</code> 적용.</p>
+  </section>
+
+  <section class="chapter" id="affine2" aria-labelledby="affine2-title">
+    <h2 id="affine2-title">2. 두 번째 Affine: 기울기의 세 도착점</h2>
+    <figure class="win">
+      <figcaption class="bar"><span class="lights" aria-hidden="true"><i></i><i></i><i></i></span><span class="source">src/layers.py</span></figcaption>
+      <pre class="hl"><code class="language-python"><span class="k">class</span> <span class="nc">Affine</span>:
+    <span class="k">def</span> <span class="nf">backward</span>(self, dout):
+        forward_inputs = self.x
+        <span class="k">if</span> forward_inputs <span class="k">is</span> <span class="k">None</span>:
+            <span class="k">raise</span> RuntimeError(<span class="s">&quot;forward()를 먼저 호출하세요.&quot;</span>)
+        output_grads = dout
+        self.dW = forward_inputs.transpose() @ output_grads
+        self.db = output_grads.sum(axis=<span class="mi">0</span>)
+        input_grads = dout @ self.W.transpose()
+        <span class="k">return</span> input_grads</code></pre>
+    </figure>
+    <figure class="diagram">
+      <svg role="img" aria-labelledby="affine2-backward-title affine2-backward-desc" viewBox="0 0 400 854">
+        <title id="affine2-backward-title">두 번째 Affine.backward의 배열</title>
+        <desc id="affine2-backward-desc">forward_inputs는 Forward에서 저장한 h = [[1, 0], [0, 1]], output_grads는 G. self.dW = h.T @ G = [[−0.134471, 0.134471], [0.365529, −0.365529]]. self.db = G.sum(axis=0) = [0.231059, −0.231059]. input_grads = G @ W2.T = [[−0.134471, −0.134471], [0.365529, 0.365529]].</desc>
+        <g font-family="var(--font-code)" font-size="14" fill="var(--ink)"><text x="12" y="24">def backward(self, dout)</text><text x="388" y="24" font-size="12" font-weight="600" fill="var(--s3)" text-anchor="end">dout = G</text></g>
+        <g stroke="var(--line)"><path d="M12 40 H388"/><path d="M12 674 H388"/></g>
+        <g fill="none" stroke="var(--line)" stroke-width="1.5"><rect x="130" y="90" width="72" height="40"/><rect x="130" y="130" width="72" height="40"/><rect x="130" y="220" width="72" height="40"/><rect x="130" y="260" width="72" height="40"/><rect x="130" y="350" width="72" height="40"/><rect x="202" y="350" width="72" height="40"/><rect x="130" y="390" width="72" height="40"/><rect x="130" y="480" width="72" height="40"/><rect x="130" y="570" width="72" height="40"/><rect x="130" y="610" width="72" height="40"/><rect x="202" y="610" width="72" height="40"/></g>
+        <g fill="var(--s3-soft)" stroke="var(--s3)" stroke-width="2"><rect x="202" y="90" width="72" height="40"/><rect x="202" y="130" width="72" height="40"/><rect x="202" y="220" width="72" height="40"/><rect x="202" y="260" width="72" height="40"/><rect x="202" y="390" width="72" height="40"/><rect x="202" y="480" width="72" height="40"/><rect x="202" y="570" width="72" height="40"/></g>
+        <g font-family="var(--font-code)" font-size="12.5" font-weight="600" fill="var(--ink)"><text x="12" y="66">forward_inputs = self.x<tspan font-family="var(--font-body)" font-weight="400" fill="var(--muted)" font-size="11.5">  Forward의 h</tspan></text><text x="12" y="196">output_grads = dout<tspan font-family="var(--font-body)" font-weight="400" fill="var(--muted)" font-size="11.5">  = G</tspan></text><text x="12" y="326">self.dW = forward_inputs.T @ output_grads</text><text x="12" y="456">self.db = output_grads.sum(axis=0)</text><text x="12" y="546">input_grads = dout @ self.W.T<tspan font-family="var(--font-body)" font-weight="400" fill="var(--muted)" font-size="11.5">  return</tspan></text></g>
+        <g font-family="var(--font-body)" font-size="11" fill="var(--muted)"><text x="166" y="86" text-anchor="middle">neuron 0</text><text x="238" y="86" text-anchor="middle">neuron 1</text><text x="122" y="115" text-anchor="end">A</text><text x="122" y="155" text-anchor="end">B</text><text x="166" y="216" text-anchor="middle">클래스 0</text><text x="238" y="216" text-anchor="middle">클래스 1</text><text x="122" y="245" text-anchor="end">A</text><text x="122" y="285" text-anchor="end">B</text><text x="166" y="346" text-anchor="middle">클래스 0</text>
+          <text x="238" y="346" text-anchor="middle">클래스 1</text><text x="122" y="375" text-anchor="end">neuron 0</text><text x="284" y="375">shape = W2</text><text x="122" y="415" text-anchor="end">neuron 1</text><text x="166" y="476" text-anchor="middle">클래스 0</text><text x="238" y="476" text-anchor="middle">클래스 1</text><text x="122" y="505" text-anchor="end">b2</text><text x="284" y="505">A + B</text><text x="166" y="566" text-anchor="middle">neuron 0</text><text x="238" y="566" text-anchor="middle">neuron 1</text><text x="122" y="595" text-anchor="end">A</text>
+          <text x="284" y="595">ReLU가 받음</text><text x="122" y="635" text-anchor="end">B</text></g>
+        <g font-family="var(--font-code)" font-size="15" fill="var(--ink)" text-anchor="middle"><text x="166" y="116">1</text><text x="238" y="116">0</text><text x="166" y="156">0</text><text x="238" y="156">1</text><text x="166" y="246">−0.134</text><text x="238" y="246">0.134</text><text x="166" y="286">0.366</text><text x="238" y="286">−0.366</text><text x="166" y="376">−0.134</text><text x="238" y="376">0.134</text><text x="166" y="416">0.366</text><text x="238" y="416">−0.366</text><text x="166" y="506">0.231</text><text x="238" y="506">−0.231</text><text x="166" y="596">−0.134</text><text x="238" y="596">−0.134</text><text x="166" y="636">0.366</text><text x="238" y="636">0.366</text></g>
+        <g font-family="var(--font-code)" font-size="13.5" fill="var(--ink)" xml:space="preserve"><text x="12" y="700"><tspan fill="var(--s3)" font-weight="600">dW2[1, 1]</tspan> = 0×0.134471 + 1×(−0.365529)</text><text x="12" y="736">          ≈ <tspan fill="var(--s3)" font-weight="600">−0.365529</tspan></text><text x="12" y="762"><tspan fill="var(--s3)" font-weight="600">db2[1]</tspan> = 0.134471 + (−0.365529) ≈ <tspan fill="var(--s3)" font-weight="600">−0.231059</tspan></text><text x="12" y="804"><tspan fill="var(--s3)" font-weight="600">dh[0, 1]</tspan> = (−0.134471)×2 + 0.134471×1</text><text x="12" y="840">         ≈ <tspan fill="var(--s3)" font-weight="600">−0.134471</tspan></text></g>
+        <g font-family="var(--font-code)" font-size="11" fill="var(--muted)" text-anchor="middle"><text x="150" y="716">h[0,1]×G[0,1]</text><text x="267" y="716">h[1,1]×G[1,1]</text><text x="117" y="778">G[0,1]</text><text x="219" y="778">G[1,1]</text><text x="154" y="820">G[0,0]×W2[1,0]</text><text x="271" y="820">G[0,1]×W2[1,1]</text></g>
+      </svg>
+    </figure>
+
+    <div class="example">
+      <h3>연결선: <code>dW2[1, 1]</code></h3>
+    <figure class="diagram">
+      <svg role="img" aria-labelledby="connections-title connections-desc" viewBox="0 0 336 168">
+        <title id="connections-title">클래스 1의 연결선과 출력</title>
+        <desc id="connections-desc">neuron 0과 1의 activation이 두 연결선을 따라 클래스 1 출력에 도착. W2[1,1]은 아래 연결선에, b2[1]은 출력에 속함.</desc>
+        <path d="M72 48 H130 Q138 48 138 56 V88 Q138 96 146 96 H230" fill="none" stroke="var(--ink-2)" stroke-width="1.5"/>
+        <path d="M72 120 H230" fill="none" stroke="var(--s3)" stroke-width="3"/>
+        <rect x="12" y="32" width="60" height="32" rx="4" fill="none" stroke="var(--ink-2)"/>
+        <rect x="12" y="104" width="60" height="32" rx="4" fill="none" stroke="var(--s3)"/>
+        <rect x="230" y="76" width="94" height="64" rx="4" fill="none" stroke="var(--ink-2)"/>
+        <g fill="var(--ink)" font-family="var(--font-code)" font-size="15">
+          <text x="42" y="53" text-anchor="middle">h[0]</text><text x="42" y="125" text-anchor="middle">h[1]</text>
+          <text x="277" y="101" text-anchor="middle">logit[1]</text><text x="277" y="125" text-anchor="middle">b2[1]</text>
+          <text x="84" y="35">W2[0,1]</text><text x="84" y="145" fill="var(--s3)">W2[1,1]</text>
+        </g>
+      </svg>
+      <figcaption>클래스 1 출력으로 들어가는 연결선만 확대한 그림. 위 배열 그림의 <code>h</code>는 이 두 activation을 샘플별로 담은 배열.</figcaption>
+    </figure>
+      <p><code>W2[1, 1]</code>을 <code>Δ</code>만큼 바꾸면 각 샘플의 클래스 1 점수는 <code>Δ × h[s, 1]</code>만큼 변함. A는 그 activation이 0이어서 기여하지 않고, B는 1이어서 기울기를 그대로 보탬.</p>
+      <p><code>h.T @ G</code>의 각 칸이 같은 연결선에 대한 두 샘플의 기여를 합산.</p>
+    </div>
+    <div class="example">
+      <h3>출력의 <code>b</code>: <code>db2[1]</code></h3>
+      <p><code>b2[1]</code>은 같은 클래스의 두 점수에 그대로 더해지는 값. <code>h</code>를 곱할 이유가 없어 두 샘플의 같은 열만 합산. <code>G</code>는 이미 batch 크기로 나눈 값이므로 Affine에서 다시 평균 내지 않음.</p>
+      <p><code>axis=0</code>은 샘플을 모으는 축. 결과는 <code>b2</code>처럼 출력마다 한 칸.</p>
+    </div>
+    <div class="example">
+      <h3>이전 layer: A의 <code>h[0, 1]</code> 기울기</h3>
+      <p>A의 neuron 1 activation을 <code>Δ</code>만큼 바꾸면 두 클래스의 점수는 각각 <code>Δ × W2[1, 0]</code>과 <code>Δ × W2[1, 1]</code>만큼 변함. 따라서 이번에는 <strong>한 샘플 안에서</strong> 두 출력의 기여를 합산. 위 그림에 나오지 않은 클래스 0의 연결선도 포함.</p>
+      <p><code>dW</code>와 <code>db</code>는 Update가 쓸 값이고, <code>input_grads</code>는 다음 Backward 호출에서 ReLU가 받을 값.</p>
+    </div>
+  </section>
+
+  <section class="chapter" id="relu" aria-labelledby="relu-title">
+    <h2 id="relu-title">3. ReLU: Forward에서 막힌 자리</h2>
+    <figure class="win">
+      <figcaption class="bar"><span class="lights" aria-hidden="true"><i></i><i></i><i></i></span><span class="source">src/activations.py</span></figcaption>
+      <pre class="hl"><code class="language-python"><span class="k">class</span> <span class="nc">ReLU</span>:
+    <span class="k">def</span> <span class="nf">backward</span>(self, dout):
+        input_grad = dout.copy()
+        input_grad[self.mask] = <span class="mi">0</span>
+        <span class="k">return</span> input_grad</code></pre>
+    </figure>
+    <figure class="diagram">
+      <svg role="img" aria-labelledby="relu-backward-title relu-backward-desc" viewBox="0 0 400 466">
+        <title id="relu-backward-title">ReLU.backward의 배열</title>
+        <desc id="relu-backward-desc">dout은 두 번째 Affine이 넘긴 h의 기울기 [[−0.134471, −0.134471], [0.365529, 0.365529]]. Forward에서 저장한 self.mask = [[False, True], [True, False]]. 복사본에서 mask 자리를 0으로 바꾼 반환값 [[−0.134471, 0], [0, 0.365529]]가 z의 기울기. A의 neuron 0 기울기는 음수여도 통과.</desc>
+        <g font-family="var(--font-code)" font-size="14" fill="var(--ink)"><text x="12" y="24">def backward(self, dout)</text><text x="388" y="24" font-size="12" font-weight="600" fill="var(--s3)" text-anchor="end">dout = h의 기울기</text></g>
+        <g stroke="var(--line)"><path d="M12 40 H388"/><path d="M12 426 H388"/></g>
+        <g fill="none" stroke="var(--line)" stroke-width="1.5"><rect x="130" y="90" width="72" height="40"/><rect x="130" y="130" width="72" height="40"/><rect x="202" y="130" width="72" height="40"/><rect x="130" y="206" width="72" height="40"/><rect x="130" y="246" width="72" height="40"/><rect x="202" y="246" width="72" height="40"/><rect x="130" y="322" width="72" height="40"/><rect x="130" y="362" width="72" height="40"/><rect x="202" y="362" width="72" height="40"/></g>
+        <g fill="var(--s3-soft)" stroke="var(--s3)" stroke-width="2"><rect x="202" y="90" width="72" height="40"/><rect x="202" y="206" width="72" height="40"/><rect x="202" y="322" width="72" height="40"/></g>
+        <g font-family="var(--font-code)" font-size="12.5" font-weight="600" fill="var(--ink)"><text x="12" y="66">dout<tspan font-family="var(--font-body)" font-weight="400" fill="var(--muted)" font-size="11.5">  두 번째 Affine의 반환값</tspan></text><text x="12" y="196">self.mask<tspan font-family="var(--font-body)" font-weight="400" fill="var(--muted)" font-size="11.5">  Forward에서 저장</tspan></text><text x="12" y="312">input_grad[self.mask] = 0<tspan font-family="var(--font-body)" font-weight="400" fill="var(--muted)" font-size="11.5">  return</tspan></text></g>
+        <g font-family="var(--font-body)" font-size="11" fill="var(--muted)"><text x="166" y="86" text-anchor="middle">neuron 0</text><text x="238" y="86" text-anchor="middle">neuron 1</text><text x="122" y="115" text-anchor="end">A</text><text x="122" y="155" text-anchor="end">B</text><text x="122" y="231" text-anchor="end">A</text><text x="122" y="271" text-anchor="end">B</text><text x="122" y="347" text-anchor="end">A</text><text x="284" y="347">음수여도 통과</text><text x="122" y="387" text-anchor="end">B</text></g>
+        <g font-family="var(--font-code)" font-size="15" fill="var(--ink)" text-anchor="middle"><text x="166" y="116">−0.134</text><text x="238" y="116">−0.134</text><text x="166" y="156">0.366</text><text x="238" y="156">0.366</text><text x="166" y="232">False</text><text x="238" y="232">True</text><text x="166" y="272">True</text><text x="238" y="272">False</text><text x="166" y="348">−0.134</text><text x="238" y="348">0</text><text x="166" y="388">0</text><text x="238" y="388">0.366</text></g>
+        <g font-family="var(--font-code)" font-size="13.5" fill="var(--ink)" xml:space="preserve"><text x="12" y="452"><tspan fill="var(--s3)" font-weight="600">dz[0, 1]</tspan>: mask[0, 1] = True → −0.134471 대신 <tspan fill="var(--s3)" font-weight="600">0</tspan></text></g>
+      </svg>
+    </figure>
+    <p>Forward의 같은 자리에서 ReLU 입력은 <code>−1</code>이었음. 그 입력을 조금 바꿔도 여전히 음수라 activation은 0으로 그대로. 따라서 이 경로로는 loss를 바꿀 수 없어 첫 Affine에 0을 전달.</p>
+    <p>막을 칸은 Forward 때 저장한 <code>self.mask</code>로 정함. 지금 들어온 기울기가 음수인지로 판단하는 게 아님.</p>
+  </section>
+
+  <section class="chapter" id="affine1" aria-labelledby="affine1-title">
+    <h2 id="affine1-title">4. 첫 Affine: 이미지 쪽 연결선</h2>
+    <p>이번 <code>Affine.backward</code>의 <code>self.x</code>는 activation이 아니라 원본 입력 <code>x</code>. <code>dout</code>은 ReLU가 넘긴 <code>z</code>의 기울기.</p>
+    <figure class="diagram">
+      <svg role="img" aria-labelledby="affine1-backward-title affine1-backward-desc" viewBox="0 0 400 614">
+        <title id="affine1-backward-title">첫 Affine.backward의 배열</title>
+        <desc id="affine1-backward-desc">forward_inputs는 원본 입력 x = [[2, 1], [1, 2]], output_grads는 ReLU가 넘긴 z의 기울기 [[−0.134471, 0], [0, 0.365529]]. self.dW = x.T @ dout = [[−0.268941, 0.365529], [−0.134471, 0.731059]], self.db = [−0.134471, 0.365529]. dW1[0, 1] = 2×0 + 1×0.365529.</desc>
+        <g font-family="var(--font-code)" font-size="14" fill="var(--ink)"><text x="12" y="24">def backward(self, dout)</text><text x="388" y="24" font-size="12" font-weight="600" fill="var(--s3)" text-anchor="end">같은 Affine.backward</text></g>
+        <g stroke="var(--line)"><path d="M12 40 H388"/><path d="M12 544 H388"/></g>
+        <g fill="none" stroke="var(--line)" stroke-width="1.5"><rect x="202" y="90" width="72" height="40"/><rect x="202" y="130" width="72" height="40"/><rect x="130" y="220" width="72" height="40"/><rect x="130" y="260" width="72" height="40"/><rect x="130" y="350" width="72" height="40"/><rect x="130" y="390" width="72" height="40"/><rect x="202" y="390" width="72" height="40"/><rect x="130" y="480" width="72" height="40"/><rect x="202" y="480" width="72" height="40"/></g>
+        <g fill="var(--s3-soft)" stroke="var(--s3)" stroke-width="2"><rect x="130" y="90" width="72" height="40"/><rect x="130" y="130" width="72" height="40"/><rect x="202" y="220" width="72" height="40"/><rect x="202" y="260" width="72" height="40"/><rect x="202" y="350" width="72" height="40"/></g>
+        <g font-family="var(--font-code)" font-size="12.5" font-weight="600" fill="var(--ink)"><text x="12" y="66">forward_inputs = self.x<tspan font-family="var(--font-body)" font-weight="400" fill="var(--muted)" font-size="11.5">  원본 입력 x</tspan></text><text x="12" y="196">output_grads = dout<tspan font-family="var(--font-body)" font-weight="400" fill="var(--muted)" font-size="11.5">  ReLU의 반환값</tspan></text><text x="12" y="326">self.dW<tspan font-family="var(--font-body)" font-weight="400" fill="var(--muted)" font-size="11.5">  = dW1, shape = W1</tspan></text><text x="12" y="456">self.db<tspan font-family="var(--font-body)" font-weight="400" fill="var(--muted)" font-size="11.5">  = db1</tspan></text></g>
+        <g font-family="var(--font-body)" font-size="11" fill="var(--muted)"><text x="166" y="86" text-anchor="middle">입력 0</text><text x="238" y="86" text-anchor="middle">입력 1</text><text x="122" y="115" text-anchor="end">A</text><text x="122" y="155" text-anchor="end">B</text><text x="166" y="216" text-anchor="middle">neuron 0</text><text x="238" y="216" text-anchor="middle">neuron 1</text><text x="122" y="245" text-anchor="end">A</text><text x="122" y="285" text-anchor="end">B</text><text x="166" y="346" text-anchor="middle">neuron 0</text>
+          <text x="238" y="346" text-anchor="middle">neuron 1</text><text x="122" y="375" text-anchor="end">입력 0</text><text x="122" y="415" text-anchor="end">입력 1</text><text x="166" y="476" text-anchor="middle">neuron 0</text><text x="238" y="476" text-anchor="middle">neuron 1</text><text x="122" y="505" text-anchor="end">b1</text></g>
+        <g font-family="var(--font-code)" font-size="15" fill="var(--ink)" text-anchor="middle"><text x="166" y="116">2</text><text x="238" y="116">1</text><text x="166" y="156">1</text><text x="238" y="156">2</text><text x="166" y="246">−0.134</text><text x="238" y="246">0</text><text x="166" y="286">0</text><text x="238" y="286">0.366</text><text x="166" y="376">−0.269</text><text x="238" y="376">0.366</text><text x="166" y="416">−0.134</text><text x="238" y="416">0.731</text><text x="166" y="506">−0.134</text><text x="238" y="506">0.366</text></g>
+        <g font-family="var(--font-code)" font-size="13.5" fill="var(--ink)" xml:space="preserve"><text x="12" y="570"><tspan fill="var(--s3)" font-weight="600">dW1[0, 1]</tspan> = 2×0 + 1×0.365529 ≈ <tspan fill="var(--s3)" font-weight="600">0.365529</tspan></text></g>
+        <g font-family="var(--font-code)" font-size="11" fill="var(--muted)" text-anchor="middle"><text x="121" y="586">x[0,0]</text><text x="121" y="600">×dz[0,1]</text><text x="198" y="586">x[1,0]</text><text x="198" y="600">×dz[1,1]</text></g>
+      </svg>
+    </figure>
+    <p>A의 neuron 1 경로는 막혔으므로 입력 값이 2여도 이 연결선의 기울기에 기여하지 않음.</p>
+    <p>같은 방식으로 <code>dW1</code>과 <code>db1</code>을 구하고 입력에 대한 기울기를 반환. 기본 MNIST 모델에서는 입력 기울기의 shape가 <code>(B, 784)</code>지만 픽셀은 Update하지 않음. 제공된 <code>TwoLayerNet.backward</code>가 두 Affine의 <code>dW</code>와 <code>db</code>만 <code>model.grads</code>에 모아 Update로 전달.</p>
+  </section>
+
+  <section class="chapter" id="talk" aria-labelledby="talk-title">
+    <h2 id="talk-title">5. 발표 예제: <code>b2[1]</code>의 기울기를 직접 재기</h2>
+    <p>두 샘플과 나머지 값을 고정한 채 <code>b2[1]</code>만 조금 움직여 batch 평균 loss를 다시 계산. 두 점 사이의 평균 변화율을 <code>Affine.backward</code>가 구한 <code>db[1]</code>과 비교.</p>
+    <table>
+      <thead><tr><th scope="col"><code>b2[1]</code></th><th scope="col">batch 평균 loss</th></tr></thead>
+      <tbody>
+        <tr><th scope="row"><code>−0.001</code></th><td><samp data-trace="loss-minus">0.813492844388</samp></td></tr>
+        <tr><th scope="row"><code>+0.001</code></th><td><samp data-trace="loss-plus">0.813030727261</samp></td></tr>
+      </tbody>
+    </table>
+    <table>
+      <thead><tr><th scope="col">계산 방법</th><th scope="col">loss의 기울기</th></tr></thead>
+      <tbody>
+        <tr><th scope="row">loss 차이 ÷ 0.002</th><td><samp data-trace="numeric">−0.231058563</samp></td></tr>
+        <tr class="highlight"><th scope="row"><code>Affine.backward</code>의 <code>db[1]</code></th><td><samp data-trace="analytic">−0.231058579</samp></td></tr>
+      </tbody>
+    </table>
+    <p class="lead">반올림 전 두 값의 차이: 약 <code>1.51×10<sup>−8</sup></code>.</p>
+    <p>발표에서 보여줄 것: <code>b2[1]</code>을 올리면 두 샘플의 클래스 1 점수가 함께 올라감. 같은 칸의 loss 변화율을 직접 재니 A와 B의 기울기를 더한 값과 거의 일치.</p>
+    <p>이 비교에는 실제 <code>Affine</code>과 <code>ReLU</code>를 호출하고 softmax와 loss는 과제의 식을 사용. 제공된 <code>gradient_check()</code>도 수치 미분과 Backward 결과를 비교하지만, 이 예제가 전체 과제 검증의 통과 결과는 아님.</p>
+  </section>
+
+  <footer><nav class="note-links" aria-label="이전과 다음 단계"><a rel="prev" href="loss.html">← 이전: Loss</a><a rel="next" href="update.html">다음: Update →</a></nav></footer>
+</main>
+</body>
+</html>

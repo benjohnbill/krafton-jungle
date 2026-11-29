@@ -1,0 +1,67 @@
+html { font-size: 19px; }
+body { font-size: 1rem; word-break: keep-all; overflow-wrap: break-word; }
+.wrap { max-width: 900px; margin: 0 auto; padding: 32px 16px 72px; display: flex; flex-direction: column; }
+.wrap > * { min-width: 0; }
+h1, h2, h3, p, pre, figure { margin: 0; }
+h1, h2, h3 { font-family: var(--font-head); }
+h1 { margin-top: 12px; font-size: 1.95rem; line-height: 1.25; }
+h2 { font-size: 1.56rem; line-height: 1.35; }
+h3 { font-size: 1.25rem; line-height: 1.4; }
+p { max-width: 69ch; }
+p + p, .chapter > * + *, .example > * + * { margin-top: 14px; }
+.chapter { margin-top: 64px; scroll-margin-top: 20px; }
+.example + .example { margin-top: 28px; }
+.lead { font-size: 1.1rem; line-height: 1.75; }
+.detail-line, figcaption { font-size: .85rem; }
+a { text-underline-offset: .18em; }
+a:focus-visible { outline: 2px solid var(--s3); outline-offset: 3px; }
+.note-links { display: flex; flex-wrap: wrap; gap: 4px 20px; margin-top: 12px; font-size: .85rem; }
+.note-links a { display: inline-block; padding-block: 5px; }
+footer { margin-top: 32px; border-top: 1px solid var(--line); padding-top: 12px; }
+footer .note-links { margin-top: 0; }
+code, samp { overflow-wrap: anywhere; }
+pre { background: var(--surface-2); border-radius: 4px; padding: 12px 14px; white-space: pre-wrap; overflow-wrap: anywhere; font-size: 16px; line-height: 1.6; }
+pre code, pre samp { padding: 0; background: transparent; font: inherit; }
+/* Week 13 Ayu Light colors, darkened only where needed for text contrast. */
+.win { border: 1px solid var(--line); border-radius: 10px; background: #fcfcfc; color: #5c6166; }
+.win .bar { display: flex; align-items: center; gap: 12px; padding: 10px 14px 0; }
+.win .lights { display: flex; flex: none; gap: 8px; }
+.win .lights i { width: 12px; height: 12px; border-radius: 50%; }
+.win .lights i:nth-child(1) { background: #ff5f56; }
+.win .lights i:nth-child(2) { background: #ffbd2e; }
+.win .lights i:nth-child(3) { background: #27c93f; }
+.win .source { min-width: 0; white-space: pre-wrap; overflow-wrap: anywhere; color: #6f747b; font: 13px var(--font-block, var(--font-code)); }
+.win .hl { background: transparent; font-family: var(--font-block, var(--font-code)); }
+.win .k { color: #ab612a; }
+.win .nc { color: #2c79b1; }
+.win .nf { color: #9a6b00; }
+.win .mi { color: #8765aa; }
+.win .s { color: #5f7e00; }
+.win .c1 { color: #727478; }
+@media (prefers-color-scheme: dark) {
+  .win { background: #1a1820; color: #f7f7f8; }
+  .win .source { color: #b4aebd; }
+  .win .k { color: #bf8fef; }
+  .win .nc { color: #ef8f93; }
+  .win .nf { color: #ef8fd7; }
+  .win .mi { color: #efb78f; }
+  .win .s { color: #8fef8f; }
+  .win .c1 { color: #c7b6d8; }
+}
+table { width: 100%; margin-top: 10px; border-collapse: collapse; border: 1px solid var(--line); font-size: .85rem; font-variant-numeric: tabular-nums; }
+caption { text-align: left; font-weight: 600; padding-bottom: 5px; }
+th, td { vertical-align: top; padding: 7px 8px; border-bottom: 1px solid var(--line); text-align: left; }
+.highlight { background: var(--s3-soft); font-weight: 600; }
+.highlight code { background: transparent; padding: 0; }
+.diagram { max-width: 420px; }
+.diagram svg { display: block; width: 100%; height: auto; }
+.diagram figcaption { margin-top: 8px; }
+@media (max-width: 430px) {
+  .wrap { padding-inline: 12px; }
+  th, td { padding: 6px 4px; }
+  pre { font-size: 14px; }
+}
+@media print {
+  .wrap { max-width: none; padding-block: 0; }
+  figure, table { break-inside: avoid; }
+}

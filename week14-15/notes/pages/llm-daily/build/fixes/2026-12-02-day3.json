@@ -1,0 +1,11 @@
+{
+ "select": {"day": 3},
+ "spell": {"max_lengh": "max_length"},
+ "fix": {
+  "1607": [["***7***", "4"]],
+  "1616": [["`sample`", "`stride`"]],
+  "1621": [["`sample`", "`stride`"], ["특정 토큰의 반복으로", "같은 텍스트를 여러 번 보면서"]],
+  "1634": [["Token마다", "칸마다"], ["`sample`은 그 token들을 담은 1차원 벡터", "`sample`은 token ID를 담은 1차원 벡터 두 줄(input, target)"]]
+ },
+ "evidence": {"1604": "#trace", "1610": "#trace", "1624": "#embedding"}
+}

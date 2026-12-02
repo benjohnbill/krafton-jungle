@@ -45,3 +45,15 @@ _Avoid_: 쌍, 짝, 인접 쌍
 **BPE**:
 Byte pair encoding: the tokenizer that joins the most frequent **pair** into a new **merge token** again and again, until the **vocabulary** reaches its size or no pair occurs twice.
 _Avoid_: 바이트 페어 인코딩, 토크나이저 (for BPE alone)
+
+**sample**:
+One (input, target) pair that `GPTDatasetV1` cuts from the list of **token IDs**: `dataset[i]`. Both rows have `max_length` **tokens**; the target row is the input row moved one token later. Not the sampling step of generation (picking one token by probability).
+_Avoid_: 조각, 샘플, 윈도, chunk
+
+**token embedding**:
+The table `tok_emb` (`vocab_size` rows, `emb_dim` columns) and the row it gives for one **token ID**: a vector for what the token is. The same token gives the same row at every position. Random at first, then trained.
+_Avoid_: 토큰 임베딩, 단어 벡터
+
+**position embedding**:
+The table `pos_emb` (`context_length` rows) and the row it gives for one position in a **sample**: a vector for where the token is. The model adds it to the **token embedding**, so the same token at two positions gives two vectors. Random at first, then trained.
+_Avoid_: 위치 임베딩, 위치 정보 (for the table)

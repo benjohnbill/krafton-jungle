@@ -1,14 +1,16 @@
 #!/usr/bin/env python3
 """Build one LLM daily page from its template and his Logseq notes.
 
-    python3 render.py YYYY-MM-DD           render from snapshots/YYYY-MM-DD.json
-    python3 render.py YYYY-MM-DD --fetch   read the Logseq journal first, then render
+    python3 render.py PAGE           render from snapshots/PAGE.json
+    python3 render.py PAGE --fetch   read the Logseq journal first, then render
 
-Inputs per date:
-    pages/DATE.html      page template with /*STYLE*/ and <!--SUMMARY-->
-    fixes/DATE.json      spelling, corrections, evidence links, image alt text, block selection
-    snapshots/DATE.json  the selected Logseq blocks (written by --fetch)
-Output: ../DATE.html. Rules: week14-15/AGENTS.md, "Daily sharing".
+PAGE is the date (YYYY-MM-DD), or YYYY-MM-DD-dayN for a second Day on the same date;
+the journal page is always the one of the date.
+Inputs per page:
+    pages/PAGE.html      page template with /*STYLE*/ and <!--SUMMARY-->
+    fixes/PAGE.json      spelling, corrections, evidence links, image alt text, block selection
+    snapshots/PAGE.json  the selected Logseq blocks (written by --fetch)
+Output: ../PAGE.html. Rules: week14-15/AGENTS.md, "Daily sharing".
 """
 import base64
 import hashlib
@@ -64,16 +66,18 @@ def slim(b):
 
 
 def select(blocks, rule):
-    """Default: the h1 block `Day N - ...`, its children, then its siblings up to the next h1."""
-    if rule:  # {"children_of": [id, ...]}: the children of each block, a gap between groups
+    """Default: the first h1 block `Day N - ...` ({"day": N}: that Day's), its children,
+    then its siblings up to the next h1."""
+    if rule and "children_of" in rule:  # the children of each block, a gap between groups
         out = []
         for i in rule["children_of"]:
             if out:
                 out.append({})
             out += next(b for b in walk(blocks) if b.get("db/id") == i).get("block/children", [])
         return out
+    head = rf"Day {rule['day']}\b" if rule else r"Day \d+\b"
     for n, b in enumerate(blocks):
-        if b.get("logseq.property/heading") == 1 and re.match(r"Day \d+\b", b.get("block/title", "")):
+        if b.get("logseq.property/heading") == 1 and re.match(head, b.get("block/title", "")):
             out = list(b.get("block/children", []))
             for s in blocks[n + 1:]:
                 if s.get("logseq.property/heading") == 1:
@@ -175,6 +179,9 @@ class Renderer:
             elif t.startswith("|"):
                 body = table(t)
                 cls.append("tbl")
+            elif "\n" in t:  # his hand-aligned lines: one line each, the alignment indent dropped
+                first, *rest = inline(self.text_of(b)).split("\n")
+                body = first + "".join(f'<span class="cont">{line.strip()}</span>' for line in rest)
             else:
                 body = inline(self.text_of(b))
                 h = b.get("logseq.property/heading")
@@ -205,7 +212,7 @@ def main():
     fixes = json.loads(fixes_path.read_text()) if fixes_path.exists() else {}
     snap = HERE / "snapshots" / f"{day}.json"
     if "--fetch" in sys.argv:
-        blocks = [slim(b) for b in select(logseq_page(journal_title(date.fromisoformat(day))),
+        blocks = [slim(b) for b in select(logseq_page(journal_title(date.fromisoformat(day[:10]))),
                                           fixes.get("select"))]
         fetch_assets(blocks)
         snap.write_text(json.dumps(blocks, ensure_ascii=False, indent=1) + "\n")

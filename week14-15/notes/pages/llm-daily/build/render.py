@@ -10,7 +10,7 @@ Inputs per page:
     pages/PAGE.html      page template with /*STYLE*/ and <!--SUMMARY-->
     fixes/PAGE.json      spelling, corrections, evidence links, image alt text, block selection
     snapshots/PAGE.json  the selected Logseq blocks (written by --fetch)
-Output: ../PAGE.html. Rules: week14-15/AGENTS.md, "Daily sharing".
+Output: ../PAGE.html. Rules and steps: ../README.md.
 """
 import base64
 import hashlib

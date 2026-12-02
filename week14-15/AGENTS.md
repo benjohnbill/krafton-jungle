@@ -23,7 +23,7 @@ Course words (LMS `learning/1325`, read 2026-11-26): "AI는 개념 이해, PyTor
 - `mnist`: `statement-1326.md` (LMS `learning/1326`) and the template README. Book: 『밑바닥부터 시작하는 딥러닝』 chapters 1–6.
 - `LLM-from-scratch`: `statement-1325.md` (LMS `learning/1325`), the template README and `HINTS.md`. Book: 『밑바닥부터 만들면서 배우는 LLM』, source https://github.com/rickiepark/llm-from-scratch.
 - Spoiler list: none. Quote the statements, `HINTS.md`, and the book source freely (user said 2026-11-26).
-- Sheets (`mnist`): `notes/sheets/mnist/<stage>.md`. Glossary: `GLOSSARY.md` in this directory.
+- Sheets (`mnist`): `notes/sheets/mnist/<stage>.md`. Glossary: `LLM-from-scratch` terms are in the site glossary, `../benjohnbill.github.io/GLOSSARY.md` § "LLM (week14-15)", the one source for the pages and this work (user decided 2026-12-03). `mnist` terms stay in `GLOSSARY.md` in this directory.
 
 ## LLM plan (grilling, user approved 2026-12-01)
 
@@ -33,14 +33,11 @@ The coach's direction outranks LMS fidelity: study when a device is used, by run
 - **P1**: hyperparameter experiments, each written as problem → device → result: (a) `learning_rate` and the loss curve, (b) model size and the train–val gap, (c) `drop_rate` and `weight_decay` against that gap, (d) `temperature` and `top_k` in generation, (e) which layers to freeze in fine-tuning. Cut order is decided on Day 7.
 - **P2**: one-line definitions: softmax, GELU, LayerNorm internals, byte-level UTF-8 details, AdamW, `grad_clip`. **P3**: backprop derivations for attention and LayerNorm, Basic on CPU to the end, KV cache, instruction tuning, the Karpathy 3.5-hour talk.
 - A tier is a draft: a P2 item moves to P1 when an experiment breaks its definition.
-- Definitions: one line in `GLOSSARY.md`, enough to predict an experiment result. When an experiment breaks one, overwrite it; the old definition and why it broke go in that day's page.
+- Definitions: one line in the site glossary (see "Glossary" above), enough to predict an experiment result. When an experiment breaks one, overwrite it; the old definition and why it broke go in that day's page.
 - Schedule: transcription of Day 2–7 by 2026-12-05; 2026-12-06 to 12-09 for P1 experiments and `REPORT.md`. Presentation 2026-12-10. On a transcription day, check only one sentence per part: what problem appears without it.
 - No transcription sheet for `LLM-from-scratch`. `selfcheck.py` shows progress. Open questions go in `notes/llm-questions.md`, each with the Day whose code answers it. Work on a question after he passes that Day. His one-line answer goes on that day's page.
 - Experiment code and PNG figures: `LLM-from-scratch/experiments/` on `CJG`, so teammates can rerun them and `REPORT.md` §4 can use them.
-- Daily sharing: one page per day, `notes/pages/llm-daily/YYYY-MM-DD.html`, figures embedded so the page is one file. A second Day on the same date gets `YYYY-MM-DD-dayN.html`, and its fixes file sets `"select": {"day": N}` (first: Day 3 on 2026-12-02). The agent writes it at close. No Claude trace and no form of address. Deploy per memory `notes-always-deploy`; on Pages, the "LLM" hub in the week14-15 group, phase `Daily`.
-- Daily page shape (user said 2026-12-02): under the h1, only the date. Then four sections in this order: `1. Table` (the flow, with today's part marked), `2. Summary`, `3. Evidence`, `4. Questions` (h3 `Solved Problems` and `Questions to Day N+1`). Section and h3 names are English. Do not add agent lead lines, color legends, or pass lines.
-- `2. Summary` is his Logseq summary (user approved 2026-12-02). Build: `python3 notes/pages/llm-daily/build/render.py YYYY-MM-DD --fetch`. The renderer reads the journal page of that date in graph `main-trial`. The summary starts at the h1 block `Day N - …` and ends before the next h1. It keeps his tree, his heading levels (one level lower), and his numbered blocks. Spelling fixes, corrections (red strike, fix in green), and `Evidence →` links go in `build/fixes/YYYY-MM-DD.json`. His own `~~strike~~` stays gray. Never edit his Logseq blocks. If the journal has no `Day N` block, publish without section 2 and say so in the close report: a close does not always follow his notes.
-- `3. Evidence` keeps only what his summary does not hold. Transcription day: hand trace, measurements with his prediction quoted above them, `selfcheck` answers in a fold. Experiment day: problem figure, changed value, prediction, result figure, next improvement.
+- Daily sharing: one page per Day, `notes/pages/llm-daily/`. The agent writes it at close and publishes it on Pages. Page shape, build, and publish steps: `notes/pages/llm-daily/README.md`.
 - PRs: open one only when the team picks an implementation to merge. Daily sharing is the Pages URL in Slack.
 
 ## Environment
@@ -49,7 +46,7 @@ The coach's direction outranks LMS fidelity: study when a device is used, by run
 - Python 3.12 in a `uv` venv, not conda. conda is not installed on this machine (user said 2026-11-26: keep `uv`). `week14-15/.venv` serves `mnist` and `lab/dlfs-course/`: `uv venv --python 3.12 .venv`, then `uv pip install --python .venv/bin/python -r mnist/requirements.txt`. `week14-15/.venv-llm` serves `LLM-from-scratch`, with CPU-only torch (no GPU on this machine): `uv venv --python 3.12 .venv-llm`, then `uv pip install --python .venv-llm/bin/python --torch-backend cpu -r LLM-from-scratch/requirements.txt` (about 1 GB; a plain `--index-url` install pulled the CUDA build, 5.4 GB). The template README's conda commands give the same packages. `mnist` code he writes uses numpy, math, random, time, matplotlib, and pytest only.
 - Data, checkpoints, tokens, and personal environment files are never committed (course rule).
 
-Verify, in order: (1) the terms for the stage are in `GLOSSARY.md` (and, for `mnist`, the sheet); (2) agent-generated tests in his own test files, separate from the template `tests/`; (3) `pytest` for the current Day and every earlier Day, and in the same command `ruff check` on the `src/` files he changed (rules from the repository's `pyproject.toml`; only changed files, because the stubs of later Days trip F401); (4) `python tools/selfcheck.py --day N` (`LLM-from-scratch`); gradient check and a falling loss (`mnist`).
+Verify, in order: (1) the terms for the stage are in the glossary (see "Glossary" above; for `mnist`, also the sheet); (2) agent-generated tests in his own test files, separate from the template `tests/`; (3) `pytest` for the current Day and every earlier Day, and in the same command `ruff check` on the `src/` files he changed (rules from the repository's `pyproject.toml`; only changed files, because the stubs of later Days trip F401); (4) `python tools/selfcheck.py --day N` (`LLM-from-scratch`); gradient check and a falling loss (`mnist`).
 
 Board: none (team board, owned by the team)
 

@@ -1,0 +1,91 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Day 1: 다음 token 하나를 고르는 모델</title>
+<link rel="stylesheet" href="https://benjohnbill.github.io/assets/site.css">
+<style>
+/*STYLE*/
+
+/* page only: one bar per temperature, split by the probability of each top-5 token; the table below carries the numbers */
+.bars { margin: 18px 0 0; display: flex; flex-direction: column; gap: 10px; }
+.bar { display: grid; grid-template-columns: 4.2rem minmax(0, 1fr); align-items: center; gap: 10px; }
+.bar .k { font-family: var(--font-code); font-size: .85rem; }
+.bar .seg { display: flex; height: 1.6rem; border: 1px solid var(--line); border-radius: 3px; overflow: hidden; }
+.seg span { min-width: 0; }
+.c1 { background: var(--s3); }
+.c2 { background: color-mix(in srgb, var(--s3) 60%, var(--s3-rail)); }
+.c3 { background: var(--s3-rail); }
+.c4 { background: color-mix(in srgb, var(--s3-rail) 50%, var(--s3-soft)); }
+.c5 { background: var(--s3-soft); }
+.sw { display: inline-block; width: .8em; height: .8em; margin-right: 8px; border: 1px solid var(--line); vertical-align: -1px; }
+</style>
+</head>
+<body>
+<main class="wrap">
+<a class="home" href="https://benjohnbill.github.io/">← 학습 기록</a>
+
+<h1>Day 1: 다음 token 하나를 고르는 모델</h1>
+<p class="sub">2026-12-01</p>
+
+<h2>1. Table</h2>
+<ol class="pipe">
+<li><span class="st">text → token ID</span><span class="cd"><code>src/bpe.py</code> BPE</span><span class="dy">Day 2</span></li>
+<li><span class="st">token ID → input과 target</span><span class="cd"><code>src/dataset.py</code> <code>GPTDatasetV1</code></span><span class="dy">Day 3</span></li>
+<li><span class="st">token ID → vector (embedding)</span><span class="cd"><code>src/model.py</code> <code>tok_emb</code>, <code>pos_emb</code></span><span class="dy">Day 3, 7</span></li>
+<li><span class="st">attention</span><span class="cd"><code>src/attention.py</code></span><span class="dy">Day 4, 5</span></li>
+<li><span class="st"><code>TransformerBlock</code> × N</span><span class="cd"><code>src/model.py</code> <code>LayerNorm</code>, <code>FeedForward</code></span><span class="dy">Day 6</span></li>
+<li><span class="st">logits → loss, 다음 token</span><span class="cd"><code>src/model.py</code> <code>GPTModel</code>, <code>src/train.py</code> <code>calc_loss_batch</code></span><span class="dy">Day 7</span></li>
+<li><span class="st">감성 분류</span><span class="cd"><code>src/finetune.py</code> <code>out_head</code> 교체</span><span class="dy">Day 8</span></li>
+</ol>
+
+<!--SUMMARY-->
+
+<h2>3. Evidence</h2>
+<h3 id="temperature">Temperature: <a href="https://poloclub.github.io/transformer-explainer/">Transformer Explainer</a>, top-k 5</h3>
+<blockquote>
+<p>“temperature가 높으면 비교적 낮은 확률의 단어들도 선택을 하도록 하는 거지.”</p>
+<p>“token의 확률들이 실제로 '채택률'을 말하는 거라면, 좀 더 관대해지지 않을까 싶어.”</p>
+<p>“확률값들이 뒤죽박죽일 때, 어느 정도 고르게 분산시켜주지 않을까 싶은 거지.”</p>
+</blockquote>
+
+<div class="bars" role="img" aria-label="temperature 0.2, 0.8, 2에서 상위 5개 token의 확률. temperature가 클수록 1위 비율이 줄고 나머지가 늘어남">
+<div class="bar"><span class="k">T=0.2</span><div class="seg"><span class="c1" style="flex:97.66"></span><span class="c2" style="flex:2.07"></span><span class="c3" style="flex:.01"></span><span class="c4" style="flex:.01"></span><span class="c5" style="flex:.01"></span></div></div>
+<div class="bar"><span class="k">T=0.8</span><div class="seg"><span class="c1" style="flex:54.67"></span><span class="c2" style="flex:20.87"></span><span class="c3" style="flex:12.09"></span><span class="c4" style="flex:6.26"></span><span class="c5" style="flex:6.11"></span></div></div>
+<div class="bar"><span class="k">T=2</span><div class="seg"><span class="c1" style="flex:32.64"></span><span class="c2" style="flex:22.21"></span><span class="c3" style="flex:17.85"></span><span class="c4" style="flex:13.72"></span><span class="c5" style="flex:13.58"></span></div></div>
+</div>
+
+<table>
+<tr><th>token</th><th class="num">T=0.2</th><th class="num">T=0.8</th><th class="num">T=2</th></tr>
+<tr><td><span class="sw c1"></span>visualize</td><td class="num">97.66%</td><td class="num">54.67%</td><td class="num">32.64%</td></tr>
+<tr><td><span class="sw c2"></span>create</td><td class="num">2.07%</td><td class="num">20.87%</td><td class="num">22.21%</td></tr>
+<tr><td><span class="sw c3"></span>see</td><td class="num">&lt;0.01%</td><td class="num">12.09%</td><td class="num">17.85%</td></tr>
+<tr><td><span class="sw c4"></span>make</td><td class="num">&lt;0.01%</td><td class="num">6.26%</td><td class="num">13.72%</td></tr>
+<tr><td><span class="sw c5"></span>easily</td><td class="num">&lt;0.01%</td><td class="num">6.11%</td><td class="num">13.58%</td></tr>
+</table>
+<p>T=2에서 실제로 뽑힌 token: <code>make</code> (4위)</p>
+
+<blockquote><p>“확률값을 다른 녀석들한테 나눠주는 느낌”</p></blockquote>
+<ul class="plain">
+<li>1위와 나머지의 차이가 줄어듦</li>
+<li>순서는 slider 최대에서도 그대로</li>
+<li>상위 5개 밖 token은 계속 0%: temperature가 아니라 top-k가 자른 것</li>
+</ul>
+
+<h2>4. Questions</h2>
+<h3>Deferred Terms</h3>
+<table>
+<tr><th>용어</th><th>지금 정의</th><th>닫히는 Day</th></tr>
+<tr><td>학습과 생성의 차이</td><td>“각 단어들은 '자기 앞에 있는 단어들'을 ctx로 삼고 추론을 한 결과로 다음 단어를 뱉는다”</td><td>Day 3, 7</td></tr>
+<tr><td><code>SMOKE_CONFIG</code> 규모</td><td>아직 없음</td><td>Day 7</td></tr>
+<tr><td>logits <code>(B, T, V)</code></td><td>“softmax에 들어가는 맨마지막 예측값 생성 직전 input”</td><td>Day 3, 7</td></tr>
+<tr><td>cross entropy</td><td>“softmax에서 대략적으로 0~1 사이에 매핑하는 방법 중 하나”</td><td>Day 7</td></tr>
+<tr><td>Q, K, V와 attention 격자</td><td><span class="ln">첫 추측: “input -&gt; softmax -&gt; 실제 출력 확률”</span><span class="ln">확인한 것: Softmax 격자의 <code>to</code> 행 합 = 1</span></td><td>Day 4</td></tr>
+<tr><td>causal mask</td><td>“각 token간의 단절을 의도한다”</td><td>Day 5</td></tr>
+</table>
+
+<p class="next"><a href="2026-12-02.html">Day 2: text를 token ID로 바꾸는 BPE →</a></p>
+</main>
+</body>
+</html>

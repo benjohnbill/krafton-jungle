@@ -1,0 +1,303 @@
+[
+ {
+  "db/id": 1356,
+  "block/title": "LLM 요약(8분 영상)",
+  "logseq.property/heading": 2,
+  "block/children": [
+   {
+    "db/id": 1336,
+    "block/title": "**LLM은 다음에 올 단어를 예측하는 함수이다.**",
+    "block/children": [
+     {
+      "db/id": 1338,
+      "block/title": "사용자가 입력한 값을 앞부분으로 넣고, 그 뒷부분을 예측하는 모델"
+     }
+    ]
+   },
+   {
+    "db/id": 1340,
+    "block/title": "***Method*** : 맨 처음에는 무작위로 Parameter가 설정되지만, 그 이후에 사전학습 데이터(예시 텍스트)를 통해 다듬어진다. 마지막 단어를 제외한 모든 것을 예시로 주고, `예측값 - 실제 정답`을 비교해서 역전파로 가중치 조정"
+   },
+   {
+    "db/id": 1341,
+    "block/title": ""
+   },
+   {
+    "db/id": 1339,
+    "block/title": "Question 1. RLHF(인간 피드백을 통한 강화학습)는 왜 필요할까?",
+    "logseq.property/heading": 3,
+    "block/children": [
+     {
+      "db/id": 1358,
+      "block/title": "정답을 하나의 단어로 줄 수가 없기 때문인가? 즉, 단위의 차이인가?'"
+     },
+     {
+      "db/id": 1368,
+      "block/title": "***Answer 1.*** : 사전 학습에는 정답이 있다. `인터넷 문장에서 실제로 다음에 온 token이 정답이다.`"
+     },
+     {
+      "db/id": 1369,
+      "block/title": "그러나, `질문에 도움이 되게 답을 말해라`라고 학습을 받지는 않는다."
+     },
+     {
+      "db/id": 1374,
+      "block/title": ""
+     },
+     {
+      "db/id": 1370,
+      "block/title": "***Answer 2.*** : 좋은 답변은 정답이 하나가 아니다."
+     },
+     {
+      "db/id": 1373,
+      "block/title": "괜찮은 답변은 여러 개가 있을 수 있고, `좋고 나쁨은 답변 전체를 보고 나서야 판단할 수가 있다`"
+     }
+    ]
+   },
+   {
+    "db/id": 1367,
+    "block/title": ""
+   },
+   {
+    "db/id": 1422,
+    "block/title": "",
+    "block/children": [
+     {
+      "db/id": 1376,
+      "block/title": "=> 우리 과제에는 RLHF가 없다. 하지만, `정답이 여러개`이거나 `질문에 도움이 되는 답변`을 만들고자 한다면, RLHF를 도입할 수는 있다."
+     },
+     {
+      "db/id": 1375,
+      "block/title": ""
+     },
+     {
+      "db/id": 1359,
+      "block/title": "Question 2. `순방향 신경망`이라는 또 다른 작업? 그게 뭔데?",
+      "logseq.property/heading": 3,
+      "block/children": [
+       {
+        "db/id": 1389,
+        "block/title": ""
+       },
+       {
+        "db/id": 1378,
+        "block/title": "***Answer 1.*** Feed-Forward Network :"
+       },
+       {
+        "db/id": 1388,
+        "block/title": "Linear -> Activation function -> Linear (~ mnist)"
+       },
+       {
+        "db/id": 1383,
+        "block/title": ""
+       },
+       {
+        "db/id": 1386,
+        "block/title": "TransformerBlock has two steps",
+        "logseq.property/heading": 4
+       },
+       {
+        "db/id": 1390,
+        "block/title": "**attention** : token 사이에서 정보를 섞는다.",
+        "logseq.property/order-list-type": true,
+        "block/children": [
+         {
+          "db/id": 1392,
+          "block/title": "\"이 단어가 앞의 어떤 단어를 참고해야 하지?\""
+         }
+        ]
+       },
+       {
+        "db/id": 1391,
+        "block/title": "**feed-forward** : 섞은 결과를 token 하나씩 따로 가공",
+        "logseq.property/order-list-type": true,
+        "block/children": [
+         {
+          "db/id": 1393,
+          "block/title": "token 사이에서는 정보가 서로 오가지 않는다."
+         }
+        ]
+       }
+      ]
+     }
+    ]
+   }
+  ]
+ },
+ {},
+ {
+  "db/id": 1401,
+  "block/title": "2026-12-01-20-53-43",
+  "logseq.property.asset/checksum": "ec4e15806db12d79921e4c308c72b7c4696130b9cc28245cb6451c31d8b68723",
+  "block/children": [
+   {
+    "db/id": 1403,
+    "block/title": "Query : 내가 찾는 것 : 행"
+   },
+   {
+    "db/id": 1404,
+    "block/title": "key : 이름표 : 열"
+   },
+   {
+    "db/id": 1405,
+    "block/title": "Value : 실제로 건네줄 내용 : 초록 선이 Out으로 가는 길"
+   }
+  ]
+ },
+ {
+  "db/id": 1406,
+  "block/title": "",
+  "block/children": [
+   {
+    "db/id": 1407,
+    "block/title": "***Core Insight*** : 각 단어는 자기 앞에 있는 단어들만 참고해서, 다음 단어를 내놓는다."
+   }
+  ]
+ },
+ {
+  "db/id": 1402,
+  "block/title": ""
+ },
+ {
+  "db/id": 1384,
+  "block/title": "Today's Core Questions [Transformer Explainer](https://poloclub.github.io/transformer-explainer/)",
+  "logseq.property/heading": 3
+ },
+ {
+  "db/id": 1395,
+  "block/title": ""
+ },
+ {
+  "db/id": 1331,
+  "block/title": "1. 사전 학습과 미세 튜닝은 각각 어떤 데이터로 무엇을 학습하는가?",
+  "block/children": [
+   {
+    "db/id": 1413,
+    "block/title": "사전 학습은 인터넷에 존재하는 수많은 텍스트를 정답값으로 설정함에 따라 이루어진다. 다음에 올 정답이 정해져 있고, 그에 따라 mnist가 그러했듯 loss를 측정하여 parameter(weight) 값을 조정하는 것이다. 미세 튜닝은, 아직 잘 모르겠다.",
+    "block/children": [
+     {
+      "db/id": 1416,
+      "block/title": "**Refine** : 미세 튜닝은 `정답이 붙은 작은 데이터로 한 가지 일을 더 가르치는 일`이다. 각각 `긍정(1)과 부정(0)`이 붙어있다. 그 데이터로 **감성 분류**를 가르친다."
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "db/id": 1412,
+  "block/title": ""
+ },
+ {
+  "db/id": 1335,
+  "block/title": "2. 레이블 없는 텍스트만으로 사전 학습할 수 있는 이유는 무엇인가?",
+  "block/children": [
+   {
+    "db/id": 1397,
+    "block/title": "레이블이 뭔지는 모르겠다. 하지만, 텍스트만으로 사전학습할 수 있는 이유는 간단해 보인다. 이미 정답이 다 리스트업이 되어있고, 그 정답들 안에서 확률에 따라 어떠한 출력을 고를 지 정하기 때문이다.",
+    "block/children": [
+     {
+      "db/id": 1410,
+      "block/title": "**Refine** : Lable은 `예제마다 붙어있는 정답(mnist에서 사진마다 붙어있던 숫자(0~9)`이다."
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "db/id": 1417,
+  "block/title": ""
+ },
+ {
+  "db/id": 1334,
+  "block/title": "3. 인코더 기반 모델(BERT)과 디코더 기반 모델(GPT)은 무엇이 다른가?",
+  "block/children": [
+   {
+    "db/id": 1398,
+    "block/title": "BERT하고 GPT가 무엇인 지에 대한 정의를 몰라서 답변이 정확하게 불가능하다. 검색을 했을 때 나온 바로는, BERT는 `문장 전체를 보고 각 단어의 의미를 벡터로 변환`하는 모델이고 GPT와 같은 디코더 기반 모델은 `지금까지 생성한 내용을 바탕으로 다음 토큰을 하나씩 예측하는 모델`이다.",
+    "block/children": [
+     {
+      "db/id": 1418,
+      "block/title": "=> BERT는 '뒤집혀있는 회색 삼각형'이 없다."
+     }
+    ]
+   },
+   {
+    "db/id": 1411,
+    "block/title": ""
+   }
+  ]
+ },
+ {
+  "db/id": 1333,
+  "block/title": "4. GPT는 다음 token 예측만 학습하는데 어떻게 긴 문장을 생성하는가?",
+  "block/children": [
+   {
+    "db/id": 1400,
+    "block/title": "GPT가 긴 문장을 생성할 수 있는 이유는 단순하다. 긴 문장에서도 한 단어마다 다음 token 예측을 수행하기 때문이다. 특별할 것이 없다. ~~긴 문장에 있는 단어들은 각각 인터넷 어딘가에 있는 데이터들을 테이블 형태로 보관됐다가, 맥락에 따라 확률값에 의해 산출된다.~~ 그리고, 그 산출물인 단어들은 마찬가지로 다음 token의 근거가 된다. 이 과정을 반복할 뿐이다.",
+    "block/children": [
+     {
+      "db/id": 1415,
+      "block/title": "**Refine** : *모델이 저장하는 것은 가중치 숫자 뿐이다. 다음 단어의 확률은 그 숫자로 그때그때 계산한다. mnist모델이 사진을 저장하지 않고 `W`와 `b`만 들고 있는 것과 같다.*"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "db/id": 1399,
+  "block/title": ""
+ },
+ {
+  "db/id": 1419,
+  "block/title": "왜 embedding의 파라미터 수가 unembedding의 파라미터 수와 같을까?",
+  "logseq.property/order-list-type": true
+ },
+ {
+  "db/id": 1438,
+  "block/title": "영상에서 넘어간 `위치 정보 인코딩`과 `Embedding`과 `Attention` 사이에 존재한다고 하는 `Layer 사이 정규화`는 무엇인가? 어디에 쓰는 것이고, 왜 하는가?",
+  "logseq.property/order-list-type": true
+ },
+ {
+  "db/id": 1424,
+  "block/title": "**벡터 공간에서의 방향은 의미를 뜻한다.** `비슷한 의미`를 지닌 단어는, 하나 이상의 차원에서 `비슷한 방향`을 가진다. 그렇다면, 그러한 방향성을 수학적으로 어떻게 배치하는가?",
+  "logseq.property/order-list-type": true
+ },
+ {
+  "db/id": 1425,
+  "block/title": "수학적 modelling에 따라 각 token마다의 특징의 개수가 곧 weight이 되는 것으로 보인다.",
+  "logseq.property/order-list-type": true
+ },
+ {
+  "db/id": 1440,
+  "block/title": "`Softmax()`를 가장 마지막에 두는 것이 가장 효율적이라고 했는데, 그 말은 맨 끝에 두지 않는 경우의 수도 있다는 것인가? 왜 `효율적`이라는 단어를 썼을까?",
+  "logseq.property/order-list-type": true
+ },
+ {
+  "db/id": 1441,
+  "block/title": "`Context Size`는 어떻게 정해지는 것일까? 무작정 늘리면 무슨 문제가 벌어지는가? 혹은, 애초에 파라미터 수에 따라 결정론적인 한계점(천장)이 존재하나?",
+  "logseq.property/order-list-type": true
+ },
+ {
+  "db/id": 1442,
+  "block/title": "[DL5 영상]({{video https://www.youtube.com/watch?v=g38aoGttLhI}})에 존재하는 token은 대략 50,000 개이다. 그런데, 왜 `token^2`이 아니라, weight는 `12xxx`의 숫자로 나왔을까? `weight`가 `feature`의 형태로 token들의 차원을 이룬다는 말과 연관성이 있는가?",
+  "logseq.property/order-list-type": true
+ },
+ {
+  "db/id": 1430,
+  "block/title": "다음의 순서와 정의는 맞나?",
+  "logseq.property/order-list-type": true,
+  "block/children": [
+   {
+    "db/id": 1426,
+    "block/title": "관계에 따라 단어들이 정의(embedding)"
+   },
+   {
+    "db/id": 1427,
+    "block/title": "문맥에 따라 재정의(attention)되고"
+   },
+   {
+    "db/id": 1429,
+    "block/title": "각 token의 수학적 vector 값 재정의(MLP)"
+   }
+  ]
+ }
+]

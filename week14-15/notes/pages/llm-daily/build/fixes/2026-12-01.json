@@ -1,0 +1,12 @@
+{
+ "select": {"children_of": [1257, 1394]},
+ "spell": {"Lable": "Label"},
+ "fix": {
+  "1336": [["단어를 예측하는", "token의 확률 분포를 내는"]],
+  "1407": [["자기 앞에 있는 단어들만", "자기 자신과 그 앞의 단어들만"]],
+  "1397": [["그 정답들 안에서 확률에 따라 어떠한 출력을 고를 지 정하기 때문이다.", "그 label을 맞히도록 weight를 고치기 때문이다."]]
+ },
+ "alt": {
+  "1401": "Transformer Explainer의 attention 격자: Key, Query, Value와 Dot product, Scaling·Mask, Softmax. Softmax 첫 행은 첫 token 자신에게 1.00"
+ }
+}

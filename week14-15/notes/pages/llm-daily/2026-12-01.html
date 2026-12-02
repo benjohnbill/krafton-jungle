@@ -18,7 +18,6 @@ p { margin: 14px 0 0; }
 ul.plain { margin: 14px 0 0; padding-left: 1.3em; }
 ul.plain li + li { margin-top: 6px; }
 .sub { color: var(--ink-2); margin: 0; }
-.lead { font-size: 1.1rem; line-height: 1.75; margin-top: 10px; }
 /* his own words, quoted as he wrote them */
 blockquote { margin: 14px 0 0; padding: 2px 0 2px 14px; border-left: 3px solid var(--s3-rail); }
 blockquote p { margin: 0; }
@@ -36,7 +35,7 @@ ol.pipe .st { font-weight: 600; }
 ol.pipe .cd { grid-column: 1; font-size: .85rem; color: var(--ink-2); }
 ol.pipe .dy { grid-column: 2; grid-row: 1 / span 2; align-self: center; font-family: var(--font-code); font-size: .85rem; white-space: nowrap; }
 ol.pipe li.now { background: var(--s3-soft); }
-/* 내 정리: his Logseq outline as he wrote it. One dot per block, a thread line per child level */
+/* Summary: his Logseq outline as he wrote it. One dot per block, a thread line per child level */
 ul.tree, ul.tree ul { list-style: none; margin: 14px 0 0; padding: 0; counter-reset: n; }
 ul.tree ul { margin: 0 0 0 .5em; padding-left: .9em; border-left: 1px solid var(--line); }
 ul.tree li { position: relative; padding-left: 1.1em; margin: 5px 0; line-height: 1.7; }
@@ -114,10 +113,9 @@ details.fold li + li { margin-top: 6px; }
 <a class="home" href="https://benjohnbill.github.io/">← 학습 기록</a>
 
 <h1>Day 1: 다음 token 하나를 고르는 모델</h1>
-<p class="sub">2026-12-01<br>Day 1 통과: 구현 없음, <code>tools/selfcheck.py --day 1</code> 질문 4개 답함</p>
+<p class="sub">2026-12-01</p>
 
-<h2>1. 위치: 전체 흐름</h2>
-<p class="lead">Day 1 = 아래 흐름 전체를 한 번 훑는 날<br>Day 2부터 위에서 한 칸씩 구현</p>
+<h2>1. Table</h2>
 <ol class="pipe">
 <li><span class="st">text → token ID</span><span class="cd"><code>src/bpe.py</code> BPE</span><span class="dy">Day 2</span></li>
 <li><span class="st">token ID → input과 target</span><span class="cd"><code>src/dataset.py</code> <code>GPTDatasetV1</code></span><span class="dy">Day 3</span></li>
@@ -128,8 +126,7 @@ details.fold li + li { margin-top: 6px; }
 <li><span class="st">감성 분류</span><span class="cd"><code>src/finetune.py</code> <code>out_head</code> 교체</span><span class="dy">Day 8</span></li>
 </ol>
 
-<h2>2. 내 정리</h2>
-<p class="lead">직접 쓴 정리, 원문 그대로<br>빨간 취소선 = 틀린 구절, 바로 뒤 초록 = 고친 구절<br>회색 취소선 = 직접 지운 문장</p>
+<h2>2. Summary</h2>
 <ul class="tree">
 <li><h3>LLM 요약(8분 영상)</h3>
   <ul>
@@ -219,9 +216,8 @@ details.fold li + li { margin-top: 6px; }
   </ul></li>
 </ul>
 
-<h2>3. 근거</h2>
-<h3 id="temperature">temperature 예측과 결과</h3>
-<p class="lead"><a href="https://poloclub.github.io/transformer-explainer/">Transformer Explainer</a>에서 temperature만 바꾸고 다음 token 확률 비교<br>top-k는 k=5로 고정</p>
+<h2>3. Evidence</h2>
+<h3 id="temperature">Temperature: <a href="https://poloclub.github.io/transformer-explainer/">Transformer Explainer</a>, top-k 5</h3>
 <blockquote>
 <p>“temperature가 높으면 비교적 낮은 확률의 단어들도 선택을 하도록 하는 거지.”</p>
 <p>“token의 확률들이 실제로 '채택률'을 말하는 거라면, 좀 더 관대해지지 않을까 싶어.”</p>
@@ -244,7 +240,6 @@ details.fold li + li { margin-top: 6px; }
 </table>
 <p>T=2에서 실제로 뽑힌 token: <code>make</code> (4위)</p>
 
-<p class="lead">결론: 예측 맞음</p>
 <blockquote><p>“확률값을 다른 녀석들한테 나눠주는 느낌”</p></blockquote>
 <ul class="plain">
 <li>1위와 나머지의 차이가 줄어듦</li>
@@ -252,8 +247,8 @@ details.fold li + li { margin-top: 6px; }
 <li>상위 5개 밖 token은 계속 0%: temperature가 아니라 top-k가 자른 것</li>
 </ul>
 
-<h2>4. 질문</h2>
-<h3>미룬 용어</h3>
+<h2>4. Questions</h2>
+<h3>Deferred Terms</h3>
 <table>
 <tr><th>용어</th><th>지금 정의</th><th>닫히는 Day</th></tr>
 <tr><td>학습과 생성의 차이</td><td>“각 단어들은 '자기 앞에 있는 단어들'을 ctx로 삼고 추론을 한 결과로 다음 단어를 뱉는다”</td><td>Day 3, 7</td></tr>

@@ -1,0 +1,13 @@
+{
+ "spell": {"seperates": "separates", "lettter": "letter"},
+ "fix": {
+  "1521": [["`new_id`, `new_tok`,", "`id_to_token`, `token_to_id`,"]],
+  "1545": [["Dictionary", "vocabulary"]],
+  "1548": [["translated", "encoded"]],
+  "1546": [["`Merge token`", "BPE (byte token + merge token)"]],
+  "1517": [["Dictionary", "Vocabulary"]],
+  "1547": [["couldn't be the one letter like '한'", "isn't always one letter: '한' = 1 token, '글' = 3 byte tokens"]],
+  "1564": [["dictionary", "vocabulary"]]
+ },
+ "evidence": {"1538": "#tokens", "1540": "#tokens"}
+}

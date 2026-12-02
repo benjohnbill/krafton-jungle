@@ -1,0 +1,192 @@
+[
+ {
+  "db/id": 1478,
+  "block/title": "`get_pair_counts() -> merge_pair() -> train()`",
+  "logseq.property/heading": 2,
+  "block/children": [
+   {
+    "db/id": 1480,
+    "block/title": "`get_pair_counts`([5, 5, 5])",
+    "block/children": [
+     {
+      "db/id": 1494,
+      "block/title": "`return` counts = {(5, 5) : 2}"
+     }
+    ]
+   },
+   {
+    "db/id": 1492,
+    "block/title": "`merge_pair`([5, 5, 5], (5, 5), 99)",
+    "block/children": [
+     {
+      "db/id": 1495,
+      "block/title": "`return` out = [99, 5]"
+     },
+     {
+      "db/id": 1511,
+      "block/title": ""
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "db/id": 1493,
+  "block/title": "| 단계 | 하는 일 | ids (ID) | bytes로 읽으면 | 개수 |\n|---|---|---|---|---|\n| text | 입력 | `\"aaabdaaabac\"` | `aaabdaaabac` | 11 |\n| UTF-8 bytes | `corpus.encode(\"utf-8\")` | `[97, 97, 97, 98, 100, 97, 97, 97, 98, 97, 99]` | `[a, a, a, b, d, a, a, a, b, a, c]` | 11 |\n| byte ID | byte + 4 (`BYTE_OFFSET`) | `[101, 101, 101, 102, 104, 101, 101, 101, 102, 101, 103]` | `[a, a, a, b, d, a, a, a, b, a, c]` | 11 |\n| merge 1 | `(101, 101)` → 260 = `aa` | `[260, 101, 102, 104, 260, 101, 102, 101, 103]` | `[aa, a, b, d, aa, a, b, a, c]` | 9 |\n| merge 2 | `(101, 102)` → 261 = `ab` | `[260, 261, 104, 260, 261, 101, 103]` | `[aa, ab, d, aa, ab, a, c]` | 7 |\n| merge 3 | `(260, 261)` → 262 = `aaab` | `[262, 104, 262, 101, 103]` | `[aaab, d, aaab, a, c]` | 5 |\n| 멈춤 | 남은 pair가 모두 1번 | 그대로 | 그대로 | 5 |"
+ },
+ {
+  "db/id": 1503,
+  "block/title": ""
+ },
+ {
+  "db/id": 1501,
+  "block/title": "Text -> UTF-8 Bytes -> ID",
+  "logseq.property/heading": 3,
+  "block/children": [
+   {
+    "db/id": 1520,
+    "block/title": "자주 나오는 이웃 pair를 새로운 ID로 합치기를 반복해서 token을 만든다."
+   },
+   {
+    "db/id": 1521,
+    "block/title": "train()의 `return`값인 `self`는 `new_id`, `new_tok`, `merges(pair의 순서)`를 담은 객체이다.",
+    "block/children": [
+     {
+      "db/id": 1522,
+      "block/title": "Model은 ID 목록을 받고, 그 ID로 벡터를 꺼내 계산한다."
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "db/id": 1527,
+  "block/title": ""
+ },
+ {
+  "db/id": 1528,
+  "block/title": "Why BPE?",
+  "logseq.property/heading": 3,
+  "block/children": [
+   {
+    "db/id": 1529,
+    "block/title": "What if `bytes token` as a unit?",
+    "logseq.property/order-list-type": true,
+    "block/children": [
+     {
+      "db/id": 1542,
+      "block/title": "***Too small unit***"
+     },
+     {
+      "db/id": 1534,
+      "block/title": "It works, even when using byte. But much more number-row comes out.",
+      "block/children": [
+       {
+        "db/id": 1538,
+        "block/title": "ex> 20,000 letter  = 48,782 bytes,",
+        "block/children": [
+         {
+          "db/id": 1540,
+          "block/title": "20,000 letter = BPE smoke 35,092 tokens"
+         }
+        ]
+       },
+       {
+        "db/id": 1541,
+        "block/title": "**-> The amount of once read is small**"
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "db/id": 1533,
+    "block/title": "What if `word` as a unit?",
+    "logseq.property/order-list-type": true,
+    "block/children": [
+     {
+      "db/id": 1543,
+      "block/title": "***Too big unit***"
+     },
+     {
+      "db/id": 1544,
+      "block/title": "It seperates \"영화가\", \"영화는\", \"영화를\" ...",
+      "block/children": [
+       {
+        "db/id": 1545,
+        "block/title": "**-> Vocabulary Cap(size) in Dictionary is the bar.**",
+        "block/children": [
+         {
+          "db/id": 1548,
+          "block/title": "**-> Firstly met words can't be translated.**"
+         }
+        ]
+       }
+      ]
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "db/id": 1546,
+  "block/title": "... => `Merge token` as a unit is the middle point, by pair-token connection."
+ },
+ {
+  "db/id": 1506,
+  "block/title": ""
+ },
+ {
+  "db/id": 1551,
+  "block/title": "Think more",
+  "logseq.property/heading": 3,
+  "block/children": [
+   {
+    "db/id": 1517,
+    "block/title": "Dictionary size = Embedding model's row",
+    "logseq.property/heading": 4
+   },
+   {
+    "db/id": 1549,
+    "block/title": "The amount of once read is measured by `token count`",
+    "logseq.property/heading": 4
+   },
+   {
+    "db/id": 1547,
+    "block/title": "Token couldn't be the one lettter like '한'",
+    "logseq.property/heading": 4
+   }
+  ]
+ },
+ {
+  "db/id": 1558,
+  "block/title": ""
+ },
+ {
+  "db/id": 1564,
+  "block/title": "`50,257` is the `GPT-3 tokenizer`'s dictionary size.",
+  "logseq.property/heading": 3,
+  "block/children": [
+   {
+    "db/id": 1565,
+    "block/title": "`byte token` 256"
+   },
+   {
+    "db/id": 1566,
+    "block/title": "`merge token` 50,000"
+   },
+   {
+    "db/id": 1567,
+    "block/title": "`special token` 1(<|endoftext|>)"
+   }
+  ]
+ },
+ {
+  "db/id": 1578,
+  "block/title": "---"
+ },
+ {
+  "db/id": 1580,
+  "block/title": ""
+ }
+]

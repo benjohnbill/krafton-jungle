@@ -1,0 +1,87 @@
+/* llm-daily: every page copies this block unchanged. Type scale per DESIGN.md: root 19px, headings x1.25, code 16px */
+html { font-size: 19px; }
+body { font-size: 1rem; }
+.wrap { max-width: 900px; margin: 0 auto; padding: 32px 16px 72px; display: flex; flex-direction: column; }
+.wrap > * { min-width: 0; }
+h1 { font-family: var(--font-head); font-size: 1.95rem; line-height: 1.25; margin: 12px 0 6px; }
+h2 { font-family: var(--font-head); font-size: 1.56rem; line-height: 1.35; margin: 64px 0 10px; }
+h3 { font-family: var(--font-head); font-size: 1.25rem; line-height: 1.4; margin: 28px 0 6px; }
+p { margin: 14px 0 0; }
+ul.plain { margin: 14px 0 0; padding-left: 1.3em; }
+ul.plain li + li { margin-top: 6px; }
+.sub { color: var(--ink-2); margin: 0; }
+/* his own words, quoted as he wrote them */
+blockquote { margin: 14px 0 0; padding: 2px 0 2px 14px; border-left: 3px solid var(--s3-rail); }
+blockquote p { margin: 0; }
+blockquote p + p { margin-top: 6px; }
+table { border-collapse: collapse; width: 100%; font-size: .95rem; line-height: 1.6; border: 1px solid var(--line); margin-top: 14px; }
+th, td { border-bottom: 1px solid var(--line); padding: 8px 10px; text-align: left; vertical-align: top; }
+th { color: var(--muted); font-weight: 600; }
+td.num, th.num { text-align: right; font-family: var(--font-code); white-space: nowrap; }
+.ln { display: block; }
+/* where today's part sits in the whole flow; today's row gets the one fill */
+ol.pipe { list-style: none; margin: 14px 0 0; padding: 0; border: 1px solid var(--line); border-radius: 4px; }
+ol.pipe li { display: grid; grid-template-columns: minmax(0, 1fr) auto; column-gap: 12px; padding: 10px 14px; }
+ol.pipe li + li { border-top: 1px solid var(--line); }
+ol.pipe .st { font-weight: 600; }
+ol.pipe .cd { grid-column: 1; font-size: .85rem; color: var(--ink-2); }
+ol.pipe .dy { grid-column: 2; grid-row: 1 / span 2; align-self: center; font-family: var(--font-code); font-size: .85rem; white-space: nowrap; }
+ol.pipe li.now { background: var(--s3-soft); }
+/* Summary: his Logseq outline as he wrote it. One dot per block, a thread line per child level */
+ul.tree, ul.tree ul { list-style: none; margin: 14px 0 0; padding: 0; counter-reset: n; }
+ul.tree ul { margin: 0 0 0 .5em; padding-left: .9em; border-left: 1px solid var(--line); }
+ul.tree li { position: relative; padding-left: 1.1em; margin: 5px 0; line-height: 1.7; }
+ul.tree li::before { content: ""; position: absolute; left: .15em; top: .72em; width: .38em; height: .38em; border-radius: 50%; background: var(--muted); }
+ul.tree > li.gap { margin-top: 26px; }
+/* the tree's table scrolls sideways on phones only; the hint above it shows only then */
+ul.tree .scroll { overflow-x: auto; }
+ul.tree .hint { display: none; margin: 0; font-size: .85rem; }
+ul.tree li.blank::before { display: none; }
+ul.tree li.gap { margin-top: 18px; }
+ul.tree > li.gap { margin-top: 26px; }
+ul.tree li.num { counter-increment: n; padding-left: 1.5em; }
+ul.tree li.num::before { content: counter(n) "."; width: auto; height: auto; border-radius: 0; background: none; top: 0; left: 0; font-family: var(--font-code); font-size: .85rem; color: var(--muted); }
+/* Logseq heading blocks: Logseq h1 is the page h1, so h2..h4 shift one level down under this section's h2 */
+ul.tree h3, ul.tree h4, ul.tree h5 { font-family: var(--font-head); font-weight: 700; margin: 0; line-height: 1.45; }
+ul.tree h3 { font-size: 1.25rem; }
+ul.tree h4 { font-size: 1.12rem; }
+ul.tree h5 { font-size: 1rem; }
+ul.tree li:has(> h3)::before { top: .78em; }
+ul.tree li:has(> h4)::before { top: .74em; }
+ul.tree table { width: auto; font-size: .85rem; line-height: 1.5; margin: 4px 0; }
+ul.tree th, ul.tree td { padding: 5px 8px; }
+ul.tree li.tbl::before { top: 1.1em; }
+ul.tree img { display: block; width: 560px; max-width: 100%; border: 1px solid var(--line); border-radius: 4px; margin: 4px 0; }
+ul.tree li.pic::before { top: 1em; }
+/* corrections: red strike = the wrong phrase, green = the fix; his own ~~strike~~ stays plain */
+del.fix { background: var(--s1-soft); text-decoration: line-through; text-decoration-color: var(--s1); }
+ins.fix { background: var(--s2-soft); text-decoration: none; }
+s.own { color: var(--ink-2); }
+a.ev { font-size: .8rem; white-space: nowrap; margin-left: 4px; }
+/* fold card from DESIGN.md section 6 */
+details.fold { border: 1px solid var(--line); border-radius: 4px; margin: 22px 0 0; }
+details.fold > summary { list-style: none; cursor: pointer; display: flex; align-items: baseline; gap: .6em; padding: 12px 16px; font-weight: 600; }
+details.fold > summary::-webkit-details-marker { display: none; }
+details.fold > summary::before { content: ""; flex: none; width: .5em; height: .5em; border-right: 2px solid var(--ink-2); border-bottom: 2px solid var(--ink-2); transform: rotate(-45deg); transition: transform .15s; align-self: center; }
+details.fold[open] > summary::before { transform: rotate(45deg); }
+details.fold > summary::after { content: "펼치기"; margin-left: auto; flex: none; font: 400 .75rem var(--font-code); color: var(--muted); border: 1px solid var(--line); border-radius: 3px; padding: 1px 8px; }
+details.fold[open] > summary::after { content: "접기"; }
+details.fold > summary:hover { background: var(--surface-2); }
+details.fold > summary:hover::after { color: var(--ink); border-color: var(--ink-2); }
+details.fold > summary:focus-visible { outline: 2px solid var(--s3); outline-offset: -2px; }
+details.fold[open] > summary { border-bottom: 1px solid var(--line); }
+details.fold > .in { padding: 4px 16px 18px; }
+details.fold h4 { font-family: var(--font-head); font-size: 1.05rem; margin: 20px 0 4px; }
+details.fold ul { margin: 8px 0 0; padding-left: 1.3em; }
+details.fold li + li { margin-top: 6px; }
+.next { margin-top: 64px; }
+@media (max-width: 760px) {
+  th, td { overflow-wrap: anywhere; padding: 8px 6px; }
+  td.num, th.num { white-space: normal; }
+  ul.tree ul { margin-left: .25em; padding-left: .5em; }
+  ul.tree li { padding-left: .9em; }
+  ul.tree li.num { padding-left: 1.3em; }
+  ul.tree .hint { display: block; }
+  ul.tree .scroll th, ul.tree .scroll td { overflow-wrap: normal; white-space: nowrap; }
+}
+::selection { background: var(--s3-soft); }

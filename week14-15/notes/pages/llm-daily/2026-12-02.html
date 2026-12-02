@@ -18,7 +18,6 @@ p { margin: 14px 0 0; }
 ul.plain { margin: 14px 0 0; padding-left: 1.3em; }
 ul.plain li + li { margin-top: 6px; }
 .sub { color: var(--ink-2); margin: 0; }
-.lead { font-size: 1.1rem; line-height: 1.75; margin-top: 10px; }
 /* his own words, quoted as he wrote them */
 blockquote { margin: 14px 0 0; padding: 2px 0 2px 14px; border-left: 3px solid var(--s3-rail); }
 blockquote p { margin: 0; }
@@ -36,7 +35,7 @@ ol.pipe .st { font-weight: 600; }
 ol.pipe .cd { grid-column: 1; font-size: .85rem; color: var(--ink-2); }
 ol.pipe .dy { grid-column: 2; grid-row: 1 / span 2; align-self: center; font-family: var(--font-code); font-size: .85rem; white-space: nowrap; }
 ol.pipe li.now { background: var(--s3-soft); }
-/* 내 정리: his Logseq outline as he wrote it. One dot per block, a thread line per child level */
+/* Summary: his Logseq outline as he wrote it. One dot per block, a thread line per child level */
 ul.tree, ul.tree ul { list-style: none; margin: 14px 0 0; padding: 0; counter-reset: n; }
 ul.tree ul { margin: 0 0 0 .5em; padding-left: .9em; border-left: 1px solid var(--line); }
 ul.tree li { position: relative; padding-left: 1.1em; margin: 5px 0; line-height: 1.7; }
@@ -101,10 +100,9 @@ details.fold li + li { margin-top: 6px; }
 <a class="home" href="https://benjohnbill.github.io/">← 학습 기록</a>
 
 <h1>Day 2: text를 token ID로 바꾸는 BPE</h1>
-<p class="sub">2026-12-02<br>Day 2 통과: <code>src/bpe.py</code>의 TODO 3개, <code>pytest tests/test_bpe.py</code> 17 passed, <code>selfcheck --day 2</code> 통과</p>
+<p class="sub">2026-12-02</p>
 
-<h2>1. 위치: 전체 흐름</h2>
-<p class="lead">BPE = 모델 밖, 맨 앞 단계<br>text → token ID까지만 맡음. token ID → vector는 모델 첫 layer인 embedding이 맡음</p>
+<h2>1. Table</h2>
 <ol class="pipe">
 <li class="now"><span class="st">text → token ID</span><span class="cd"><code>src/bpe.py</code> BPE</span><span class="dy">Day 2</span></li>
 <li><span class="st">token ID → input과 target</span><span class="cd"><code>src/dataset.py</code> <code>GPTDatasetV1</code></span><span class="dy">Day 3</span></li>
@@ -115,8 +113,7 @@ details.fold li + li { margin-top: 6px; }
 <li><span class="st">감성 분류</span><span class="cd"><code>src/finetune.py</code> <code>out_head</code> 교체</span><span class="dy">Day 8</span></li>
 </ol>
 
-<h2>2. 내 정리</h2>
-<p class="lead">직접 쓴 정리, 원문 그대로<br>빨간 취소선 = 틀린 구절, 바로 뒤 초록 = 고친 구절</p>
+<h2>2. Summary</h2>
 <ul class="tree">
 <li><h3><code>get_pair_counts() -&gt; merge_pair() -&gt; train()</code></h3>
   <ul>
@@ -155,9 +152,9 @@ details.fold li + li { margin-top: 6px; }
     <li><strong><em>Too small unit</em></strong></li>
     <li>It works, even when using byte. But much more number-row comes out.
       <ul>
-      <li>ex&gt; 20,000 letter  = 48,782 bytes, <a class="ev" href="#tokens">근거 →</a>
+      <li>ex&gt; 20,000 letter  = 48,782 bytes, <a class="ev" href="#tokens">Evidence →</a>
         <ul>
-        <li>20,000 letter = BPE smoke 35,092 tokens <a class="ev" href="#tokens">근거 →</a></li>
+        <li>20,000 letter = BPE smoke 35,092 tokens <a class="ev" href="#tokens">Evidence →</a></li>
         </ul></li>
       <li><strong>-&gt; The amount of once read is small</strong></li>
       </ul></li>
@@ -187,21 +184,20 @@ details.fold li + li { margin-top: 6px; }
   <li><code>merge token</code> 50,000</li>
   <li><code>special token</code> 1(&lt;|endoftext|&gt;)</li>
   </ul></li>
+<li>---</li>
 </ul>
 
-<h2>3. 근거</h2>
-<h3>손 계산 메모</h3>
-<p class="lead">코드를 치기 전에 merge 순서를 손으로 계산하고 테스트와 비교<br>동률이면 ID가 작은 pair: <code>(a, b)</code> = <code>(101, 102)</code>가 <code>(260, a)</code>보다 먼저</p>
+<h2>3. Evidence</h2>
+<h3>Hand trace: <code>"aaabdaaabac"</code></h3>
 <ul class="plain">
+<li>동률이면 ID가 작은 pair: <code>(a, b)</code> = <code>(101, 102)</code>가 <code>(260, a)</code>보다 먼저</li>
 <li><code>(a, a)</code>는 4번 세었지만 바뀐 자리는 2곳: <code>aaa</code> 안에서 겹치는 pair는 왼쪽 것만 합침</li>
 <li>262의 bytes = 260의 bytes + 261의 bytes = <code>aaab</code>. merge token끼리도 다시 합쳐짐</li>
 <li>표의 어느 줄을 decode해도 <code>"aaabdaaabac"</code>. 줄마다 달라지는 것은 token 수뿐</li>
 </ul>
 
-<h3 id="tokens">token 수 측정</h3>
-<p class="lead">측정 전 생각</p>
+<h3 id="tokens">Token count: NSMC val 20,000 chars</h3>
 <blockquote><p>“byte token만 써도 사실 문제는 없을 것 같은데.”</p></blockquote>
-<p>NSMC val 앞 20,000자를 세 방식으로 바꿔 token 수를 셈</p>
 <table>
 <tr><th>방식</th><th class="num">token 수</th><th class="num">글자당 token</th><th class="num">128 token에 담기는 글자</th></tr>
 <tr><td>byte token만</td><td class="num">48,782</td><td class="num">2.44</td><td class="num">약 52</td></tr>
@@ -214,19 +210,17 @@ details.fold li + li { margin-top: 6px; }
 <li>대가: vocabulary가 커짐 → embedding 표의 행도 늘어남</li>
 </ul>
 
-<h3 id="words">단어 목록 측정</h3>
-<p class="lead">측정 전 생각</p>
+<h3 id="words">Word list: NSMC val 4,078 words</h3>
 <blockquote><p>“단어마다 ID를 붙이는 경우에는, 빈도수와 무관한 데이터가 생길 수도 있다는 생각이 들기도 하고. 그리고, 이건 느낌적인 것인데, 단어는 묶음 단위가 너무 큰 것 같다는 생각이 들기도 해.”</p></blockquote>
-<p>train 앞부분의 띄어쓰기 단어로 목록을 만들고, val 단어 4,078개 중 목록에 없는 비율을 셈</p>
 <table>
 <tr><th>단어 목록을 만든 text</th><th class="num">단어 종류</th><th class="num">val 단어 중 목록에 없음</th></tr>
 <tr><td>train 앞 5,000자</td><td class="num">936</td><td class="num">83%</td></tr>
 <tr><td>train 앞 100,000자</td><td class="num">13,368</td><td class="num">56%</td></tr>
 </table>
 <ul class="plain">
+<li>단어 = 띄어쓰기로 나눈 조각</li>
 <li>목록에 없는 단어는 모두 <code>&lt;unk&gt;</code> 하나로 처리됨</li>
 <li>BPE는 맨 아래에 byte token이 있어서 어떤 글자도 <code>&lt;unk&gt;</code> 없이 처리</li>
-<li>byte, BPE, 단어의 차이는 Day 3과 Day 7에서 모델을 직접 돌려 볼 때 다시 확인</li>
 </ul>
 
 <details class="fold">
@@ -251,21 +245,22 @@ details.fold li + li { margin-top: 6px; }
 </div>
 </details>
 
-<h2>4. 질문</h2>
-<h3>닫힌 질문</h3>
+<h2>4. Questions</h2>
+<h3>Solved Problems</h3>
 <table>
 <tr><th>질문</th><th>답</th></tr>
 <tr><td>왜 이웃한 pair만 세나</td><td><span class="ln">“이웃한 토큰을 합치기 위함”</span><span class="ln">떨어진 두 token을 합치면 decode할 때 bytes 순서가 깨짐</span></td></tr>
 <tr><td>byte 값에 왜 4를 더하나</td><td>token ID 0–3을 특수 token <code>&lt;pad&gt;</code>, <code>&lt;unk&gt;</code>, <code>&lt;bos&gt;</code>, <code>&lt;eos&gt;</code>에 주려고 byte token을 4칸 밂</td></tr>
 </table>
 
-<h3>Day 3에서 열리는 질문</h3>
+<h3>Questions to Day 3</h3>
 <ul class="plain">
 <li>위치 정보는 어디서, 어떻게 넣나</li>
 <li>token 하나의 feature 수가 그 token의 weight 수인가</li>
 <li>“효율적”: 학습 때 모든 위치가 동시에 다음 token을 예측</li>
 <li>context size는 어떻게 정하나</li>
 <li>W_E의 12,288 축은 무엇이고, 왜 token×token 표가 아닌가</li>
+<li>byte, BPE, 단어 단위의 차이: 모델을 직접 돌려 보며 다시 확인 (Day 3, 7)</li>
 </ul>
 
 <p class="next"><a href="2026-12-01.html">← Day 1: 다음 token 하나를 고르는 모델</a></p>

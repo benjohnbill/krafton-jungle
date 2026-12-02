@@ -1,0 +1,183 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Day 1: 다음 token 하나를 고르는 모델</title>
+<link rel="stylesheet" href="https://benjohnbill.github.io/assets/site.css">
+<style>
+/* llm-daily: every page copies this block unchanged. Type scale per DESIGN.md: root 19px, headings x1.25, code 16px */
+html { font-size: 19px; }
+body { font-size: 1rem; }
+.wrap { max-width: 900px; margin: 0 auto; padding: 32px 16px 72px; display: flex; flex-direction: column; }
+.wrap > * { min-width: 0; }
+h1 { font-family: var(--font-head); font-size: 1.95rem; line-height: 1.25; margin: 12px 0 6px; }
+h2 { font-family: var(--font-head); font-size: 1.56rem; line-height: 1.35; margin: 64px 0 10px; }
+h3 { font-family: var(--font-head); font-size: 1.25rem; line-height: 1.4; margin: 28px 0 6px; }
+p { margin: 14px 0 0; }
+ul.plain { margin: 14px 0 0; padding-left: 1.3em; }
+ul.plain li + li { margin-top: 6px; }
+.sub { color: var(--ink-2); margin: 0; }
+.lead { font-size: 1.1rem; line-height: 1.75; margin-top: 10px; }
+/* his own words, quoted as he wrote them */
+blockquote { margin: 14px 0 0; padding: 2px 0 2px 14px; border-left: 3px solid var(--s3-rail); }
+blockquote p { margin: 0; }
+blockquote p + p { margin-top: 6px; }
+pre { background: var(--surface-2); border-radius: 4px; padding: 12px 14px; overflow-x: auto; font-size: 16px; line-height: 1.6; margin: 10px 0 0; }
+table { border-collapse: collapse; width: 100%; font-size: .95rem; line-height: 1.6; border: 1px solid var(--line); margin-top: 14px; }
+th, td { border-bottom: 1px solid var(--line); padding: 8px 10px; text-align: left; vertical-align: top; }
+th { color: var(--muted); font-weight: 600; }
+td.num, th.num { text-align: right; font-family: var(--font-code); white-space: nowrap; }
+.ln { display: block; }
+/* where today's part sits in the whole flow; today's row gets the one fill */
+ol.pipe { list-style: none; margin: 14px 0 0; padding: 0; border: 1px solid var(--line); border-radius: 4px; }
+ol.pipe li { display: grid; grid-template-columns: minmax(0, 1fr) auto; column-gap: 12px; padding: 10px 14px; }
+ol.pipe li + li { border-top: 1px solid var(--line); }
+ol.pipe .st { font-weight: 600; }
+ol.pipe .cd { grid-column: 1; font-size: .85rem; color: var(--ink-2); }
+ol.pipe .dy { grid-column: 2; grid-row: 1 / span 2; align-self: center; font-family: var(--font-code); font-size: .85rem; white-space: nowrap; }
+ol.pipe li.now { background: var(--s3-soft); }
+/* fold card from DESIGN.md section 6 */
+details.fold { border: 1px solid var(--line); border-radius: 4px; margin: 22px 0 0; }
+details.fold > summary { list-style: none; cursor: pointer; display: flex; align-items: baseline; gap: .6em; padding: 12px 16px; font-weight: 600; }
+details.fold > summary::-webkit-details-marker { display: none; }
+details.fold > summary::before { content: ""; flex: none; width: .5em; height: .5em; border-right: 2px solid var(--ink-2); border-bottom: 2px solid var(--ink-2); transform: rotate(-45deg); transition: transform .15s; align-self: center; }
+details.fold[open] > summary::before { transform: rotate(45deg); }
+details.fold > summary::after { content: "펼치기"; margin-left: auto; flex: none; font: 400 .75rem var(--font-code); color: var(--muted); border: 1px solid var(--line); border-radius: 3px; padding: 1px 8px; }
+details.fold[open] > summary::after { content: "접기"; }
+details.fold > summary:hover { background: var(--surface-2); }
+details.fold > summary:hover::after { color: var(--ink); border-color: var(--ink-2); }
+details.fold > summary:focus-visible { outline: 2px solid var(--s3); outline-offset: -2px; }
+details.fold[open] > summary { border-bottom: 1px solid var(--line); }
+details.fold > .in { padding: 4px 16px 18px; }
+details.fold h4 { font-family: var(--font-head); font-size: 1.05rem; margin: 20px 0 4px; }
+details.fold ul { margin: 8px 0 0; padding-left: 1.3em; }
+details.fold li + li { margin-top: 6px; }
+.next { margin-top: 64px; }
+@media (max-width: 760px) { pre { white-space: pre-wrap; overflow-wrap: anywhere; font-size: 14px; } th, td { overflow-wrap: anywhere; padding: 8px 6px; } td.num, th.num { white-space: normal; } }
+::selection { background: var(--s3-soft); }
+
+/* page only: one bar per temperature, split by the probability of each top-5 token; the table below carries the numbers */
+.bars { margin: 18px 0 0; display: flex; flex-direction: column; gap: 10px; }
+.bar { display: grid; grid-template-columns: 4.2rem minmax(0, 1fr); align-items: center; gap: 10px; }
+.bar .k { font-family: var(--font-code); font-size: .85rem; }
+.bar .seg { display: flex; height: 1.6rem; border: 1px solid var(--line); border-radius: 3px; overflow: hidden; }
+.seg span { min-width: 0; }
+.c1 { background: var(--s3); }
+.c2 { background: color-mix(in srgb, var(--s3) 60%, var(--s3-rail)); }
+.c3 { background: var(--s3-rail); }
+.c4 { background: color-mix(in srgb, var(--s3-rail) 50%, var(--s3-soft)); }
+.c5 { background: var(--s3-soft); }
+.sw { display: inline-block; width: .8em; height: .8em; margin-right: 8px; border: 1px solid var(--line); vertical-align: -1px; }
+</style>
+</head>
+<body>
+<main class="wrap">
+<a class="home" href="https://benjohnbill.github.io/">← 학습 기록</a>
+
+<h1>Day 1: 다음 token 하나를 고르는 모델</h1>
+<p class="sub">2026-12-01<br>Day 1 통과: 구현 없음, <code>tools/selfcheck.py --day 1</code> 질문 4개 답함</p>
+
+<h2>1. 위치: 전체 흐름</h2>
+<p class="lead">Day 1 = 아래 흐름 전체를 한 번 훑는 날<br>Day 2부터 위에서 한 칸씩 구현</p>
+<ol class="pipe">
+<li><span class="st">text → token ID</span><span class="cd"><code>src/bpe.py</code> BPE</span><span class="dy">Day 2</span></li>
+<li><span class="st">token ID → input과 target</span><span class="cd"><code>src/dataset.py</code> <code>GPTDatasetV1</code></span><span class="dy">Day 3</span></li>
+<li><span class="st">token ID → vector (embedding)</span><span class="cd"><code>src/model.py</code> <code>tok_emb</code>, <code>pos_emb</code></span><span class="dy">Day 3, 7</span></li>
+<li><span class="st">attention</span><span class="cd"><code>src/attention.py</code></span><span class="dy">Day 4, 5</span></li>
+<li><span class="st"><code>TransformerBlock</code> × N</span><span class="cd"><code>src/model.py</code> <code>LayerNorm</code>, <code>FeedForward</code></span><span class="dy">Day 6</span></li>
+<li><span class="st">logits → loss, 다음 token</span><span class="cd"><code>src/model.py</code> <code>GPTModel</code>, <code>src/train.py</code> <code>calc_loss_batch</code></span><span class="dy">Day 7</span></li>
+<li><span class="st">감성 분류</span><span class="cd"><code>src/finetune.py</code> <code>out_head</code> 교체</span><span class="dy">Day 8</span></li>
+</ol>
+
+<h2>2. 한 줄 요약</h2>
+<p class="lead">처음 요약</p>
+<blockquote><p>“LLM은 다음에 올 단어를 예측하는 함수이다.”</p></blockquote>
+<ul class="plain">
+<li>보정 ①: 출력은 token 하나가 아니라 vocabulary 전체에 대한 확률 분포</li>
+<li>보정 ②: 학습 때는 한 문장의 모든 위치가 동시에 다음 token을 예측 (Day 3)</li>
+</ul>
+<p class="lead">attention 격자를 본 뒤의 요약</p>
+<blockquote><p>“각 단어들은 '자기 앞에 있는 단어들'을 ctx로 삼고 추론을 한 결과로 다음 단어를 뱉는다”</p></blockquote>
+<p>남은 차이: 학습은 문장 전체를 한 번에, 생성은 새 token마다 한 번. Day 3과 Day 7에서 확인</p>
+
+<h2>3. 예측과 결과: temperature</h2>
+<p class="lead"><a href="https://poloclub.github.io/transformer-explainer/">Transformer Explainer</a>에서 temperature만 바꾸고 다음 token 확률 비교<br>top-k는 k=5로 고정</p>
+<blockquote>
+<p>“temperature가 높으면 비교적 낮은 확률의 단어들도 선택을 하도록 하는 거지.”</p>
+<p>“token의 확률들이 실제로 '채택률'을 말하는 거라면, 좀 더 관대해지지 않을까 싶어.”</p>
+<p>“확률값들이 뒤죽박죽일 때, 어느 정도 고르게 분산시켜주지 않을까 싶은 거지.”</p>
+</blockquote>
+
+<div class="bars" role="img" aria-label="temperature 0.2, 0.8, 2에서 상위 5개 token의 확률. temperature가 클수록 1위 비율이 줄고 나머지가 늘어남">
+<div class="bar"><span class="k">T=0.2</span><div class="seg"><span class="c1" style="flex:97.66"></span><span class="c2" style="flex:2.07"></span><span class="c3" style="flex:.01"></span><span class="c4" style="flex:.01"></span><span class="c5" style="flex:.01"></span></div></div>
+<div class="bar"><span class="k">T=0.8</span><div class="seg"><span class="c1" style="flex:54.67"></span><span class="c2" style="flex:20.87"></span><span class="c3" style="flex:12.09"></span><span class="c4" style="flex:6.26"></span><span class="c5" style="flex:6.11"></span></div></div>
+<div class="bar"><span class="k">T=2</span><div class="seg"><span class="c1" style="flex:32.64"></span><span class="c2" style="flex:22.21"></span><span class="c3" style="flex:17.85"></span><span class="c4" style="flex:13.72"></span><span class="c5" style="flex:13.58"></span></div></div>
+</div>
+
+<table>
+<tr><th>token</th><th class="num">T=0.2</th><th class="num">T=0.8</th><th class="num">T=2</th></tr>
+<tr><td><span class="sw c1"></span>visualize</td><td class="num">97.66%</td><td class="num">54.67%</td><td class="num">32.64%</td></tr>
+<tr><td><span class="sw c2"></span>create</td><td class="num">2.07%</td><td class="num">20.87%</td><td class="num">22.21%</td></tr>
+<tr><td><span class="sw c3"></span>see</td><td class="num">&lt;0.01%</td><td class="num">12.09%</td><td class="num">17.85%</td></tr>
+<tr><td><span class="sw c4"></span>make</td><td class="num">&lt;0.01%</td><td class="num">6.26%</td><td class="num">13.72%</td></tr>
+<tr><td><span class="sw c5"></span>easily</td><td class="num">&lt;0.01%</td><td class="num">6.11%</td><td class="num">13.58%</td></tr>
+</table>
+<p>T=2에서 실제로 뽑힌 token: <code>make</code> (4위)</p>
+
+<p class="lead">결론: 예측 맞음</p>
+<blockquote><p>“확률값을 다른 녀석들한테 나눠주는 느낌”</p></blockquote>
+<ul class="plain">
+<li>1위와 나머지의 차이가 줄어듦</li>
+<li>순서는 slider 최대에서도 그대로</li>
+<li>상위 5개 밖 token은 계속 0%: temperature가 아니라 top-k가 자른 것</li>
+</ul>
+
+<h2>4. 질문</h2>
+<h3>닫힌 질문</h3>
+<table>
+<tr><th>질문</th><th>답</th></tr>
+<tr><td>우리 과제에 RLHF가 있나</td><td>“우리 과제에는 RLHF가 없다. 하지만, <code>정답이 여러개</code>이거나 <code>도움이 되는 질문</code>을 만들고자 한다면, RLHF를 도입할 수는 있다.” (질문 = 모델의 답)</td></tr>
+<tr><td><code>FeedForward</code>는 무엇을 하나</td><td><span class="ln"><code>TransformerBlock</code> 하나에 두 단계</span><span class="ln">attention: token 사이 정보 섞기</span><span class="ln"><code>FeedForward</code>: token마다 따로 처리, token 사이 교환 없음</span><span class="ln">자세한 계산은 Day 6</span></td></tr>
+</table>
+
+<details class="fold">
+<summary><code>selfcheck --day 1</code> 답과 보정</summary>
+<div class="in">
+<h4>pretraining과 fine-tuning은 각각 어떤 데이터로 무엇을 학습하나</h4>
+<ul>
+<li>답: pretraining은 인터넷 text가 label, loss는 mnist와 같은 방식. fine-tuning은 “아직 잘 모르겠다”</li>
+<li>보정: 학습이 바꾸는 것은 확률이 아니라 weight. fine-tuning = label이 붙은 작은 데이터 (NSMC 리뷰 + 긍정·부정 0/1), Day 8</li>
+</ul>
+<h4>label 없는 text만으로 pretraining이 되는 이유</h4>
+<ul>
+<li>답: “레이블이 뭔지는 모르겠다”, “이미 정답이 다 리스트업이 되어있고”</li>
+<li>보정: label = 예시마다 붙은 올바른 답 (mnist의 숫자 0–9). text의 다음 token이 곧 label이라 사람이 label을 쓰지 않음</li>
+</ul>
+<h4>BERT와 GPT의 차이</h4>
+<ul>
+<li>답: BERT는 문장 전체를 보고 단어마다 vector를 만듦. GPT는 다음 token을 하나씩 예측</li>
+<li>연결: BERT에는 Transformer Explainer의 회색 삼각형(causal mask)이 없음</li>
+</ul>
+<h4>다음 token 예측만 학습한 GPT가 긴 문장을 만드는 방법</h4>
+<ul>
+<li>답: 다음 token 예측을 반복. 맞음</li>
+<li>고칠 그림: “단어들은 각각 인터넷 어딘가에 있는 데이터들을 테이블 형태로 보관됐다가”. 모델은 text를 보관하지 않음. weight만 보관하고 확률은 매번 계산</li>
+</ul>
+</div>
+</details>
+
+<h3>미룬 용어</h3>
+<table>
+<tr><th>용어</th><th>지금 정의</th><th>닫히는 Day</th></tr>
+<tr><td><code>SMOKE_CONFIG</code> 규모</td><td>아직 없음</td><td>Day 7</td></tr>
+<tr><td>logits <code>(B, T, V)</code></td><td>“softmax에 들어가는 맨마지막 예측값 생성 직전 input”</td><td>Day 3, 7</td></tr>
+<tr><td>cross entropy</td><td>“softmax에서 대략적으로 0~1 사이에 매핑하는 방법 중 하나”</td><td>Day 7</td></tr>
+<tr><td>Q, K, V와 attention 격자</td><td><span class="ln">첫 추측: “input -&gt; softmax -&gt; 실제 출력 확률”</span><span class="ln">확인한 것: Softmax 격자의 <code>to</code> 행 합 = 1</span></td><td>Day 4</td></tr>
+<tr><td>causal mask</td><td>“각 token간의 단절을 의도한다”</td><td>Day 5</td></tr>
+</table>
+
+<p class="next"><a href="2026-12-02.html">Day 2: text를 token ID로 바꾸는 BPE →</a></p>
+</main>
+</body>
+</html>

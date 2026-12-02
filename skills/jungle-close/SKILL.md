@@ -135,11 +135,21 @@ line 2 = next. He pastes them.
 
 ## 7. Blog card
 
-Only when he names the blog (`benjohnbill.github.io/` beside the week
-repositories). Ask for the card's target when it is unclear. When the
+When he names the blog (`benjohnbill.github.io/` beside the week
+repositories). A page that a step 7b task publishes gets its card in that
+task's procedure. Ask for the card's target when it is unclear. When the
 week group has a project hub for the page (the site's `AGENTS.md`, "Project
 hubs"), the target is a phase inside that hub. Ask which phase when it is
 unclear.
+
+## 7b. Week file close tasks
+
+The week file can give tasks to the close (week14-15: the LLM daily page,
+"The agent writes it at close"). Read the week file for such tasks. Do each
+one here, before the progress memo, with the procedure that the week file
+names. A task that publishes a page needs no request (week14-15: memory
+`notes-always-deploy`). Criterion: the report names each task with its
+result, or the reason it was skipped.
 
 ## 8. Progress memo
 
@@ -160,6 +170,10 @@ metadata:
 **Drill mode:** none | 03, 09, 19
 **Closed:** YYYY-MM-DD
 ```
+
+The memo holds state only: where he stopped, what he confirmed, what comes
+next, with the commits. A procedure stays in its source file. The memo names
+that file in one line and never copies its steps.
 
 Ensure `MEMORY.md` in the same dir carries the line
 `- [Progress](progress.md) — where he stopped at the last close`; the first
@@ -207,8 +221,8 @@ python3 ~/dev/learning/krafton-jungle/scripts/signals-audit.py scan > <scratchpa
 
 ## Report
 
-Numbered: commits (hash, title), push result, board changes, the hints, the
-two Logseq lines. Last: the audit — "신호 점검: 이상 없음", or the numbered
+Numbered: commits (hash, title), push result, board changes, the week file
+close tasks, the hints, the two Logseq lines. Last: the audit — "신호 점검: 이상 없음", or the numbered
 rows, ending with ⏸. Before either, add the line "신호 점검: 25일 이상 공백,
 앞부분 로그 일부 삭제됐을 수 있음" when `gap_warning` is true. No audit line
 on a skip.

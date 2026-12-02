@@ -160,6 +160,11 @@ comments = `docs/code-principles.md` (draft, 2026-10-29). Glossary = the week's
 glossary file. Pintos weeks: read `docs/transcription-pintos.md` for the
 spec source and the P3 sheet shapes.
 
+Test run after he types: run `git diff --stat -- <file>` in the same command
+as the test. An empty diff means the editor has not saved the file yet; ask
+him to save before you read the test result (2026-12-02: a test ran against
+the unsaved stub and failed with `NotImplementedError`).
+
 ## Relation to tutor mode
 
 This mode replaces tutor mode (`docs/tutor-mode.md`) in part; tutor-mode

@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Transformer Explainer: embedding 막대에서 attention 표까지</title>
+<link rel="stylesheet" href="https://benjohnbill.github.io/assets/site.css">
+<link rel="stylesheet" href="https://benjohnbill.github.io/assets/code-window.css">
+<style>
+/*STYLE*/
+body { word-break: keep-all; overflow-wrap: break-word; }
+</style>
+</head>
+<body>
+<main class="wrap">
+<a class="home" href="https://benjohnbill.github.io/">← 학습 기록</a>
+
+<h1>Transformer Explainer: embedding 막대에서 attention 표까지</h1>
+<p class="sub">2026-12-04<br><a href="https://poloclub.github.io/transformer-explainer/">poloclub.github.io/transformer-explainer</a>의 GPT-2 small 화면을 보고 예측한 기록. 빨간 취소선과 초록 글자는 검토에서 고친 단어.</p>
+
+<!--SUMMARY-->
+
+<h2>2. Evidence</h2>
+<h3 id="onehot">one-hot과 embedding 행</h3>
+<ul class="plain">
+<li>작은 표로 확인: <code>nn.Embedding(5, 4)</code>, token id 2.</li>
+<li><code>one_hot(2, 5)</code> = <code>[0, 0, 1, 0, 0]</code>.</li>
+<li><code>one_hot(2, 5) @ weight</code>와 <code>Embedding(2)</code>의 결과: <code>torch.equal</code> = <code>True</code>.</li>
+<li>코드는 곱셈 대신 id 번째 행을 바로 꺼냄. 결과는 같음.</li>
+</ul>
+
+<h2>3. Questions</h2>
+<h3>Questions to the next session</h3>
+<ul class="plain">
+<li>2번: <code>W_query</code>, <code>W_key</code>, <code>W_value</code>는 어떤 지표로 조정되나. 노트의 마지막 질문에 한 줄로 답하기 (Q12 (b)).</li>
+<li>3번: attention 표의 대각선 위쪽이 비어 있는지 확인하고, causal mask 한 줄 정의와 비교 (Q10).</li>
+</ul>
+
+<p class="next"><a href="llm-daily/2026-12-03-day5.html">← Day 5: head를 나누고 다시 합치는 multi-head attention</a></p>
+</main>
+</body>
+</html>

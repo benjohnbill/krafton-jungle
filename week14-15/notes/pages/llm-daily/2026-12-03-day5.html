@@ -1,0 +1,229 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Day 5: head를 나누고 다시 합치는 multi-head attention</title>
+<link rel="stylesheet" href="https://benjohnbill.github.io/assets/site.css">
+<link rel="stylesheet" href="https://benjohnbill.github.io/assets/code-window.css">
+<style>
+/* llm-daily: every page copies this block unchanged. Type scale per DESIGN.md: root 19px, headings x1.25, code 16px */
+html { font-size: 19px; }
+body { font-size: 1rem; }
+.wrap { max-width: 900px; margin: 0 auto; padding: 32px 16px 72px; display: flex; flex-direction: column; }
+.wrap > * { min-width: 0; }
+h1 { font-family: var(--font-head); font-size: 1.95rem; line-height: 1.25; margin: 12px 0 6px; }
+h2 { font-family: var(--font-head); font-size: 1.56rem; line-height: 1.35; margin: 64px 0 10px; }
+h3 { font-family: var(--font-head); font-size: 1.25rem; line-height: 1.4; margin: 28px 0 6px; }
+p { margin: 14px 0 0; }
+ul.plain { margin: 14px 0 0; padding-left: 1.3em; }
+ul.plain li + li { margin-top: 6px; }
+.sub { color: var(--ink-2); margin: 0; }
+/* his own words, quoted as he wrote them */
+blockquote { margin: 14px 0 0; padding: 2px 0 2px 14px; border-left: 3px solid var(--s3-rail); }
+blockquote p { margin: 0; }
+blockquote p + p { margin-top: 6px; }
+table { border-collapse: collapse; width: 100%; font-size: .95rem; line-height: 1.6; border: 1px solid var(--line); margin-top: 14px; }
+th, td { border-bottom: 1px solid var(--line); padding: 8px 10px; text-align: left; vertical-align: top; }
+th { color: var(--muted); font-weight: 600; }
+td.num, th.num { text-align: right; font-family: var(--font-code); white-space: nowrap; }
+.ln { display: block; }
+/* where today's part sits in the whole flow; today's row gets the one fill */
+ol.pipe { list-style: none; margin: 14px 0 0; padding: 0; border: 1px solid var(--line); border-radius: 4px; }
+ol.pipe li { display: grid; grid-template-columns: minmax(0, 1fr) auto; column-gap: 12px; padding: 10px 14px; }
+ol.pipe li + li { border-top: 1px solid var(--line); }
+ol.pipe .st { font-weight: 600; }
+ol.pipe .cd { grid-column: 1; font-size: .85rem; color: var(--ink-2); }
+ol.pipe .dy { grid-column: 2; grid-row: 1 / span 2; align-self: center; font-family: var(--font-code); font-size: .85rem; white-space: nowrap; }
+ol.pipe li.now { background: var(--s3-soft); }
+/* Summary: his Logseq outline as he wrote it. One dot per block, a thread line per child level */
+ul.tree, ul.tree ul { list-style: none; margin: 14px 0 0; padding: 0; counter-reset: n; }
+ul.tree ul { margin: 0 0 0 .5em; padding-left: .9em; border-left: 1px solid var(--line); }
+ul.tree li { position: relative; padding-left: 1.1em; margin: 5px 0; line-height: 1.7; }
+ul.tree li::before { content: ""; position: absolute; left: .15em; top: .72em; width: .38em; height: .38em; border-radius: 50%; background: var(--muted); }
+ul.tree > li.gap { margin-top: 26px; }
+/* the tree's table scrolls sideways on phones only; the hint above it shows only then */
+ul.tree .scroll { overflow-x: auto; }
+ul.tree .hint { display: none; margin: 0; font-size: .85rem; }
+ul.tree li.blank::before { display: none; }
+ul.tree li.gap { margin-top: 18px; }
+ul.tree > li.gap { margin-top: 26px; }
+ul.tree li.num { counter-increment: n; padding-left: 1.5em; }
+ul.tree li.num::before { content: counter(n) "."; width: auto; height: auto; border-radius: 0; background: none; top: 0; left: 0; font-family: var(--font-code); font-size: .85rem; color: var(--muted); }
+/* Logseq heading blocks: Logseq h1 is the page h1, so h2..h4 shift one level down under this section's h2 */
+ul.tree h3, ul.tree h4, ul.tree h5 { font-family: var(--font-head); font-weight: 700; margin: 0; line-height: 1.45; }
+ul.tree h3 { font-size: 1.25rem; }
+ul.tree h4 { font-size: 1.12rem; }
+ul.tree h5 { font-size: 1rem; }
+ul.tree li:has(> h3)::before { top: .78em; }
+ul.tree li:has(> h4)::before { top: .74em; }
+ul.tree table { width: auto; font-size: .85rem; line-height: 1.5; margin: 4px 0; }
+ul.tree th, ul.tree td { padding: 5px 8px; }
+ul.tree li.tbl::before { top: 1.1em; }
+ul.tree img { display: block; width: 560px; max-width: 100%; border: 1px solid var(--line); border-radius: 4px; margin: 4px 0; }
+ul.tree li.pic::before { top: 1em; }
+/* corrections: red strike = the wrong phrase, green = the fix; his own ~~strike~~ stays plain */
+del.fix { background: var(--s1-soft); text-decoration: line-through; text-decoration-color: var(--s1); }
+ins.fix { background: var(--s2-soft); text-decoration: none; }
+s.own { color: var(--ink-2); }
+/* a block he wrote as several hand-aligned lines: one line each */
+ul.tree .cont { display: block; }
+ul.tree li.src::before { display: none; }
+a.ev { font-size: .8rem; white-space: nowrap; margin-left: 4px; }
+/* fold card from DESIGN.md section 6 */
+details.fold { border: 1px solid var(--line); border-radius: 4px; margin: 22px 0 0; }
+details.fold > summary { list-style: none; cursor: pointer; display: flex; align-items: baseline; gap: .6em; padding: 12px 16px; font-weight: 600; }
+details.fold > summary::-webkit-details-marker { display: none; }
+details.fold > summary::before { content: ""; flex: none; width: .5em; height: .5em; border-right: 2px solid var(--ink-2); border-bottom: 2px solid var(--ink-2); transform: rotate(-45deg); transition: transform .15s; align-self: center; }
+details.fold[open] > summary::before { transform: rotate(45deg); }
+details.fold > summary::after { content: "펼치기"; margin-left: auto; flex: none; font: 400 .75rem var(--font-code); color: var(--muted); border: 1px solid var(--line); border-radius: 3px; padding: 1px 8px; }
+details.fold[open] > summary::after { content: "접기"; }
+details.fold > summary:hover { background: var(--surface-2); }
+details.fold > summary:hover::after { color: var(--ink); border-color: var(--ink-2); }
+details.fold > summary:focus-visible { outline: 2px solid var(--s3); outline-offset: -2px; }
+details.fold[open] > summary { border-bottom: 1px solid var(--line); }
+details.fold > .in { padding: 4px 16px 18px; }
+details.fold h4 { font-family: var(--font-head); font-size: 1.05rem; margin: 20px 0 4px; }
+details.fold ul { margin: 8px 0 0; padding-left: 1.3em; }
+details.fold li + li { margin-top: 6px; }
+.next { margin-top: 64px; }
+@media (max-width: 760px) {
+  th, td { overflow-wrap: anywhere; padding: 8px 6px; }
+  td.num, th.num { white-space: normal; }
+  ul.tree ul { margin-left: .25em; padding-left: .5em; }
+  ul.tree li { padding-left: .9em; }
+  ul.tree li.num { padding-left: 1.3em; }
+  ul.tree .hint { display: block; }
+  ul.tree .scroll th, ul.tree .scroll td { overflow-wrap: normal; white-space: nowrap; }
+  /* a deep-nested display formula has about 200px on a phone; math is not Korean text, so the 16px floor does not apply */
+  math[display="block"] { font-size: .8em; }
+}
+::selection { background: var(--s3-soft); }
+/* a Logseq `---` block: a thin rule, no dot */
+ul.tree li.rule::before { display: none; }
+ul.tree hr { border: 0; border-top: 1px solid var(--line); margin: 10px 0; }
+/* TeX rendered to MathML at build time; a long formula scrolls inside its own line */
+math { font-family: "STIX Two Math", "Cambria Math", "Latin Modern Math", math; }
+math[display="block"] { display: block; margin: 4px 0; overflow-x: auto; overflow-y: hidden; }
+ul.tree li.eq::before { top: 1em; }
+body { word-break: keep-all; overflow-wrap: break-word; }
+</style>
+</head>
+<body>
+<main class="wrap">
+<a class="home" href="https://benjohnbill.github.io/">← 학습 기록</a>
+
+<h1>Day 5: head를 나누고 다시 합치는 multi-head attention</h1>
+<p class="sub">2026-12-03</p>
+
+<h2>1. Table</h2>
+<ol class="pipe">
+<li><span class="st">text → token ID</span><span class="cd"><code>src/bpe.py</code> BPE</span><span class="dy">Day 2</span></li>
+<li><span class="st">token ID → sample (input, target)</span><span class="cd"><code>src/dataset.py</code> <code>GPTDatasetV1</code></span><span class="dy">Day 3</span></li>
+<li><span class="st">token ID → vector (token embedding + position embedding)</span><span class="cd"><code>src/model.py</code> <code>tok_emb</code>, <code>pos_emb</code></span><span class="dy">Day 3, 7</span></li>
+<li class="now"><span class="st">attention</span><span class="cd"><code>src/attention_practice.py</code>, <code>src/attention.py</code> <code>MultiHeadAttention.forward</code></span><span class="dy">Day 4, 5</span></li>
+<li><span class="st"><code>TransformerBlock</code> × N</span><span class="cd"><code>src/model.py</code> <code>LayerNorm</code>, <code>FeedForward</code></span><span class="dy">Day 6</span></li>
+<li><span class="st">logits → loss, 다음 token</span><span class="cd"><code>src/model.py</code> <code>GPTModel</code>, <code>src/train.py</code> <code>calc_loss_batch</code></span><span class="dy">Day 7</span></li>
+<li><span class="st">감성 분류</span><span class="cd"><code>src/finetune.py</code> <code>out_head</code> 교체</span><span class="dy">Day 8</span></li>
+</ol>
+
+<h2>2. Summary</h2>
+<ul class="tree">
+<li><h3>Multi-head Attention</h3>
+  <ul>
+  <li><code>token</code> 마다 자기 자신과 앞에 있는 <code>token</code>만 보고 <code>context_vector</code>를 만드는데, 이 계산을 여러 번 한다.</li>
+  <li class="blank"></li>
+  <li class="src"><figure class="win"><figcaption class="bar"><span class="lights" aria-hidden="true"><i></i><i></i><i></i></span><span class="source">Python</span></figcaption><pre class="hl"><code>    <span class="k">def</span><span class="w"> </span><span class="nf">forward</span><span class="b0">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">x</span><span class="p">,</span> <span class="n">causal_mask</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span> <span class="n">return_attention_weights</span><span class="o">=</span><span class="kc">False</span><span class="b0">)</span><span class="p">:</span>
+		<span class="b0">(</span><span class="n">sample_in_B</span><span class="p">,</span> <span class="n">tokens_in_S</span><span class="p">,</span> <span class="n">_</span><span class="b0">)</span> <span class="o">=</span> <span class="n">x</span><span class="o">.</span><span class="py">shape</span>
+        <span class="b0">(</span><span class="n">H</span><span class="p">,</span> <span class="n">D</span><span class="b0">)</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="py">num_heads</span><span class="p">,</span> <span class="bp">self</span><span class="o">.</span><span class="py">head_dim</span></code></pre></figure></li>
+  </ul></li>
+<li class="blank">
+  <ul>
+  <li class="rule"><hr></li>
+  <li><h4><code>view()</code>는 어떤 모양이든 칸 수의 곱만 같으면 다른 모양으로 바꿔 읽는다</h4></li>
+  <li class="tbl"><p class="hint" data-scroll-hint>표를 옆으로 밀어 보세요</p>
+<div class="scroll"><table>
+<tr><th>방향</th><th>예시</th><th>우리 코드</th></tr>
+<tr><td>쪼개기</td><td><code>(B, S, 6)</code> → <code>(B, S, 2, 3)</code></td><td>head 분리: 마지막 축 <code>d_out</code>을 <code>(H, D)</code>로 나눠요</td></tr>
+<tr><td>합치기</td><td><code>(B, S, 2, 3)</code> → <code>(B, S, 6)</code></td><td>head 결합: <code>(H, D)</code>를 다시 <code>d_out</code> 하나로 붙여요</td></tr>
+</table></div> <a class="ev" href="#split">Evidence →</a></li>
+  </ul></li>
+<li class="blank">
+  <ul>
+  <li class="src"><figure class="win"><figcaption class="bar"><span class="lights" aria-hidden="true"><i></i><i></i><i></i></span><span class="source">Python</span></figcaption><pre class="hl"><code><span class="k">def</span><span class="w"> </span><span class="nf">forward</span><span class="b0">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">x</span><span class="p">,</span> <span class="n">causal_mask</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span> <span class="n">return_attention_weights</span><span class="o">=</span><span class="kc">False</span><span class="b0">)</span><span class="p">:</span>
+		<span class="b0">(</span><span class="n">sample_in_B</span><span class="p">,</span> <span class="n">tokens_in_S</span><span class="p">,</span> <span class="n">_</span><span class="b0">)</span> <span class="o">=</span> <span class="n">x</span><span class="o">.</span><span class="py">shape</span>
+        <span class="b0">(</span><span class="n">H</span><span class="p">,</span> <span class="n">D</span><span class="b0">)</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="py">num_heads</span><span class="p">,</span> <span class="bp">self</span><span class="o">.</span><span class="py">head_dim</span>
+      
+		<span class="n">queries</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="nf">W_query</span><span class="b0">(</span><span class="n">x</span><span class="b0">)</span><span class="o">.</span><span class="nf">view</span><span class="b0">(</span><span class="n">sample_in_B</span><span class="p">,</span> <span class="n">tokens_in_S</span><span class="p">,</span> <span class="n">H</span><span class="p">,</span> <span class="n">D</span><span class="b0">)</span><span class="o">.</span><span class="nf">transpose</span><span class="b0">(</span><span class="mi">1</span><span class="p">,</span> <span class="mi">2</span><span class="b0">)</span>
+        <span class="n">keys</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="nf">W_key</span><span class="b0">(</span><span class="n">x</span><span class="b0">)</span><span class="o">.</span><span class="nf">view</span><span class="b0">(</span><span class="n">sample_in_B</span><span class="p">,</span> <span class="n">tokens_in_S</span><span class="p">,</span> <span class="n">H</span><span class="p">,</span> <span class="n">D</span><span class="b0">)</span><span class="o">.</span><span class="nf">transpose</span><span class="b0">(</span><span class="mi">1</span><span class="p">,</span> <span class="mi">2</span><span class="b0">)</span>
+        <span class="n">values</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="nf">W_value</span><span class="b0">(</span><span class="n">x</span><span class="b0">)</span><span class="o">.</span><span class="nf">view</span><span class="b0">(</span><span class="n">sample_in_B</span><span class="p">,</span> <span class="n">tokens_in_S</span><span class="p">,</span> <span class="n">H</span><span class="p">,</span> <span class="n">D</span><span class="b0">)</span><span class="o">.</span><span class="nf">transpose</span><span class="b0">(</span><span class="mi">1</span><span class="p">,</span> <span class="mi">2</span><span class="b0">)</span></code></pre></figure> <a class="ev" href="#shape">Evidence →</a></li>
+  </ul></li>
+<li class="rule"><hr></li>
+</ul>
+
+<h2>3. Evidence</h2>
+<p>측정 조건: <code>B=1</code>, token 4개, <code>d_out=6</code>, <code>H=2</code>, <code>D=3</code>, <code>torch.manual_seed(0)</code>, dropout 0. 실행한 코드는 디스크의 <code>MultiHeadAttention</code>.</p>
+
+<h3 id="shape">Shape trace</h3>
+<table>
+<tr><th>단계</th><th>shape</th></tr>
+<tr><td><code>W_query(x)</code></td><td class="num">(1, 4, 6)</td></tr>
+<tr><td><code>.view(B, T, H, D)</code></td><td class="num">(1, 4, 2, 3)</td></tr>
+<tr><td><code>.transpose(1, 2)</code></td><td class="num">(1, 2, 4, 3)</td></tr>
+<tr><td><code>attn_weights</code></td><td class="num">(1, 2, 4, 4)</td></tr>
+<tr><td><code>output</code></td><td class="num">(1, 4, 6)</td></tr>
+</table>
+
+<h3 id="split">잘못된 head 분리: <code>view(B, H, T, D)</code></h3>
+<ul class="plain">
+<li>올바른 분리: head 0의 token 1 = <code>[0.16, -0.24, 0.61]</code> = token 1의 앞 3칸.</li>
+<li><code>(B, T, d_out)</code>을 곧바로 <code>(B, H, T, D)</code>로 view: head 0의 token 1 = <code>[-0.61, -0.2, -0.06]</code> = token 0의 뒤 3칸.</li>
+<li>shape는 같고 token과 head가 섞임. <code>transpose</code>가 있어야 token 축이 유지됨.</li>
+</ul>
+
+<h3 id="contiguous">결합 전 <code>contiguous()</code></h3>
+<ul class="plain">
+<li><code>context_vector.transpose(1, 2)</code> → shape <code>(1, 4, 2, 3)</code>, stride <code>(24, 3, 12, 1)</code>, <code>is_contiguous()</code> = <code>False</code>.</li>
+<li>바로 <code>.view(1, 4, 6)</code> → <code>RuntimeError: view size is not compatible with input tensor's size and stride</code>.</li>
+<li><code>.contiguous().view(1, 4, 6)</code> → <code>(1, 4, 6)</code>.</li>
+</ul>
+
+<h3 id="mask">mask 끄기: 마지막 token만 바꿨을 때</h3>
+<table>
+<tr><th><code>causal_mask</code></th><th class="num">위치 0</th><th class="num">위치 1</th><th class="num">위치 2</th><th class="num">위치 3</th></tr>
+<tr><td><code>True</code></td><td class="num">0</td><td class="num">0</td><td class="num">0</td><td class="num">0.157</td></tr>
+<tr><td><code>False</code></td><td class="num">0.093</td><td class="num">0.102</td><td class="num">0.083</td><td class="num">0.157</td></tr>
+</table>
+<p>값은 위치별 출력 차이의 최댓값. mask가 있으면 앞 위치의 출력은 뒤 token이 바뀌어도 그대로.</p>
+
+<details class="fold" id="selfcheck">
+<summary>Selfcheck answers</summary>
+<div class="in">
+<ul class="plain">
+<li>Day 4 함수를 한 번만 호출하는 이유: head 축을 앞으로 옮긴 <code>(B, H, T, D)</code>에서 함수는 마지막 두 축 <code>(T, D)</code>만 계산. 앞의 <code>B</code>, <code>H</code>는 batch처럼 따로 처리.</li>
+<li>나누고 합쳐서 얻는 것: head마다 <code>W_query</code>, <code>W_key</code>, <code>W_value</code>의 다른 구간 → 다른 기준의 attention weight. 합친 뒤 <code>out_proj</code>가 모든 head의 결과를 섞음.</li>
+<li>미래 token을 바꿔도 과거 출력이 같다는 검증: 모든 위치를 한 번에 학습해도 각 위치가 자기 정답 뒤의 token을 보지 못함.</li>
+<li><code>contiguous()</code>: <code>transpose</code>는 stride만 바꾸고 메모리 순서는 그대로. <code>view</code>는 메모리 순서대로 읽으므로 먼저 새 순서로 복사.</li>
+</ul>
+</div>
+</details>
+
+<h2>4. Questions</h2>
+<h3>Solved Problems</h3>
+<dl class="plain">
+<dt>Q14 (a). Multi-head attention은 어디에 쓰이나?</dt>
+<dd><code>MultiHeadAttention.forward</code>. token마다 자기 자신과 앞 token만 보고 <code>context_vector</code>를 만드는 계산을 head 수만큼 반복.</dd>
+</dl>
+
+<h3>Questions to Day 6</h3>
+<ul class="plain">
+<li>Q10: mask 끄기 결과(Evidence)로 causal mask가 필요한 이유를 한 줄로.</li>
+<li>Q4, Q7 (b): <code>W_query</code>의 weight shape <code>(d_out, d_in)</code>과 feature 수의 관계.</li>
+<li>Q14 (b): value up과 <code>out_proj</code>의 관계.</li>
+<li>Q2 (b): 블록 사이 정규화, <code>LayerNorm</code>이 무엇을 정규화하나.</li>
+</ul>
+
+<p class="next"><a href="2026-12-03.html">← Day 4: Q와 K로 비중을 정하고 V를 합치는 attention</a></p>
+</main>
+</body>
+</html>

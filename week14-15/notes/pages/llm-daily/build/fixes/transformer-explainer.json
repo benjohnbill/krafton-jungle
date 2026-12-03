@@ -1,0 +1,9 @@
+{
+  "source_page": "Transformer Explaner",
+  "out": "../transformer-explainer.html",
+  "heading": "1. Notes",
+  "agent_strike": true,
+  "math": ["2149"],
+  "alt": {"2105": "Transformer Explainer의 embedding 칸: Data, visualization, em, powers, users, to, visualize 7개 token마다 vector(768) 막대 하나와 Q, K, V"},
+  "evidence": {"2100": "#onehot"}
+}

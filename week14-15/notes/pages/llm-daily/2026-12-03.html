@@ -95,8 +95,17 @@ details.fold li + li { margin-top: 6px; }
   ul.tree li.num { padding-left: 1.3em; }
   ul.tree .hint { display: block; }
   ul.tree .scroll th, ul.tree .scroll td { overflow-wrap: normal; white-space: nowrap; }
+  /* a deep-nested display formula has about 200px on a phone; math is not Korean text, so the 16px floor does not apply */
+  math[display="block"] { font-size: .8em; }
 }
 ::selection { background: var(--s3-soft); }
+/* a Logseq `---` block: a thin rule, no dot */
+ul.tree li.rule::before { display: none; }
+ul.tree hr { border: 0; border-top: 1px solid var(--line); margin: 10px 0; }
+/* TeX rendered to MathML at build time; a long formula scrolls inside its own line */
+math { font-family: "STIX Two Math", "Cambria Math", "Latin Modern Math", math; }
+math[display="block"] { display: block; margin: 4px 0; overflow-x: auto; overflow-y: hidden; }
+ul.tree li.eq::before { top: 1em; }
 body { word-break: keep-all; overflow-wrap: break-word; }
 </style>
 </head>

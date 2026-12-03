@@ -1,7 +1,7 @@
 ---
 role: Open questions for LLM-from-scratch, each tagged with the Day whose code answers it
 truth: The question text is his (as shared in Slack). Day and tier tags are the agent's proposal; he may move them
-updated: 2026-12-02
+updated: 2026-12-03
 ---
 
 # LLM 질문 기록
@@ -31,6 +31,15 @@ updated: 2026-12-02
 |7|(a) vocab 축|2|P0|닫힘|
 |7|(b) 12,288 축, 왜 token×token이 아닌가|3|P0, `emb_dim` 실험은 P1 (b)|열림|
 |8|전체 흐름과 정의|6, 7|P0|열림|
+|9|(a) 학습할 때와 쓸 때 무엇이 갱신되나|7, 8|P0, 고정할 층 선택은 P1 (e)|열림|
+|9|(b) Q, K, V는 버려지나|4, 5|P0, KV cache는 P3|열림|
+|10|causal mask의 이유와 위치|4, 5|P0|열림|
+|11|attention 흐름 확인|4, 5, 6, 7|P0|열림|
+|12|(a) 코드에서 Q, K, V를 어떻게 만드나|4, 5|P0|열림|
+|12|(b) 학습이 어떻게 역할을 만드나|—|P2, 미분 유도는 P3|열림|
+|13|K와 V의 관계, 이름의 유래|4|P2|열림|
+|14|(a) Multi-head attention|5|P0|닫힘|
+|14|(b) value up, value down|5|P2|열림|
 
 ## 2026-12-02 · DL5 트랜스포머
 
@@ -100,3 +109,47 @@ vocab이 50,257개라서 token×token(50,257²) 표를 떠올렸다. 그런데 W
 - attention ↔ MLP를 여러 번 반복 → 마지막 벡터 → unembedding → softmax
 
 - Day 6: `TransformerBlock.forward`의 shortcut ("갱신"의 근거). Day 7: `GPTModel.forward` 전체, `LLM-from-scratch/README.md:7-11` 흐름도, `REPORT.md` §1
+
+## 2026-12-03 · DL6 어텐션
+
+https://www.youtube.com/watch?v=_Z3rXeJahMs
+
+### Q9. 학습할 때와 쓸 때
+
+학습시킬 때에는 `token embedding`을 업데이트하고, 실제 test 및 사용 시에는 `token embedding`을 고정시키는 구조인가? → `Attention Embedding`의 $Qw$, $Kw$, $Vw$는 임시적으로 생성되는 값이고, 버려지나?
+
+- (a) Day 7: `src/train.py:65-66` `model.eval()`과 `torch.no_grad()`, `src/model.py:142`. Day 8: `src/finetune.py:99` 전체 동결 뒤 일부만 다시 학습
+- (b) Day 4, 5: `src/attention.py:28-30` `W_query`, `W_key`, `W_value`(parameter)와 `forward` 1단계의 `queries`, `keys`, `values`(중간값)
+
+### Q10. Masking
+
+`Masking`처리를 하는 이유는 무엇일까? 매번 하나의 문장 입력을 받을 때마다 `token` 단위로 전체 연산을 실시하는데, 그 때 뒤에 있는 `token`을 참고하지 않기 위해서인가? 그 단계는 `attention` 단계에서 일어나는 일인가?
+
+- Day 4: `scaled_dot_product_attention`의 `mask` 인자. Day 5: `src/attention.py:34-35` `self.mask`, mask를 끄는 실험. Q5 (a)의 Day 3 답과 연결
+
+### Q11. attention 흐름 확인
+
+$Qw$는 특정 문맥에 대한 `query`를 보내는 것이고, $Kw$는 그러한 `query`에 대한 답변이라고 한다. $Qw$와 $Kw$로 계산한 가중치가 `softmax()`를 거친 이후 $Vw$와 곱해진다. 그 값은 `token embedding`과 더해짐에 따라 실질적인 다음 토큰 추론을 위한 `weight`값을 만든다. 이 과정이 맞는가?
+
+- Day 4: score → softmax → value 가중합. Day 5: `out_proj`. Day 6: `TransformerBlock.forward` shortcut. Day 7: `final_norm` → `out_head` → logits
+
+### Q12. Q, K, V는 어떻게 유도되나
+
+$Q$와 $W$는 각각 "얼마나 참고할 지"를 의미하고, $V$는 "무슨 정보를 가져올 지"를 의미한다고 한다. 그렇다면, 이들은 각각 어떻게 유도가 되는가? 우리 코드에서는 어떻게 구현이 되어있는가? ($Q$와 $W$는 $Q$와 $K$로 읽음)
+
+- (a) Day 4, 5: `src/attention.py:28-30`, `src/attention_practice.py:6-7`
+- (b) Q3(의미의 방향)과 같은 질문. attention backprop 유도는 P3
+
+### Q13. K와 V의 관계
+
+$E1$ -> $K1$와 $E1$ -> $V1$은 강력한 의미 연관이 있다고 한다. 일견 key : value의 구도를 떠올리게 한다. 혹시, 이러한 이름상의 의미적인 연관이 있는가? $K$와 $V$는 서로 어떠한 연관이 있는가?
+
+- Day 4: score의 j열과 values의 j행이 같은 token에서 나옴. 한 줄 정의로 닫아요
+
+### Q14. Multi-head attention, value up, value down
+
+`Multi-head Attenton`, `Value up`, `Value down`과 같은 개념들은, 우리 교육과정 범위 내에 있는가? 만약 쓰인다면 어디에 쓰이고, 어떠한 문제의식 혹은 필요성에 의해 등장한 개념인가?
+
+- (a) Day 5: `MultiHeadAttention.forward`, `src/model.py:77-84` `self.att`, `src/configs.py`의 `n_heads`. `selfcheck --day 5` 두 번째 질문
+  - 답 (12-03): `token`마다 자기 자신과 앞에 있는 `token`만 보고 `context_vector`를 만드는데, 이 계산을 여러 번 한다.
+- (b) Day 5: value down = `W_value`의 head별 구간, value up = `out_proj`의 head별 구간 (영상의 "output matrix")

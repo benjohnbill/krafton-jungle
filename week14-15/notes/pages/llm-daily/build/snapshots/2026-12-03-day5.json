@@ -1,0 +1,61 @@
+[
+ {
+  "db/id": 2053,
+  "block/title": "Multi-head Attention",
+  "logseq.property/heading": 2,
+  "block/children": [
+   {
+    "db/id": 2054,
+    "block/title": "`token` 마다 자기 자신과 앞에 있는 `token`만 보고 `context_vector`를 만드는데, 이 계산을 여러 번 한다."
+   },
+   {
+    "db/id": 2059,
+    "block/title": "###",
+    "logseq.property/heading": 3
+   },
+   {
+    "db/id": 2055,
+    "block/title": "    def forward(self, x, causal_mask=True, return_attention_weights=False):\n\t\t(sample_in_B, tokens_in_S, _) = x.shape\n        (H, D) = self.num_heads, self.head_dim",
+    "logseq.property.code/lang": "Python"
+   }
+  ]
+ },
+ {
+  "db/id": 2056,
+  "block/title": "",
+  "block/children": [
+   {
+    "db/id": 2064,
+    "block/title": "---"
+   },
+   {
+    "db/id": 2060,
+    "block/title": "`view()`는 어떤 모양이든 칸 수의 곱만 같으면 다른 모양으로 바꿔 읽는다",
+    "logseq.property/heading": 3
+   },
+   {
+    "db/id": 2057,
+    "block/title": "| 방향 | 예시 | 우리 코드 |\n|---|---|---|\n| 쪼개기 | `(B, S, 6)` → `(B, S, 2, 3)` | head 분리: 마지막 축 `d_out`을 `(H, D)`로 나눠요 |\n| 합치기 | `(B, S, 2, 3)` → `(B, S, 6)` | head 결합: `(H, D)`를 다시 `d_out` 하나로 붙여요 |"
+   }
+  ]
+ },
+ {
+  "db/id": 2061,
+  "block/title": "",
+  "block/children": [
+   {
+    "db/id": 2063,
+    "block/title": "def forward(self, x, causal_mask=True, return_attention_weights=False):\n\t\t(sample_in_B, tokens_in_S, _) = x.shape\n        (H, D) = self.num_heads, self.head_dim\n      \n\t\tqueries = self.W_query(x).view(sample_in_B, tokens_in_S, H, D).transpose(1, 2)\n        keys = self.W_key(x).view(sample_in_B, tokens_in_S, H, D).transpose(1, 2)\n        values = self.W_value(x).view(sample_in_B, tokens_in_S, H, D).transpose(1, 2)",
+    "logseq.property.code/lang": "Python"
+   }
+  ]
+ },
+ {
+  "db/id": 2066,
+  "block/title": "---"
+ },
+ {
+  "db/id": 2067,
+  "block/title": ""
+ }
+]

@@ -1,0 +1,221 @@
+[
+ {
+  "db/id": 2091,
+  "block/title": "1. 입력 문장의 token 개수를 세요.",
+  "logseq.property/heading": 3,
+  "block/children": [
+   {
+    "db/id": 2093,
+    "block/title": "*예측: 화면 왼쪽 embedding 칸에 막대(벡터)가 몇 개 있을까요?*",
+    "logseq.property/heading": 4,
+    "block/children": [
+     {
+      "db/id": 2128,
+      "block/title": ""
+     },
+     {
+      "db/id": 2104,
+      "block/title": "`embedding` 칸에 하나의 `token`당 ~~768개 정도 벡터가~~ ==숫자 768개짜리 벡터 하나가== 들어있네. 새롭게 추가할 때마다 계속해서 그 (768, )(맞나..?)의 `shape`를 가진 vector가 ==각각 $W_Q$, $W_K$, $W_V$ 행렬을 거쳐== ~~각각~~ $Q$, $K$, $V$를 생성하는 것 같아. 각 `token` 당 하나씩."
+     }
+    ]
+   },
+   {
+    "db/id": 2129,
+    "block/title": ""
+   },
+   {
+    "db/id": 2130,
+    "block/title": "***==token== embedding은 (50257, 768) 모양의 표이다.***"
+   },
+   {
+    "db/id": 2105,
+    "block/title": "2026-12-04-02-46-49",
+    "logseq.property.asset/checksum": "d30fed1d0b7849f54d666e34cf8ffed73fb1d6fb467bf687c57cd0c3e87df380"
+   },
+   {
+    "db/id": 2134,
+    "block/title": "*Explainer의 embedding 칸에 보이는 (768,) 막대 하나는 token embedding 행과 position embedding 행을 원소끼리 더한 값*",
+    "block/children": [
+     {
+      "db/id": 2137,
+      "block/title": "x_{i} = \\mathrm{tok\\_emb}[\\mathrm{id}_{i}] + \\mathrm{pos\\_emb}[i]",
+      "math": true
+     },
+     {
+      "db/id": 2140,
+      "block/title": ""
+     }
+    ]
+   },
+   {
+    "db/id": 2136,
+    "block/title": "`50257`",
+    "block/children": [
+     {
+      "db/id": 2138,
+      "block/title": "= 사전에 있는 서로 다른 token의 종류 수(vocab size)"
+     },
+     {
+      "db/id": 2139,
+      "block/title": "= W_E의 행 수"
+     }
+    ]
+   },
+   {
+    "db/id": 2135,
+    "block/title": "`768`(hyperparameter) - `emb_dim`",
+    "block/children": [
+     {
+      "db/id": 2141,
+      "block/title": "<ins>\"<del>Embedding은</del> <mark>Token embedding은 one-hot으로 본 token의</mark> 50257차원을 768차원의 공간에 매핑하는 작업이다\"</ins>"
+     }
+    ]
+   },
+   {
+    "db/id": 2144,
+    "block/title": ""
+   },
+   {
+    "db/id": 2145,
+    "block/title": "1-1. One-hot은 뭔데?",
+    "logseq.property/heading": 4,
+    "block/children": [
+     {
+      "db/id": 2148,
+      "block/title": "one-hot은 길이가 vocab size인 벡터예요. token id 자리 중 <ins>단 한 칸만 1</ins>"
+     },
+     {
+      "db/id": 2146,
+      "block/title": "| token | id | one-hot |\n| --- | --- | --- |\n| Data | 0 | [1, 0, 0, 0, 0] |\n| em | 2 | [0, 0, 1, 0, 0] |\n| to | 4 | [0, 0, 0, 0, 1] |",
+      "block/children": [
+       {
+        "db/id": 2100,
+        "block/title": "one-hot (50257, )에 표 (50257, 768)를 곱하면, 1이 있는 칸의 행 하나만 남는다.",
+        "block/children": [
+         {
+          "db/id": 2149,
+          "block/title": "*[0, 0, 1, 0, 0] \\times W_{E} = W_{E}[2]*"
+         }
+        ]
+       }
+      ]
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "db/id": 2150,
+  "block/title": ""
+ },
+ {
+  "db/id": 2094,
+  "block/title": "2. attention 부분을 눌러서 Q, K, V를 펼쳐요.",
+  "logseq.property/heading": 3,
+  "block/children": [
+   {
+    "db/id": 2095,
+    "block/title": "*예측: Q 막대는 몇 개일까요? 1번에서 센 token 개수와 같을까요?*",
+    "logseq.property/heading": 4,
+    "block/children": [
+     {
+      "db/id": 2126,
+      "block/title": ""
+     },
+     {
+      "db/id": 2106,
+      "block/title": "$Q$ 막대는 `token`의 개수와 같네. 이를 통해 알 수 있는 점은, $Q$, $K$, $V$는 모두 하나의 `token`마다 고유한 값을 지니고 있다는 것이지. 이 점은 `token embedding`과 비슷하다고 생각해. ~~'문맥값'이~~ ==다른 token과 아직 섞이지 않은 값이== `token`마다 존재한다고 생각하면 되니까."
+     }
+    ]
+   },
+   {
+    "db/id": 2112,
+    "block/title": "",
+    "block/children": [
+     {
+      "db/id": 2113,
+      "block/title": "그런데, 그 개별적인 $Q$, $K$, $V$를 산출하는 그 ~~`vector`는~~ ==행렬($W_Q$, $W_K$, $W_V$)은== 어떻게 구하지? 맨처음에 임의의 값이 설정되고, 학습 단계에서 조정이 되는 느낌이긴 하겠지. 근데, 그 `조정하는 방식`이 구체적으로 어떻게 되냐고. 예컨대 `token embedding` 같은 경우에는 ~~해당 `token`이 `다른 token과 나오는 빈도수`를 기반으로 다음의 질문에 답한다고~~ ==모델이 다음의 질문을 틀린 정도(loss)를 기반으로 조정된다고== 생각했거든?\n\n***\"그래서 다음에 확률적으로 어떤 token이 나올건데?\"***"
+     }
+    ]
+   },
+   {
+    "db/id": 2107,
+    "block/title": "",
+    "block/children": [
+     {
+      "db/id": 2115,
+      "block/title": "이에 따라 ~~$Q$, $K$, $V$를 산출하는 문맥값이 결정짓는~~ ==attention의 출력(`context_vector`)이 답하는== 것은 다음의 질문이라고 생각했어:"
+     },
+     {
+      "db/id": 2117,
+      "block/title": ""
+     },
+     {
+      "db/id": 2116,
+      "block/title": "***\"다른 token들이 나왔다고 치자. 그래서 이 token은 무슨 뜻(맥락)인데?\"***"
+     }
+    ]
+   },
+   {
+    "db/id": 2119,
+    "block/title": "",
+    "block/children": [
+     {
+      "db/id": 2118,
+      "block/title": "`token embedding`이 ~~확률값을 묻기 때문에 '빈도수'라는~~ ==다음 token 예측의 loss라는== 지표를 바탕으로 ~~계산될~~ ==조정될== 수 있다고 생각해. 그렇다면, 맥락을 묻는 `context_vector` 혹은 그 근간으로서 최초의 $Q$, $K$, $V$를 산출하는 ~~`vector`~~ ==행렬== 녀석은 어떠한 지표를 바탕으로 산출되어야 할까?"
+     },
+     {
+      "db/id": 2120,
+      "block/title": ""
+     }
+    ]
+   },
+   {
+    "db/id": 2096,
+    "block/title": "*확인: Q, K, V가 각각 token 하나에 하나씩 있는지 봐요.*"
+   },
+   {
+    "db/id": 2102,
+    "block/title": ""
+   }
+  ]
+ },
+ {
+  "db/id": 2097,
+  "block/title": "3. Q와 K 다음에 나오는 정사각형 표(attention matrix)를 봐요.",
+  "logseq.property/heading": 3,
+  "block/children": [
+   {
+    "db/id": 2098,
+    "block/title": "*예측: 표의 크기는 몇 × 몇일까요?*",
+    "logseq.property/heading": 4,
+    "block/children": [
+     {
+      "db/id": 2127,
+      "block/title": ""
+     },
+     {
+      "db/id": 2108,
+      "block/title": "$Q$와 $K$는 각각 `(token_count, vector_dimension)`의 `shape`를 가지는 ~~vector라고~~ ==행렬이라고== 생각해. `vector_dimension`이 나는 '의미값'이라고 간주하고 말할게. 그렇다면, $Q$와 $K$는 각각 ~~맥락을 부여하는~~ '의미값'과 `token`의 행렬이지."
+     },
+     {
+      "db/id": 2122,
+      "block/title": ""
+     },
+     {
+      "db/id": 2121,
+      "block/title": "이에 따라, 두 행렬을  `내적곱`==($QK^\\top$)==을 한다는 의미가 곧 ~~`각각의 token 행이 미치는 서로에게 영향력`~~ ==각 token(Q의 행)이 다른 token(K의 행)을 얼마나 참고할지(방향이 있어서 $(i,j) \\ne (j,i)$)==를 구하는 행위라고 생각해. 산출물은 `(token_count, token_count)`의 `shape`를 가지는 행렬이지."
+     }
+    ]
+   },
+   {
+    "db/id": 2109,
+    "block/title": ""
+   },
+   {
+    "db/id": 2099,
+    "block/title": "*확인: 대각선 위쪽이 비어 있는지 봐요. 이게 causal mask예요. 이유는 아직 따지지 않아도 돼요.*"
+   }
+  ]
+ }
+]

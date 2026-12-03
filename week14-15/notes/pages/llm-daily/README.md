@@ -57,6 +57,14 @@ One page for each study Day of `LLM-from-scratch`. The agent writes it at close
    - `select`: absent → the first `Day N` h1. `{"day": N}` → that Day's h1
      (a second Day on one date). `{"children_of": [ids]}` → the children of
      those blocks.
+   - `math`: `["<block id>"]`. Renders the block as one display formula. A block
+     tagged `#Math` needs no entry; `$…$` inside a line renders inline.
+   - `agent_strike`: `true` when the agent wrote corrections into his blocks
+     with `~~old~~ ==new==` (only on his request). Shows them as `fix` does.
+     Without it, `~~strike~~` stays his own gray strike.
+   - `heading`, `out`: for a note that is not a Day. `heading` names the
+     section of his blocks (default `2. Summary`); `out` is the output path,
+     relative to `llm-daily/` (`../transformer-explainer.html`).
    The render stops when a `fix` no longer matches, or when an entry names a
    block that is not on the page.
 3. Run `python3 notes/pages/llm-daily/build/render.py PAGE --fetch` from

@@ -22,8 +22,8 @@ footer .note-links { margin-top: 0; }
 code, samp { overflow-wrap: anywhere; }
 pre { background: var(--surface-2); border-radius: 4px; padding: 12px 14px; white-space: pre-wrap; overflow-wrap: anywhere; font-size: 16px; line-height: 1.6; }
 pre code, pre samp { padding: 0; background: transparent; font: inherit; }
-/* Week 13 Ayu Light colors, darkened only where needed for text contrast. */
-.win { border: 1px solid var(--line); border-radius: 10px; background: #fcfcfc; color: #5c6166; }
+/* Carbon code window. Site tokens supply the official Ayu Light palette. */
+.win { border: 1px solid var(--line); border-radius: 10px; background: var(--ayu-light-bg, #fcfcfc); color: var(--ayu-light-fg, #5c6166); }
 .win .bar { display: flex; align-items: center; gap: 12px; padding: 10px 14px 0; }
 .win .lights { display: flex; flex: none; gap: 8px; }
 .win .lights i { width: 12px; height: 12px; border-radius: 50%; }
@@ -32,12 +32,12 @@ pre code, pre samp { padding: 0; background: transparent; font: inherit; }
 .win .lights i:nth-child(3) { background: #27c93f; }
 .win .source { min-width: 0; white-space: pre-wrap; overflow-wrap: anywhere; color: #6f747b; font: 13px var(--font-block, var(--font-code)); }
 .win .hl { background: transparent; font-family: var(--font-block, var(--font-code)); }
-.win .k { color: #ab612a; }
-.win .nc { color: #2c79b1; }
-.win .nf { color: #9a6b00; }
-.win .mi { color: #8765aa; }
-.win .s { color: #5f7e00; }
-.win .c1 { color: #727478; }
+.win .k { color: var(--ayu-light-keyword, #ab612a); }
+.win .nc { color: var(--ayu-light-class, #2c79b1); }
+.win .nf { color: var(--ayu-light-function, #9a6b00); }
+.win .mi { color: var(--ayu-light-literal, #8765aa); }
+.win .s { color: var(--ayu-light-string, #5f7e00); }
+.win .c1 { color: var(--ayu-light-comment, #727478); }
 .win mark { background: #fff1c2; color: inherit; padding: 0 2px; margin: 0 -2px; border-radius: 2px; }
 @media (prefers-color-scheme: dark) {
   .win { background: #1a1820; color: #f7f7f8; }

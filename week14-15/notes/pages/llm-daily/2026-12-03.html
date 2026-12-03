@@ -69,7 +69,7 @@ s.own { color: var(--ink-2); }
 ul.tree .cont { display: block; }
 /* Carbon window with the study site's Ayu Light palette and code font. */
 ul.tree li.src::before { display: none; }
-.win { margin: 4px 0; border: 1px solid #dedede; border-radius: 10px; color-scheme: light; background: #fcfcfc; color: #5c6166; }
+.win { margin: 4px 0; border: 1px solid #dedede; border-radius: 10px; color-scheme: light; background: var(--ayu-light-bg, #fcfcfc); color: var(--ayu-light-fg, #5c6166); }
 .win .bar { display: flex; align-items: center; gap: 12px; padding: 10px 14px 0; }
 .win .lights { display: flex; flex: none; gap: 8px; }
 .win .lights i { width: 12px; height: 12px; border-radius: 50%; }
@@ -79,13 +79,17 @@ ul.tree li.src::before { display: none; }
 .win .source { font: 13px var(--font-block, monospace); }
 .win pre { margin: 0; padding: 12px 14px; font: 16px/1.6 var(--font-block, monospace); white-space: pre-wrap; overflow-wrap: anywhere; word-break: normal; }
 .win pre code { padding: 0; background: transparent; font: inherit; }
-.win :is(.k, .kc, .kn, .ow) { color: #ab612a; }
-.win :is(.nc, .nb) { color: #2c79b1; }
-.win .nf { color: #9a6b00; }
-.win :is(.mi, .mf) { color: #8765aa; }
-.win :is(.s1, .s2) { color: #5f7e00; }
-.win .c1 { color: #727478; }
-.win ::selection { background: #ffe7a3; color: #272921; }
+.win :is(.k, .kn) { color: var(--ayu-light-keyword, #ab612a); }
+.win .o { color: var(--ayu-light-operator, inherit); }
+.win .ow { color: var(--ayu-light-operator, #ab612a); }
+.win .nc { color: var(--ayu-light-class, #2c79b1); }
+.win .nb { color: var(--ayu-light-builtin-type, #2c79b1); }
+.win .nf { color: var(--ayu-light-function, #9a6b00); }
+.win .kc { color: var(--ayu-light-literal, #ab612a); }
+.win :is(.mi, .mf) { color: var(--ayu-light-literal, #8765aa); }
+.win :is(.s1, .s2) { color: var(--ayu-light-string, #5f7e00); }
+.win .c1 { color: var(--ayu-light-comment, #727478); }
+.win ::selection { background: var(--ayu-light-selection, #ffe7a3); color: inherit; }
 a.ev { font-size: .8rem; white-space: nowrap; margin-left: 4px; }
 /* fold card from DESIGN.md section 6 */
 details.fold { border: 1px solid var(--line); border-radius: 4px; margin: 22px 0 0; }
@@ -116,20 +120,6 @@ details.fold li + li { margin-top: 6px; }
 }
 ::selection { background: var(--s3-soft); }
 body { word-break: keep-all; overflow-wrap: break-word; }
-/* VS Code Ayu Light colors (ayu-light.json blob 001ae6b). Keep the shared
-   higher-contrast palette when the reader requests more contrast. */
-@media (prefers-contrast: no-preference), (prefers-contrast: less) {
-  .win { background: #fcfcfc; color: #020a12a3; }
-  .win :is(.k, .kn) { color: #fa8532; }
-  .win :is(.o, .ow) { color: #f2a191; }
-  .win .nc { color: #22a4e6; }
-  .win .nb { color: #55b4d4; }
-  .win .nf { color: #eba400; }
-  .win :is(.kc, .mi, .mf) { color: #a37acc; }
-  .win :is(.s1, .s2) { color: #86b300; }
-  .win .c1 { color: #adaeb1; }
-  .win ::selection { background: #035bd626; color: inherit; }
-}
 </style>
 </head>
 <body>

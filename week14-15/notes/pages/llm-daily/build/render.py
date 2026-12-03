@@ -135,6 +135,23 @@ def table(t):
     return "\n".join(out + ["</table></div>"])
 
 
+def code_window(source, language):
+    if language.casefold() == "python":
+        code = subprocess.run(
+            ["pygmentize", "-l", "python", "-f", "html",
+             "-O", "nowrap=True,stripnl=False,ensurenl=False"],
+            input=source, text=True, stdout=subprocess.PIPE, check=True,
+        ).stdout.removesuffix("\n")
+    else:
+        code = html.escape(source)
+    return (
+        '<figure class="win"><figcaption class="bar">'
+        '<span class="lights" aria-hidden="true"><i></i><i></i><i></i></span>'
+        f'<span class="source">{html.escape(language)}</span></figcaption>'
+        f'<pre><code>{code}</code></pre></figure>'
+    )
+
+
 class Renderer:
     def __init__(self, fixes):
         self.spell = fixes.get("spell", {})
@@ -176,8 +193,9 @@ class Renderer:
             elif not t:
                 body = ""
                 cls.append("blank")
-            elif b.get("logseq.property.code/lang"):
-                body = f"<pre><code>{html.escape(t)}</code></pre>"
+            elif language := b.get("logseq.property.code/lang"):
+                body = code_window(b["block/title"].strip("\n"), language)
+                cls.append("src")
             elif t.startswith("|"):
                 body = table(t)
                 cls.append("tbl")

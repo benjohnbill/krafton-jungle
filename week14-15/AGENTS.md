@@ -23,7 +23,7 @@ Course words (LMS `learning/1325`, read 2026-11-26): "AI는 개념 이해, PyTor
 - `mnist`: `statement-1326.md` (LMS `learning/1326`) and the template README. Book: 『밑바닥부터 시작하는 딥러닝』 chapters 1–6.
 - `LLM-from-scratch`: `statement-1325.md` (LMS `learning/1325`), the template README and `HINTS.md`. Book: 『밑바닥부터 만들면서 배우는 LLM』, source https://github.com/rickiepark/llm-from-scratch.
 - Spoiler list: none. Quote the statements, `HINTS.md`, and the book source freely (user said 2026-11-26).
-- Sheets (`mnist`): `notes/sheets/mnist/<stage>.md`. Glossary: `LLM-from-scratch` terms are in the site glossary, `../benjohnbill.github.io/GLOSSARY.md` § "LLM (week14-15)", the one source for the pages and this work (user decided 2026-12-03). `mnist` terms stay in `GLOSSARY.md` in this directory.
+- Sheets (`mnist`): `notes/sheets/mnist/<stage>.md`. Glossary: the site glossary, `../benjohnbill.github.io/GLOSSARY.md`: § "Neural networks (week14-15)" for `mnist`, and § "LLM (week14-15)" for `LLM-from-scratch`. It is the one source for the pages and for this work (user decided 2026-12-03).
 
 ## LLM plan (grilling, user approved 2026-12-01)
 

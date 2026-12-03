@@ -122,7 +122,7 @@ Book: 6.1 to 6.5.
 
 ## End of each stage
 
-- Glossary step (about 10 minutes): offer the candidates. The user picks 3 to 5. For each term, he writes a definition in his own words. Attack the definition with counterexamples and edge cases. Record the term in `../../GLOSSARY.md` § 신경망 (mnist) only when the definition holds. The entry keeps his Korean definition as he wrote it, then one English line under it (user said 2026-11-26).
+- Glossary step (about 10 minutes): offer the candidates. The user picks 3 to 5. For each term, he writes a definition in his own words. Attack the definition with counterexamples and edge cases. Record the term in the site glossary, `../../../benjohnbill.github.io/GLOSSARY.md` § "Neural networks (week14-15)", only when the definition holds (location: user decided 2026-12-03). The entry keeps his Korean definition as he wrote it, then one English line under it (user said 2026-11-26).
 - Term spelling: if a code name or `statement-1326.md` has the term, use that spelling (`logits`, `Affine`, `SoftmaxWithLoss`). Otherwise use the book's Korean term.
 - Fill the stage sheet in `../../notes/sheets/mnist/dlfs-N-*.md`: what he confirmed, open questions, book sections.
 

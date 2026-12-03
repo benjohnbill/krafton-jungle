@@ -1,0 +1,155 @@
+[
+ {
+  "db/id": 1586,
+  "block/title": ""
+ },
+ {
+  "db/id": 1577,
+  "block/title": "`Target` is the right shifted array of `input`",
+  "logseq.property/heading": 3
+ },
+ {
+  "db/id": 1590,
+  "block/title": "`input` : problem"
+ },
+ {
+  "db/id": 1594,
+  "block/title": "`target` : answer"
+ },
+ {
+  "db/id": 1603,
+  "block/title": "",
+  "block/children": [
+   {
+    "db/id": 1604,
+    "block/title": "ex> 이  영화  정말  재밌다  배우  연기  도  좋다",
+    "block/children": [
+     {
+      "db/id": 1605,
+      "block/title": "`input` :    이     영화   정말    재밌다"
+     },
+     {
+      "db/id": 1606,
+      "block/title": "`target` : 영화   정말   재밌다  배우"
+     },
+     {
+      "db/id": 1607,
+      "block/title": "`max_length` = ***7***"
+     },
+     {
+      "db/id": 1608,
+      "block/title": "`stride` = 1"
+     },
+     {
+      "db/id": 1609,
+      "block/title": ""
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "db/id": 1598,
+  "block/title": "`max_length` : `sample`하나의 최대 `input(token 개수)`",
+  "block/children": [
+   {
+    "db/id": 1599,
+    "block/title": "`max_length`개 내의 `token`을 통해 다음 `token`을 예측"
+   },
+   {
+    "db/id": 1600,
+    "block/title": "+)  `max_length` <= `context_length`(모델 전체)"
+   }
+  ]
+ },
+ {
+  "db/id": 1601,
+  "block/title": "`stride` : 다음 `sample`의 시작 위치를 몇 칸씩 옮기는 지",
+  "block/children": [
+   {
+    "db/id": 1614,
+    "block/title": ""
+   },
+   {
+    "db/id": 1610,
+    "block/title": "ex> 이  영화  정말  재밌다  배우  연기  도  좋다"
+   },
+   {
+    "db/id": 1611,
+    "block/title": "if ( `max_length` = 4 && stride 1) :  [이 영화 정말 재밌다]\n                                                                       [영화 정말 재밌다 배우]      ← 1칸 옮김\n                                                                                [정말 재밌다 배우 연기]  ← 또 1칸"
+   },
+   {
+    "db/id": 1612,
+    "block/title": "if (`max_length` = 4 && stride 4) :  [이 영화 정말 재밌다]\n                                                                                                        [배우 연기 도 좋다]  ← 4칸 옮김"
+   }
+  ]
+ },
+ {
+  "db/id": 1616,
+  "block/title": "if (`sample` > `max_length`) :",
+  "block/children": [
+   {
+    "db/id": 1617,
+    "block/title": "*건너뛰어지는 token 발생*"
+   }
+  ]
+ },
+ {
+  "db/id": 1620,
+  "block/title": ""
+ },
+ {
+  "db/id": 1621,
+  "block/title": "`sample` < `max_lengh`인 경우에는 *특정 토큰의 반복으로 인한 과적합*이 발생할 수 있다."
+ },
+ {
+  "db/id": 1622,
+  "block/title": ""
+ },
+ {
+  "db/id": 1623,
+  "block/title": "Embedding Preview",
+  "logseq.property/heading": 3,
+  "block/children": [
+   {
+    "db/id": 1624,
+    "block/title": "`token embedding`: 이 `token`이 무엇인지를 나타내는 벡터"
+   },
+   {
+    "db/id": 1627,
+    "block/title": "`position embedding`: 이 `token`이 `sample`의 몇 번째 칸에 있는지를 나타내는 벡터"
+   },
+   {
+    "db/id": 1628,
+    "block/title": "+) Embedding은 최초에는 랜덤값으로 부여되고, 그 이후에는 학습에 따라 바뀐다."
+   }
+  ]
+ },
+ {
+  "db/id": 1619,
+  "block/title": ""
+ },
+ {
+  "db/id": 1629,
+  "block/title": "Attention Preview",
+  "logseq.property/heading": 3,
+  "block/children": [
+   {
+    "db/id": 1631,
+    "block/title": "`token embedding` + `position embedding` -> `Attention`"
+   },
+   {
+    "db/id": 1630,
+    "block/title": "\"attention이 순서를 모르기 때문에 위치를 벡터에 미리 더한다\""
+   }
+  ]
+ },
+ {
+  "db/id": 1633,
+  "block/title": ""
+ },
+ {
+  "db/id": 1634,
+  "block/title": "Token마다 `token Embedding` + `position embedding`이 정해지고, `sample`은 그 token들을 담은 1차원 벡터"
+ }
+]

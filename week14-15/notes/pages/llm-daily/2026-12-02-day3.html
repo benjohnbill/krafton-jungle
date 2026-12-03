@@ -1,0 +1,241 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Day 3: token ID를 sample로 자르는 Dataset</title>
+<link rel="stylesheet" href="https://benjohnbill.github.io/assets/site.css">
+<style>
+/* llm-daily: every page copies this block unchanged. Type scale per DESIGN.md: root 19px, headings x1.25, code 16px */
+html { font-size: 19px; }
+body { font-size: 1rem; }
+.wrap { max-width: 900px; margin: 0 auto; padding: 32px 16px 72px; display: flex; flex-direction: column; }
+.wrap > * { min-width: 0; }
+h1 { font-family: var(--font-head); font-size: 1.95rem; line-height: 1.25; margin: 12px 0 6px; }
+h2 { font-family: var(--font-head); font-size: 1.56rem; line-height: 1.35; margin: 64px 0 10px; }
+h3 { font-family: var(--font-head); font-size: 1.25rem; line-height: 1.4; margin: 28px 0 6px; }
+p { margin: 14px 0 0; }
+ul.plain { margin: 14px 0 0; padding-left: 1.3em; }
+ul.plain li + li { margin-top: 6px; }
+.sub { color: var(--ink-2); margin: 0; }
+/* his own words, quoted as he wrote them */
+blockquote { margin: 14px 0 0; padding: 2px 0 2px 14px; border-left: 3px solid var(--s3-rail); }
+blockquote p { margin: 0; }
+blockquote p + p { margin-top: 6px; }
+table { border-collapse: collapse; width: 100%; font-size: .95rem; line-height: 1.6; border: 1px solid var(--line); margin-top: 14px; }
+th, td { border-bottom: 1px solid var(--line); padding: 8px 10px; text-align: left; vertical-align: top; }
+th { color: var(--muted); font-weight: 600; }
+td.num, th.num { text-align: right; font-family: var(--font-code); white-space: nowrap; }
+.ln { display: block; }
+/* where today's part sits in the whole flow; today's row gets the one fill */
+ol.pipe { list-style: none; margin: 14px 0 0; padding: 0; border: 1px solid var(--line); border-radius: 4px; }
+ol.pipe li { display: grid; grid-template-columns: minmax(0, 1fr) auto; column-gap: 12px; padding: 10px 14px; }
+ol.pipe li + li { border-top: 1px solid var(--line); }
+ol.pipe .st { font-weight: 600; }
+ol.pipe .cd { grid-column: 1; font-size: .85rem; color: var(--ink-2); }
+ol.pipe .dy { grid-column: 2; grid-row: 1 / span 2; align-self: center; font-family: var(--font-code); font-size: .85rem; white-space: nowrap; }
+ol.pipe li.now { background: var(--s3-soft); }
+/* Summary: his Logseq outline as he wrote it. One dot per block, a thread line per child level */
+ul.tree, ul.tree ul { list-style: none; margin: 14px 0 0; padding: 0; counter-reset: n; }
+ul.tree ul { margin: 0 0 0 .5em; padding-left: .9em; border-left: 1px solid var(--line); }
+ul.tree li { position: relative; padding-left: 1.1em; margin: 5px 0; line-height: 1.7; }
+ul.tree li::before { content: ""; position: absolute; left: .15em; top: .72em; width: .38em; height: .38em; border-radius: 50%; background: var(--muted); }
+ul.tree > li.gap { margin-top: 26px; }
+/* the tree's table scrolls sideways on phones only; the hint above it shows only then */
+ul.tree .scroll { overflow-x: auto; }
+ul.tree .hint { display: none; margin: 0; font-size: .85rem; }
+ul.tree li.blank::before { display: none; }
+ul.tree li.gap { margin-top: 18px; }
+ul.tree > li.gap { margin-top: 26px; }
+ul.tree li.num { counter-increment: n; padding-left: 1.5em; }
+ul.tree li.num::before { content: counter(n) "."; width: auto; height: auto; border-radius: 0; background: none; top: 0; left: 0; font-family: var(--font-code); font-size: .85rem; color: var(--muted); }
+/* Logseq heading blocks: Logseq h1 is the page h1, so h2..h4 shift one level down under this section's h2 */
+ul.tree h3, ul.tree h4, ul.tree h5 { font-family: var(--font-head); font-weight: 700; margin: 0; line-height: 1.45; }
+ul.tree h3 { font-size: 1.25rem; }
+ul.tree h4 { font-size: 1.12rem; }
+ul.tree h5 { font-size: 1rem; }
+ul.tree li:has(> h3)::before { top: .78em; }
+ul.tree li:has(> h4)::before { top: .74em; }
+ul.tree table { width: auto; font-size: .85rem; line-height: 1.5; margin: 4px 0; }
+ul.tree th, ul.tree td { padding: 5px 8px; }
+ul.tree li.tbl::before { top: 1.1em; }
+ul.tree img { display: block; width: 560px; max-width: 100%; border: 1px solid var(--line); border-radius: 4px; margin: 4px 0; }
+ul.tree li.pic::before { top: 1em; }
+/* corrections: red strike = the wrong phrase, green = the fix; his own ~~strike~~ stays plain */
+del.fix { background: var(--s1-soft); text-decoration: line-through; text-decoration-color: var(--s1); }
+ins.fix { background: var(--s2-soft); text-decoration: none; }
+s.own { color: var(--ink-2); }
+/* a block he wrote as several hand-aligned lines: one line each */
+ul.tree .cont { display: block; }
+a.ev { font-size: .8rem; white-space: nowrap; margin-left: 4px; }
+/* fold card from DESIGN.md section 6 */
+details.fold { border: 1px solid var(--line); border-radius: 4px; margin: 22px 0 0; }
+details.fold > summary { list-style: none; cursor: pointer; display: flex; align-items: baseline; gap: .6em; padding: 12px 16px; font-weight: 600; }
+details.fold > summary::-webkit-details-marker { display: none; }
+details.fold > summary::before { content: ""; flex: none; width: .5em; height: .5em; border-right: 2px solid var(--ink-2); border-bottom: 2px solid var(--ink-2); transform: rotate(-45deg); transition: transform .15s; align-self: center; }
+details.fold[open] > summary::before { transform: rotate(45deg); }
+details.fold > summary::after { content: "펼치기"; margin-left: auto; flex: none; font: 400 .75rem var(--font-code); color: var(--muted); border: 1px solid var(--line); border-radius: 3px; padding: 1px 8px; }
+details.fold[open] > summary::after { content: "접기"; }
+details.fold > summary:hover { background: var(--surface-2); }
+details.fold > summary:hover::after { color: var(--ink); border-color: var(--ink-2); }
+details.fold > summary:focus-visible { outline: 2px solid var(--s3); outline-offset: -2px; }
+details.fold[open] > summary { border-bottom: 1px solid var(--line); }
+details.fold > .in { padding: 4px 16px 18px; }
+details.fold h4 { font-family: var(--font-head); font-size: 1.05rem; margin: 20px 0 4px; }
+details.fold ul { margin: 8px 0 0; padding-left: 1.3em; }
+details.fold li + li { margin-top: 6px; }
+.next { margin-top: 64px; }
+@media (max-width: 760px) {
+  th, td { overflow-wrap: anywhere; padding: 8px 6px; }
+  td.num, th.num { white-space: normal; }
+  ul.tree ul { margin-left: .25em; padding-left: .5em; }
+  ul.tree li { padding-left: .9em; }
+  ul.tree li.num { padding-left: 1.3em; }
+  ul.tree .hint { display: block; }
+  ul.tree .scroll th, ul.tree .scroll td { overflow-wrap: normal; white-space: nowrap; }
+}
+::selection { background: var(--s3-soft); }
+</style>
+</head>
+<body>
+<main class="wrap">
+<a class="home" href="https://benjohnbill.github.io/">← 학습 기록</a>
+
+<h1>Day 3: token ID를 sample로 자르는 Dataset</h1>
+<p class="sub">2026-12-02</p>
+
+<h2>1. Table</h2>
+<ol class="pipe">
+<li><span class="st">text → token ID</span><span class="cd"><code>src/bpe.py</code> BPE</span><span class="dy">Day 2</span></li>
+<li class="now"><span class="st">token ID → sample (input, target)</span><span class="cd"><code>src/dataset.py</code> <code>GPTDatasetV1</code></span><span class="dy">Day 3</span></li>
+<li><span class="st">token ID → vector (token embedding + position embedding)</span><span class="cd"><code>src/model.py</code> <code>tok_emb</code>, <code>pos_emb</code></span><span class="dy">Day 3, 7</span></li>
+<li><span class="st">attention</span><span class="cd"><code>src/attention.py</code></span><span class="dy">Day 4, 5</span></li>
+<li><span class="st"><code>TransformerBlock</code> × N</span><span class="cd"><code>src/model.py</code> <code>LayerNorm</code>, <code>FeedForward</code></span><span class="dy">Day 6</span></li>
+<li><span class="st">logits → loss, 다음 token</span><span class="cd"><code>src/model.py</code> <code>GPTModel</code>, <code>src/train.py</code> <code>calc_loss_batch</code></span><span class="dy">Day 7</span></li>
+<li><span class="st">감성 분류</span><span class="cd"><code>src/finetune.py</code> <code>out_head</code> 교체</span><span class="dy">Day 8</span></li>
+</ol>
+
+<h2>2. Summary</h2>
+<ul class="tree">
+<li class="gap"><h4><code>Target</code> is the right shifted array of <code>input</code></h4></li>
+<li><code>input</code> : problem</li>
+<li><code>target</code> : answer</li>
+<li class="blank">
+  <ul>
+  <li>ex&gt; 이  영화  정말  재밌다  배우  연기  도  좋다 <a class="ev" href="#trace">Evidence →</a>
+    <ul>
+    <li><code>input</code> :    이     영화   정말    재밌다</li>
+    <li><code>target</code> : 영화   정말   재밌다  배우</li>
+    <li><code>max_length</code> = <del class="fix"><strong><em>7</em></strong></del> <ins class="fix">4</ins></li>
+    <li><code>stride</code> = 1</li>
+    </ul></li>
+  </ul></li>
+<li><code>max_length</code> : <code>sample</code>하나의 최대 <code>input(token 개수)</code>
+  <ul>
+  <li><code>max_length</code>개 내의 <code>token</code>을 통해 다음 <code>token</code>을 예측</li>
+  <li>+)  <code>max_length</code> &lt;= <code>context_length</code>(모델 전체)</li>
+  </ul></li>
+<li><code>stride</code> : 다음 <code>sample</code>의 시작 위치를 몇 칸씩 옮기는 지
+  <ul>
+  <li class="gap">ex&gt; 이  영화  정말  재밌다  배우  연기  도  좋다 <a class="ev" href="#trace">Evidence →</a></li>
+  <li>if ( <code>max_length</code> = 4 &amp;&amp; stride 1) :  [이 영화 정말 재밌다]<span class="cont">[영화 정말 재밌다 배우]      ← 1칸 옮김</span><span class="cont">[정말 재밌다 배우 연기]  ← 또 1칸</span></li>
+  <li>if (<code>max_length</code> = 4 &amp;&amp; stride 4) :  [이 영화 정말 재밌다]<span class="cont">[배우 연기 도 좋다]  ← 4칸 옮김</span></li>
+  </ul></li>
+<li>if (<del class="fix"><code>sample</code></del> <ins class="fix"><code>stride</code></ins> &gt; <code>max_length</code>) :
+  <ul>
+  <li><em>건너뛰어지는 token 발생</em></li>
+  </ul></li>
+<li class="gap"><del class="fix"><code>sample</code></del> <ins class="fix"><code>stride</code></ins> &lt; <code>max_length</code>인 경우에는 *<del class="fix">특정 토큰의 반복으로</del> <ins class="fix">같은 텍스트를 여러 번 보면서</ins> 인한 과적합*이 발생할 수 있다.</li>
+<li class="gap"><h4>Embedding Preview</h4>
+  <ul>
+  <li><code>token embedding</code>: 이 <code>token</code>이 무엇인지를 나타내는 벡터 <a class="ev" href="#embedding">Evidence →</a></li>
+  <li><code>position embedding</code>: 이 <code>token</code>이 <code>sample</code>의 몇 번째 칸에 있는지를 나타내는 벡터</li>
+  <li>+) Embedding은 최초에는 랜덤값으로 부여되고, 그 이후에는 학습에 따라 바뀐다.</li>
+  </ul></li>
+<li class="gap"><h4>Attention Preview</h4>
+  <ul>
+  <li><code>token embedding</code> + <code>position embedding</code> -&gt; <code>Attention</code></li>
+  <li>"attention이 순서를 모르기 때문에 위치를 벡터에 미리 더한다"</li>
+  </ul></li>
+<li class="gap"><del class="fix">Token마다</del> <ins class="fix">칸마다</ins> <code>token Embedding</code> + <code>position embedding</code>이 정해지고, <del class="fix"><code>sample</code>은 그 token들을 담은 1차원 벡터</del> <ins class="fix"><code>sample</code>은 token ID를 담은 1차원 벡터 두 줄(input, target)</ins></li>
+</ul>
+
+<h2>3. Evidence</h2>
+<h3 id="trace">Hand trace: 8 tokens, <code>max_length</code> 4</h3>
+<p>칸 번호 0–7: 이 · 영화 · 정말 · 재밌다 · 배우 · 연기 · 도 · 좋다</p>
+<table>
+<tr><th class="num">시작</th><th>input</th><th>target</th><th>결과</th></tr>
+<tr><td class="num">0</td><td>이 영화 정말 재밌다</td><td>영화 정말 재밌다 배우</td><td>만듦</td></tr>
+<tr><td class="num">1</td><td>영화 정말 재밌다 배우</td><td>정말 재밌다 배우 연기</td><td>만듦</td></tr>
+<tr><td class="num">2</td><td>정말 재밌다 배우 연기</td><td>재밌다 배우 연기 도</td><td>만듦</td></tr>
+<tr><td class="num">3</td><td>재밌다 배우 연기 도</td><td>배우 연기 도 좋다</td><td>만듦</td></tr>
+<tr><td class="num">4</td><td>배우 연기 도 좋다</td><td>8번 칸이 없음</td><td>안 만듦</td></tr>
+</table>
+<ul class="plain">
+<li><code>stride</code> 1: 시작 0, 1, 2, 3 → sample 4개. 이웃 sample은 3칸 겹침</li>
+<li><code>stride</code> 4: 시작 0만 → sample 1개. 겹침 없음</li>
+<li>시작 위치 = <code>range(0, len(token_ids) - max_length, stride)</code>. 끝값 8 − 4 = 4는 포함하지 않음</li>
+<li>target이 모자란 sample은 0으로 채우지 않고 버림. token ID 0도 하나의 token이라서, 채우면 가짜 정답이 됨</li>
+<li>테스트의 같은 계산: token 33개, <code>max_length</code> 8, <code>stride</code> 8 → 시작 0, 8, 16, 24 → sample 4개</li>
+</ul>
+
+<h3 id="embedding">Measurement: notebook cells 16–17</h3>
+<blockquote><p>“token embedding만 쓰면 둘 다 같겠지? (…) 어느 위치에 있느냐에 따라 다르게 보겠다고 표시를 하는 걸로 보이는데.”</p></blockquote>
+<table>
+<tr><th>확인한 것</th><th>결과</th></tr>
+<tr><td>첫 batch의 shape (<code>batch_size</code> 2, <code>max_length</code> 16)</td><td><code>(2, 16)</code></td></tr>
+<tr><td><code>input[1:] == target[:-1]</code></td><td><code>True</code></td></tr>
+<tr><td>token embedding, 앞 4칸, <code>emb_dim</code> 8</td><td><code>(2, 4, 8)</code></td></tr>
+<tr><td>position embedding</td><td><code>(4, 8)</code>: batch 축 없음, 모든 sample에 같은 표</td></tr>
+<tr><td>token 7을 0번 칸과 1번 칸에 두고 더한 벡터가 같은가</td><td><code>False</code></td></tr>
+</table>
+<ul class="plain">
+<li>decode 결과 양 끝의 <code>�</code>: sample 경계가 한글 한 글자(3 byte) 중간에 걸린 것</li>
+<li><code>torch.tensor</code>는 list를 tensor로 바꾸기만 함. 값은 그대로, dtype <code>torch.int64</code></li>
+<li>token ID는 크기로 계산되지 않고 표의 행 번호로만 쓰임. 268과 267이 가까운 숫자여도 꺼낸 행은 서로 무관</li>
+</ul>
+
+<details class="fold">
+<summary><code>selfcheck --day 3</code> 답과 보정</summary>
+<div class="in">
+<h4>input과 target이 한 칸 차이인 이유</h4>
+<ul>
+<li>답: “그래야 기존의 토큰들을 기반으로 ‘바로 다음 토큰’을 측정하는 구조가 되니까.”</li>
+<li>보정: 측정이 아니라 예측. 한 칸 밀어 두면 sample 하나에 문제가 <code>max_length</code>개 들어 있고, 모델은 한 번에 모두 품</li>
+</ul>
+<h4><code>stride</code>를 <code>max_length</code>보다 작게 하면</h4>
+<ul>
+<li>답: “stride를 줄이면 sample 수는 늘어나지. 더 촘촘하게 sample을 배치할 수 있어.” 겹치는 칸 = <code>max_length</code> − <code>stride</code></li>
+<li>보정: sample 수 공식 <code>max_length</code> − <code>stride</code> + 1은 전체 token 수가 빠져 있어서 틀림. 반례: token 33개, 8, 8 → 공식 1개, 실제 4개</li>
+<li>보정: 커지는 것은 token의 가중치가 아니라, 같은 텍스트로 학습하는 횟수. 과적합 위험은 epoch를 늘려도 같음. 이 과제의 학습 설정은 <code>stride</code> = <code>max_length</code></li>
+</ul>
+<h4>token embedding과 position embedding</h4>
+<ul>
+<li>token embedding: 이 token이 무엇인지. 같은 token이면 어느 칸에서든 같은 행</li>
+<li>position embedding: 이 token이 sample의 몇 번째 칸에 있는지. 둘을 더해야 같은 token도 칸마다 다른 벡터가 됨</li>
+</ul>
+</div>
+</details>
+
+<h2>4. Questions</h2>
+<h3>Solved Problems</h3>
+<table>
+<tr><th>질문</th><th>답</th></tr>
+<tr><td>“효율적”: 무엇이 효율적인가 (Day 3 부분)</td><td><span class="ln">“<code>max_length</code>개 내의 <code>token</code>을 통해 다음 <code>token</code>을 예측”</span><span class="ln">sample 하나에 문제가 <code>max_length</code>개. 생성 때 마지막 칸만 쓰는 이유는 Day 7</span></td></tr>
+<tr><td>위치 정보는 어디서, 어떻게 넣나 (Day 3 부분)</td><td><span class="ln">“attention이 순서를 모르기 때문에 위치를 벡터에 미리 더한다”</span><span class="ln">더하는 코드는 Day 7 <code>GPTModel.forward</code></span></td></tr>
+<tr><td>context size는 어떻게 정하나 (Day 3 부분)</td><td>“<code>max_length</code> &lt;= <code>context_length</code>(모델 전체)”</td></tr>
+<tr><td><code>stride</code>를 줄이는 것과 epoch를 늘리는 것은 무엇이 다른가</td><td><span class="ln">epoch: 같은 문제를 다시 풂</span><span class="ln"><code>stride</code>: sample 경계가 움직여서, 같은 정답을 다른 앞 문맥으로 맞히는 문제가 생김</span></td></tr>
+</table>
+
+<h3>Questions to Day 4</h3>
+<ul class="plain">
+<li>attention은 왜 순서를 모르나: score 계산에 칸 번호가 들어가는가</li>
+<li>attention score의 (i, j)는 무엇을 뜻하나</li>
+<li>softmax는 attention 안에서 어디에 들어가나</li>
+<li>token 하나의 feature 수(<code>emb_dim</code>)와 weight 수의 관계 (Day 5, 6까지)</li>
+</ul>
+
+<p class="next"><a href="2026-12-02.html">← Day 2: text를 token ID로 바꾸는 BPE</a></p>
+</main>
+</body>
+</html>

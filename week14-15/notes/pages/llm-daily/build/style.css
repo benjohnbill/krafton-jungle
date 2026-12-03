@@ -59,6 +59,7 @@ ins.fix { background: var(--s2-soft); text-decoration: none; }
 s.own { color: var(--ink-2); }
 /* a block he wrote as several hand-aligned lines: one line each */
 ul.tree .cont { display: block; }
+ul.tree pre { white-space: pre-wrap; overflow-wrap: anywhere; }
 a.ev { font-size: .8rem; white-space: nowrap; margin-left: 4px; }
 /* fold card from DESIGN.md section 6 */
 details.fold { border: 1px solid var(--line); border-radius: 4px; margin: 22px 0 0; }

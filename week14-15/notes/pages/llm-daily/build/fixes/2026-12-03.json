@@ -1,0 +1,7 @@
+{
+  "source_page": "LLM Day 4 - Attention",
+  "spell": {"왜  √D": "왜 √D"},
+  "fix": {"2013": [["가 크면", "가 같은 행에서 상대적으로 크면"]]},
+  "alt": {"2027": "3×3 score의 행별 softmax는 3×3 weight를 유지하고, 먼저 행을 더하면 key 정보가 사라지는 비교"},
+  "evidence": {"2013": "#trace", "2037": "#scaling"}
+}

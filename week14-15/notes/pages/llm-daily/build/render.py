@@ -8,7 +8,7 @@ PAGE is the date (YYYY-MM-DD), or YYYY-MM-DD-dayN for a second Day on the same d
 the journal page is always the one of the date.
 Inputs per page:
     pages/PAGE.html      page template with /*STYLE*/ and <!--SUMMARY-->
-    fixes/PAGE.json      spelling, corrections, evidence links, image alt text, block selection
+    fixes/PAGE.json      optional source page, spelling, corrections, evidence links, image alt text, block selection
     snapshots/PAGE.json  the selected Logseq blocks (written by --fetch)
 Output: ../PAGE.html. Rules and steps: ../README.md.
 """
@@ -27,7 +27,7 @@ HERE = Path(__file__).resolve().parent
 GRAPH = "main-trial"
 LOGSEQ_ASSETS = Path("/mnt/c/Users/benjohnbill/logseq/graphs/main-trial/assets")
 KEEP = ("db/id", "block/title", "logseq.property/heading", "logseq.property/order-list-type",
-        "logseq.property.asset/checksum")
+        "logseq.property.asset/checksum", "logseq.property.code/lang")
 
 
 def walk(blocks):
@@ -176,6 +176,8 @@ class Renderer:
             elif not t:
                 body = ""
                 cls.append("blank")
+            elif b.get("logseq.property.code/lang"):
+                body = f"<pre><code>{html.escape(t)}</code></pre>"
             elif t.startswith("|"):
                 body = table(t)
                 cls.append("tbl")
@@ -212,8 +214,12 @@ def main():
     fixes = json.loads(fixes_path.read_text()) if fixes_path.exists() else {}
     snap = HERE / "snapshots" / f"{day}.json"
     if "--fetch" in sys.argv:
-        blocks = [slim(b) for b in select(logseq_page(journal_title(date.fromisoformat(day[:10]))),
-                                          fixes.get("select"))]
+        if source_page := fixes.get("source_page"):
+            source = logseq_page(source_page)
+        else:
+            title = journal_title(date.fromisoformat(day[:10]))
+            source = select(logseq_page(title), fixes.get("select"))
+        blocks = [slim(b) for b in source]
         fetch_assets(blocks)
         snap.write_text(json.dumps(blocks, ensure_ascii=False, indent=1) + "\n")
     blocks = json.loads(snap.read_text())

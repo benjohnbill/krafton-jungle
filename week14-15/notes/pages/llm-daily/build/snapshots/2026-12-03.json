@@ -1,0 +1,125 @@
+[
+ {
+  "db/id": 2018,
+  "block/title": "| query ↓ · key → | 이 | 영화 | 재밌다 |\n|---|---|---|---|\n| 이 | `q_이 · k_이` | `q_이 · k_영화` | `q_이 · k_재밌다` |\n| 영화 | `q_영화 · k_이` | `q_영화 · k_영화` | `q_영화 · k_재밌다` |\n| 재밌다 | `q_재밌다 · k_이` | `q_재밌다 · k_영화` | `q_재밌다 · k_재밌다` |",
+  "block/children": [
+   {
+    "db/id": 2010,
+    "block/title": "`q_영화`는 `영화       -- 참고 --> 다른 token` 에 쓰이고"
+   },
+   {
+    "db/id": 2012,
+    "block/title": "`k_영화`는 `다른 token -- 참고 --> 영화` 에 쓰인다.",
+    "block/children": [
+     {
+      "db/id": 2013,
+      "block/title": "=> `q_영화` · `k_이`가 크면, `영화`가 자기 벡터를 갱신할 때 `이`의 정보를 더 많이 가져온다."
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "db/id": 2016,
+  "block/title": ""
+ },
+ {
+  "db/id": 2014,
+  "block/title": "| 입력 벡터 | 적용하는 층 | 출력 벡터 |\n|---|---|---|\n| `x_영화` | `W_query` | `q_영화` |\n| `x_영화` | `W_key` | `k_영화` |",
+  "block/children": [
+   {
+    "db/id": 2022,
+    "block/title": "| `(3, 2)`의 축 | 행 축 (`T`) | 열 축 (`D`) |\n|---|---:|---:|\n| 축의 크기 | 3 | 2 |\n| 앞에서 센 축 번호 | `0` | `1` |\n| 뒤에서 센 축 번호 | `-2` | `-1` |",
+    "block/children": [
+     {
+      "db/id": 2021,
+      "block/title": "if keys.shape == (3, 2):",
+      "block/children": [
+       {
+        "db/id": 2023,
+        "block/title": "attn_scores = queries @ <ins>keys.transpose(-2, -1)</ins>",
+        "block/children": [
+         {
+          "db/id": 2024,
+          "block/title": "= queries @ <ins> keys.transpose(0, 1) </ins>"
+         }
+        ]
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "db/id": 2026,
+    "block/title": ""
+   }
+  ]
+ },
+ {
+  "db/id": 2027,
+  "block/title": "2026-12-03-19-27-14",
+  "logseq.property.asset/checksum": "3bbdfd84353abff9fbefb40868fc7754ff9619fefadaef8698421c68827af081"
+ },
+ {
+  "db/id": 2029,
+  "block/title": ""
+ },
+ {
+  "db/id": 2030,
+  "block/title": "def scaled_dot_product_attention(queries, keys, values, mask=None, dropout=None):\n    attn_scores = queries @ keys.transpose(-2, -1)\n    if mask is not None:\n        attn_scores = attn_scores.masked_fill(mask, float(\"-inf\"))\n    attn_weights = torch.softmax(attn_scores / keys.size(-1) ** 0.5, dim=-1)\n\n    if dropout is not None:\n        weights_for_values = dropout(attn_weights)\n    else:\n        weights_for_values = attn_weights\n\n    # Weights_for_values : How much reference\n    # values : What data\n    \n    context_vector = weights_for_values @ values\n    return (context_vector, attn_weights)",
+  "logseq.property.code/lang": "Python"
+ },
+ {
+  "db/id": 2033,
+  "block/title": ""
+ },
+ {
+  "db/id": 2034,
+  "block/title": "왜  √D로 나누냐?",
+  "logseq.property/heading": 3,
+  "block/children": [
+   {
+    "db/id": 2036,
+    "block/title": "\"점수 차이가 너무 커지면 weight가 [1, 0]에 가까워져서, <ins>점수를 조금 바꿔도 비중이 거의 안 움직이니까</ins>\""
+   },
+   {
+    "db/id": 2041,
+    "block/title": ""
+   }
+  ]
+ },
+ {
+  "db/id": 2040,
+  "block/title": "왜  √D이어야만 하냐?",
+  "logseq.property/heading": 3,
+  "block/children": [
+   {
+    "db/id": 2037,
+    "block/title": "곱셈 항이 서로 독립이고 분산이 비슷하면, <ins>분산은 D배가 되고 표준편차는 √D배</ins>"
+   }
+  ]
+ },
+ {
+  "db/id": 2042,
+  "block/title": ""
+ },
+ {
+  "db/id": 2039,
+  "block/title": "√D로 나누면 softmax는 어떻게 바뀌는데?",
+  "logseq.property/heading": 3,
+  "block/children": [
+   {
+    "db/id": 2043,
+    "block/title": "| 나누는 값 | softmax에 들어가는 점수 | 첫 번째 key의 weight |\n|---|---|---:|\n| 나누지 않음 | `[4, 0]` | 약 98% |\n| `√D = 2` | `[2, 0]` | 약 88% |\n| `D = 4` | `[1, 0]` | 약 73% |"
+   }
+  ]
+ },
+ {
+  "db/id": 2044,
+  "block/title": "=> 크기를 비슷하게 유지하려고 쓴다."
+ },
+ {
+  "db/id": 2045,
+  "block/title": ""
+ }
+]

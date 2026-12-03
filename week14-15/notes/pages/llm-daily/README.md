@@ -30,6 +30,8 @@ One page for each study Day of `LLM-from-scratch`. The agent writes it at close
   that date's journal page (graph `main-trial`) and ends before the next h1.
   It keeps his tree, his heading levels (one level lower), and his numbered
   blocks. His own `~~strike~~` stays gray. Never edit his Logseq blocks.
+- If the learner names a separate Logseq page for the summary, set `source_page`
+  to that page title and use its entire block tree instead.
 - If the journal has no `Day N` block, publish without section 2 and say so in
   the close report: a close does not always follow his notes.
 - `3. Evidence` keeps only what his summary does not hold.
@@ -45,6 +47,8 @@ One page for each study Day of `LLM-from-scratch`. The agent writes it at close
 1. Template: copy the newest `build/pages/*.html` to `build/pages/PAGE.html`,
    then edit sections 1, 3, and 4.
 2. Write `build/fixes/PAGE.json`. Keys, each optional:
+   - `source_page`: an explicit Logseq page title. Uses all top-level blocks and
+     their children. Use `select` only with the default journal source.
    - `spell`: `{"wrong": "right"}`. Applied to every block, with no mark.
    - `fix`: `{"<block id>": [["old", "new"]]}`. Shows `old` with a red strike
      and `new` in green.

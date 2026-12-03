@@ -1,0 +1,47 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="840" height="560" viewBox="0 0 840 560" role="img" aria-labelledby="attention-softmax-title attention-softmax-desc" xml:lang="ko">
+  <title id="attention-softmax-title">Attention softmax는 행을 한 칸으로 줄이지 않는다</title>
+  <desc id="attention-softmax-desc">같은 3×3 score에서 행별 softmax는 key마다 weight를 남기지만, 행을 먼저 더하면 3×1만 남아 어떤 key의 점수가 높았는지 잃는다.</desc>
+  <rect width="840" height="560" fill="#f5f5f5"/>
+  <g font-family="NanumGothic, Noto Sans KR, Malgun Gothic, sans-serif" fill="#2d3142">
+    <text x="32" y="42" font-size="15" font-weight="700" fill="#4f5d75">DAY 4 · SCALED DOT-PRODUCT ATTENTION</text>
+    <text x="32" y="80" font-size="29" font-weight="700">softmax는 칸을 없애지 않아요</text>
+    <text x="32" y="112" font-size="17" fill="#4f5d75">“이 영화 재밌다” · mask 없이, √D로 나눈 뒤의 예시 score</text>
+
+    <text x="32" y="164" font-size="18" font-weight="700">score · 3×3</text>
+    <text x="460" y="164" font-size="18" font-weight="700">attention weight · 3×3</text>
+    <g font-size="15" text-anchor="middle" fill="#4f5d75">
+      <text x="52" y="202">Q ↓</text><text x="100" y="202">이</text><text x="164" y="202">영화</text><text x="228" y="202">재밌다</text>
+      <text x="480" y="202">Q ↓</text><text x="536" y="202">이</text><text x="620" y="202">영화</text><text x="704" y="202">재밌다</text>
+      <text x="784" y="202">행의 합</text>
+    </g>
+    <g fill="#ececec" stroke="#bfc0c0">
+      <rect x="68" y="216" width="192" height="120" rx="4"/>
+      <rect x="494" y="216" width="252" height="120" rx="4"/>
+    </g>
+    <g fill="#f9e7df" stroke="#bf4520" stroke-width="2">
+      <rect x="68" y="256" width="192" height="40"/>
+      <rect x="494" y="256" width="252" height="40"/>
+    </g>
+    <path d="M132 216v120m64-120v120m382-120v120m84-120v120" fill="none" stroke="#bfc0c0"/>
+    <g text-anchor="middle" font-size="17">
+      <text x="46" y="242">이</text><text x="100" y="242">0</text><text x="164" y="242">0</text><text x="228" y="242">4</text>
+      <text x="46" y="282" font-weight="700">영화</text><text x="100" y="282" font-weight="700">4</text><text x="164" y="282">0</text><text x="228" y="282">0</text>
+      <text x="40" y="322">재밌다</text><text x="100" y="322">0</text><text x="164" y="322">4</text><text x="228" y="322">0</text>
+      <text x="467" y="242">이</text><text x="536" y="242">1.8%</text><text x="620" y="242">1.8%</text><text x="704" y="242">96.5%</text>
+      <text x="467" y="282" font-weight="700">영화</text><text x="536" y="282" font-weight="700">96.5%</text><text x="620" y="282">1.8%</text><text x="704" y="282">1.8%</text>
+      <text x="467" y="322">재밌다</text><text x="536" y="322">1.8%</text><text x="620" y="322">96.5%</text><text x="704" y="322">1.8%</text>
+      <text x="784" y="242">100%</text><text x="784" y="282" font-weight="700">100%</text><text x="784" y="322">100%</text>
+    </g>
+    <path d="M276 276h152m-9-6 9 6-9 6" fill="none" stroke="#4f5d75" stroke-width="2"/>
+    <text x="352" y="263" font-size="15" text-anchor="middle">softmax(dim=-1)</text>
+    <text x="352" y="303" font-size="14" fill="#4f5d75" text-anchor="middle">한 행씩 가로로</text>
+    <text x="460" y="364" font-size="14" fill="#4f5d75">weight는 반올림 표시. 반올림 전 행의 합은 100%.</text>
+
+    <path d="M32 388h776" fill="none" stroke="#bfc0c0"/>
+    <text x="32" y="428" font-size="19" font-weight="700">행을 먼저 더하면 · 3×3 → 3×1</text>
+    <text x="32" y="466" font-size="17">‘이’ 행: 0 + 0 + 4 = 4</text>
+    <text x="288" y="466" font-size="17">‘영화’ 행: 4 + 0 + 0 = 4</text>
+    <text x="548" y="466" font-size="17">‘재밌다’ 행: 0 + 4 + 0 = 4</text>
+    <text x="32" y="514" font-size="17" fill="#4f5d75">어느 key가 4였는지 사라져요. 남은 4 세 개에 softmax를 해도 되살릴 수 없어요.</text>
+  </g>
+</svg>

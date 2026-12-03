@@ -173,9 +173,9 @@ body { word-break: keep-all; overflow-wrap: break-word; }
     <ul>
     <li>if keys.shape == (3, 2):
       <ul>
-      <li>attn_scores = queries @ &lt;ins&gt;keys.transpose(-2, -1)&lt;/ins&gt;
+      <li>attn_scores = queries @ <ins>keys.transpose(-2, -1)</ins>
         <ul>
-        <li>= queries @ &lt;ins&gt; keys.transpose(0, 1) &lt;/ins&gt;</li>
+        <li>= queries @ <ins> keys.transpose(0, 1) </ins></li>
         </ul></li>
       </ul></li>
     </ul></li>
@@ -199,11 +199,11 @@ body { word-break: keep-all; overflow-wrap: break-word; }
     <span class="k">return</span> <span class="p">(</span><span class="n">context_vector</span><span class="p">,</span> <span class="n">attn_weights</span><span class="p">)</span></code></pre></figure></li>
 <li class="gap"><h4>왜 √D로 나누냐?</h4>
   <ul>
-  <li>"점수 차이가 너무 커지면 weight가 [1, 0]에 가까워져서, &lt;ins&gt;점수를 조금 바꿔도 비중이 거의 안 움직이니까&lt;/ins&gt;"</li>
+  <li>&quot;점수 차이가 너무 커지면 weight가 [1, 0]에 가까워져서, <ins>점수를 조금 바꿔도 비중이 거의 안 움직이니까</ins>&quot;</li>
   </ul></li>
 <li><h4>왜 √D이어야만 하냐?</h4>
   <ul>
-  <li>곱셈 항이 서로 독립이고 분산이 비슷하면, &lt;ins&gt;분산은 D배가 되고 표준편차는 √D배&lt;/ins&gt; <a class="ev" href="#scaling">Evidence →</a></li>
+  <li>곱셈 항이 서로 독립이고 분산이 비슷하면, <ins>분산은 D배가 되고 표준편차는 √D배</ins> <a class="ev" href="#scaling">Evidence →</a></li>
   </ul></li>
 <li class="gap"><h4>√D로 나누면 softmax는 어떻게 바뀌는데?</h4>
   <ul>

@@ -105,9 +105,7 @@ def fetch_assets(blocks):
 
 
 def inline(s):
-    s = html.escape(s, quote=False)
-    s = re.sub(r"\[([^\]]+)\]\(\{\{video (\S+?)\}\}\)", r'<a href="\2">\1</a>', s)
-    s = re.sub(r"\[([^\]]+)\]\((https?://[^)\s]+)\)", r'<a href="\2">\1</a>', s)
+    s = html.escape(s)
     codes = []
 
     def keep(m):
@@ -115,6 +113,10 @@ def inline(s):
         return f"\x04{len(codes) - 1}\x05"
 
     s = re.sub(r"`([^`]+)`", keep, s)
+    # Logseq emits plain <ins> pairs for underline. Code spans stay protected.
+    s = re.sub(r"&lt;ins&gt;(.+?)&lt;/ins&gt;", r"<ins>\1</ins>", s)
+    s = re.sub(r"\[([^\]]+)\]\(\{\{video ([^\s<>\x04\x05]+)\}\}\)", r'<a href="\2">\1</a>', s)
+    s = re.sub(r"\[([^\]]+)\]\((https?://[^\s<>)\x04\x05]+)\)", r'<a href="\2">\1</a>', s)
     s = re.sub(r"\*\*\*(.+?)\*\*\*", r"<strong><em>\1</em></strong>", s)
     s = re.sub(r"\*\*(.+?)\*\*", r"<strong>\1</strong>", s)
     s = re.sub(r"(?<![\w*])\*(?!\s)(.+?)(?<!\s)\*(?![\w*])", r"<em>\1</em>", s)

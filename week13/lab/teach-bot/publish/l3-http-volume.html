@@ -5,6 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>L3 HTTP ①: 양</title>
 <link rel="stylesheet" href="https://benjohnbill.github.io/assets/site.css">
+<link rel="stylesheet" href="https://benjohnbill.github.io/assets/code-window.css">
 <style>
 :root {
   /* the lesson scripts use these names; they point at site tokens */
@@ -37,10 +38,8 @@ th { font-weight: 600; }
 .ask { margin-top: 2.5rem; padding: .8rem 1rem; border: 1px dashed var(--line); color: var(--muted); }
 nav.links { margin-top: 1.5rem; font-size: .95rem; }
 @media print { .wrap { max-width: none; padding: 0; } .stepper .controls, .quiz button { display: none; } }
-/* phones: table cells may break long code names; a scrolling pre gets a cue line before it */
+/* phones: table cells may break long code names */
 th, td { overflow-wrap: anywhere; }
-.scroll-hint { font-size: .85rem; margin: .6rem 0 -.4rem; }
-@media (min-width: 640px) { .scroll-hint { display: none; } }
 /* DESIGN.md "Spacing and numbered items": air between blocks */
 p { margin: 14px 0 0; }
 h2 { margin: 64px 0 14px; }
@@ -49,49 +48,6 @@ h2 { margin: 64px 0 14px; }
 .callout + p, flow-lanes + p, table + p { margin-top: 16px; }
 th, td { padding: 10px 12px; }
 nav.links { line-height: 2; }
-
-/* code window: Carbon-style frame. Light mode: Ayu Light colors.
-   Dark mode: his Neovim theme orchid (~/.config/nvim/colors/orchid.lua). */
-.win { margin: 1.2rem 0 .6rem; border-radius: 10px; background: var(--ayu-light-bg, #fcfcfc); border: 1px solid #ececec;
-  box-shadow: 0 10px 28px rgba(30, 40, 60, .10), 0 2px 6px rgba(0, 0, 0, .05); overflow: hidden; }
-.win .bar { display: flex; align-items: center; gap: 8px; padding: 10px 14px 0; position: relative; }
-.win .bar i { width: 12px; height: 12px; border-radius: 50%; display: block; }
-.win .bar i:nth-child(1) { background: #ff5f56; }
-.win .bar i:nth-child(2) { background: #ffbd2e; }
-.win .bar i:nth-child(3) { background: #27c93f; }
-.win .bar span { position: absolute; left: 0; right: 0; text-align: center; color: #8a9199; font: 13px var(--font-block, var(--font-code)); pointer-events: none; }
-.win pre.hl { background: transparent; color: var(--ayu-light-fg, #5c6166); margin: 0; padding: .9rem 1.2rem 1.1rem; border-radius: 0; }
-.hl .k, .hl .kd, .hl .kr, .hl .kt, .hl .cp, .hl .cpf { color: var(--ayu-light-keyword, #ab612a); }
-.hl .nc { color: var(--ayu-light-class, #2c79b1); }
-.hl .nf { color: var(--ayu-light-function, #9a6b00); }
-.hl .n, .hl .nv { color: inherit; }
-.hl .py { color: var(--ayu-light-property, #a74646); }
-.hl .no, .hl .mi, .hl .mf, .hl .m { color: var(--ayu-light-literal, #8765aa); }
-.hl .s, .hl .s1, .hl .s2, .hl .sc { color: var(--ayu-light-string, #5f7e00); }
-.hl .c1, .hl .cm, .hl .c { color: var(--ayu-light-comment, #727478); font-style: italic; }
-.hl .o { color: var(--ayu-light-operator, #a74646); }
-.hl .p { color: inherit; }
-.hl .b0 { color: #399ee6; }
-.hl .b1 { color: #d4a000; }
-.hl .b2 { color: #a37acc; }
-@media (prefers-color-scheme: dark) {
-  .win { background: #1a1820; border-color: #26232e; box-shadow: 0 10px 30px rgba(0, 0, 0, .45); }
-  .win .bar span { color: #8d8796; }
-  .win pre.hl { color: #f7f7f8; }
-  .hl .k, .hl .kd, .hl .kr, .hl .kt, .hl .cp, .hl .cpf { color: #bf8fef; }
-  .hl .nc { color: #ef8f93; }
-  .hl .nf { color: #ef8fd7; }
-  .hl .n, .hl .nv { color: #f7f7f8; }
-  .hl .py { color: #e7c0da; }
-  .hl .no { color: #e7c5c0; }
-  .hl .mi, .hl .mf, .hl .m { color: #efb78f; }
-  .hl .s, .hl .s1, .hl .s2, .hl .sc { color: #8fef8f; }
-  .hl .c1, .hl .cm, .hl .c { color: #c7b6d8; }
-  .hl .o, .hl .p { color: #e4c0e7; }
-  .hl .b0 { color: #179fff; }
-  .hl .b1 { color: #ffd700; }
-  .hl .b2 { color: #da70d6; }
-}
 </style>
 <script>
 // Reusable quiz with immediate feedback, plus predictions and one copy block.
@@ -331,8 +287,7 @@ function mountQuiz(root, items, lesson) {
 <div id="quiz"></div>
 
 <h2>3. 우리 코드: <code>rate_limit_take</code></h2>
-<p class="scroll-hint" data-scroll-hint>옆으로 밀어 보기 →</p>
-<div class="win"><div class="bar"><i></i><i></i><i></i><span>src/rproxy/rate_limit.c</span></div><pre class="hl"><span class="kt">int</span><span class="w"> </span><span class="nf">rate_limit_take</span><span class="b0">(</span><span class="kd">struct</span><span class="w"> </span><span class="nc">rate_limit</span><span class="w"> </span><span class="o">*</span><span class="n">limit</span><span class="p">,</span><span class="w"> </span><span class="kd">const</span><span class="w"> </span><span class="kt">char</span><span class="w"> </span><span class="o">*</span><span class="n">key</span><span class="p">,</span><span class="w"> </span><span class="kt">double</span><span class="w"> </span><span class="n">now</span><span class="b0">)</span>
+<figure class="win"><figcaption class="bar"><span class="lights" aria-hidden="true"><i></i><i></i><i></i></span><span class="source">src/rproxy/rate_limit.c</span></figcaption><pre class="hl"><code><span class="kt">int</span><span class="w"> </span><span class="nf">rate_limit_take</span><span class="b0">(</span><span class="kd">struct</span><span class="w"> </span><span class="nc">rate_limit</span><span class="w"> </span><span class="o">*</span><span class="n">limit</span><span class="p">,</span><span class="w"> </span><span class="kd">const</span><span class="w"> </span><span class="kt">char</span><span class="w"> </span><span class="o">*</span><span class="n">key</span><span class="p">,</span><span class="w"> </span><span class="kt">double</span><span class="w"> </span><span class="n">now</span><span class="b0">)</span>
 <span class="b0">{</span>
 <span class="w">    </span><span class="nf">pthread_mutex_lock</span><span class="b1">(</span><span class="o">&amp;</span><span class="n">limit</span><span class="o">-&gt;</span><span class="py">lock</span><span class="b1">)</span><span class="p">;</span>
 <span class="w">    </span><span class="kd">struct</span><span class="w"> </span><span class="nc">bucket</span><span class="w"> </span><span class="o">*</span><span class="n">bucket</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nf">bucket_find</span><span class="b1">(</span><span class="n">limit</span><span class="p">,</span><span class="w"> </span><span class="n">key</span><span class="b1">)</span><span class="p">;</span>
@@ -349,7 +304,7 @@ function mountQuiz(root, items, lesson) {
 <span class="w">    </span><span class="nf">pthread_mutex_unlock</span><span class="b1">(</span><span class="o">&amp;</span><span class="n">limit</span><span class="o">-&gt;</span><span class="py">lock</span><span class="b1">)</span><span class="p">;</span>
 
 <span class="w">    </span><span class="k">return</span><span class="w"> </span><span class="n">wait</span><span class="p">;</span>
-<span class="b0">}</span></pre></div>
+<span class="b0">}</span></code></pre></figure>
 <p class="cap"><a href="https://github.com/benjohnbill/mini-webserver/blob/eee7073/src/rproxy/rate_limit.c#L60-L77">GitHub에서 보기 (60–77행)</a>. 8번 규칙의 "token 없음"을 정하는 함수다. 돌려준 초가 429의 <code>Retry-After</code>가 된다.</p>
 
 <nav class="links">

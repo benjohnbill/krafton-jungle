@@ -5,6 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>MNIST Loss: 정답 확률에서 batch 평균까지</title>
 <link rel="stylesheet" href="https://benjohnbill.github.io/assets/site.css">
+<link rel="stylesheet" href="https://benjohnbill.github.io/assets/code-window.css">
 <link rel="stylesheet" href="note.css">
 </head>
 <body>
@@ -17,18 +18,15 @@
 
   <section class="chapter" aria-labelledby="probability-title">
     <h2 id="probability-title">1. Softmax: B의 클래스 1 확률</h2>
-    <figure class="win">
-      <figcaption class="bar"><span class="lights" aria-hidden="true"><i></i><i></i><i></i></span><span class="source">src/losses.py</span></figcaption>
-      <pre class="hl"><code class="language-python"><span class="k">class</span> <span class="nc">SoftmaxWithLoss</span>:
-    <span class="k">def</span> <span class="nf">forward</span>(self, logits, y_true):
-        batch_size = logits.shape[<span class="mi">0</span>]
-        shifted = logits - logits.max(axis=<span class="mi">1</span>, keepdims=<span class="k">True</span>)
-        exp_scores = np.exp(shifted)
-        self.y_prob = exp_scores / exp_scores.sum(axis=<span class="mi">1</span>, keepdims=<span class="k">True</span>)
-        self.y_true = y_true
-        correct = self.y_prob[np.arange(batch_size), y_true]
-        <span class="k">return</span> -np.log(np.clip(correct, <span class="mi">1e-7</span>, <span class="mi">1.0</span>)).mean()</code></pre>
-    </figure>
+    <figure class="win"><figcaption class="bar"><span class="lights" aria-hidden="true"><i></i><i></i><i></i></span><span class="source">src/losses.py</span></figcaption><pre class="hl"><code><span class="k">class</span><span class="w"> </span><span class="nc">SoftmaxWithLoss</span><span class="p">:</span>
+    <span class="k">def</span><span class="w"> </span><span class="nf">forward</span><span class="b0">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">logits</span><span class="p">,</span> <span class="n">y_true</span><span class="b0">)</span><span class="p">:</span>
+        <span class="n">batch_size</span> <span class="o">=</span> <span class="n">logits</span><span class="o">.</span><span class="py">shape</span><span class="b0">[</span><span class="mi">0</span><span class="b0">]</span>
+        <span class="n">shifted</span> <span class="o">=</span> <span class="n">logits</span> <span class="o">-</span> <span class="n">logits</span><span class="o">.</span><span class="nf">max</span><span class="b0">(</span><span class="n">axis</span><span class="o">=</span><span class="mi">1</span><span class="p">,</span> <span class="n">keepdims</span><span class="o">=</span><span class="kc">True</span><span class="b0">)</span>
+        <span class="n">exp_scores</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="nf">exp</span><span class="b0">(</span><span class="n">shifted</span><span class="b0">)</span>
+        <span class="bp">self</span><span class="o">.</span><span class="py">y_prob</span> <span class="o">=</span> <span class="n">exp_scores</span> <span class="o">/</span> <span class="n">exp_scores</span><span class="o">.</span><span class="nf">sum</span><span class="b0">(</span><span class="n">axis</span><span class="o">=</span><span class="mi">1</span><span class="p">,</span> <span class="n">keepdims</span><span class="o">=</span><span class="kc">True</span><span class="b0">)</span>
+        <span class="bp">self</span><span class="o">.</span><span class="py">y_true</span> <span class="o">=</span> <span class="n">y_true</span>
+        <span class="n">correct</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="py">y_prob</span><span class="b0">[</span><span class="n">np</span><span class="o">.</span><span class="nf">arange</span><span class="b1">(</span><span class="n">batch_size</span><span class="b1">)</span><span class="p">,</span> <span class="n">y_true</span><span class="b0">]</span>
+        <span class="k">return</span> <span class="o">-</span><span class="n">np</span><span class="o">.</span><span class="nf">log</span><span class="b0">(</span><span class="n">np</span><span class="o">.</span><span class="nf">clip</span><span class="b1">(</span><span class="n">correct</span><span class="p">,</span> <span class="mf">1e-7</span><span class="p">,</span> <span class="mf">1.0</span><span class="b1">)</span><span class="b0">)</span><span class="o">.</span><span class="nf">mean</span><span class="b0">(</span><span class="b0">)</span></code></pre></figure>
     <figure class="diagram">
       <svg role="img" aria-labelledby="softmax-forward-title softmax-forward-desc" viewBox="0 0 400 784">
         <title id="softmax-forward-title">SoftmaxWithLoss.forward의 확률 계산</title>

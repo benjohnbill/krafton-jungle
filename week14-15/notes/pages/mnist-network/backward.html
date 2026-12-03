@@ -5,6 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>MNIST Backward: 연결선과 출력에 돌아가는 기울기</title>
 <link rel="stylesheet" href="https://benjohnbill.github.io/assets/site.css">
+<link rel="stylesheet" href="https://benjohnbill.github.io/assets/code-window.css">
 <link rel="stylesheet" href="note.css">
 </head>
 <body>
@@ -17,15 +18,12 @@
 
   <section class="chapter" id="logits" aria-labelledby="logits-title">
     <h2 id="logits-title">1. SoftmaxWithLoss: B의 정답 점수를 올리면</h2>
-    <figure class="win">
-      <figcaption class="bar"><span class="lights" aria-hidden="true"><i></i><i></i><i></i></span><span class="source">src/losses.py</span></figcaption>
-      <pre class="hl"><code class="language-python"><span class="k">class</span> <span class="nc">SoftmaxWithLoss</span>:
-    <span class="k">def</span> <span class="nf">backward</span>(self):
-        grad = self.y_prob.copy()
-        batch_size = grad.shape[<span class="mi">0</span>]
-        grad[np.arange(batch_size), self.y_true] -= <span class="mi">1</span>
-        <span class="k">return</span> grad / batch_size</code></pre>
-    </figure>
+    <figure class="win"><figcaption class="bar"><span class="lights" aria-hidden="true"><i></i><i></i><i></i></span><span class="source">src/losses.py</span></figcaption><pre class="hl"><code><span class="k">class</span><span class="w"> </span><span class="nc">SoftmaxWithLoss</span><span class="p">:</span>
+    <span class="k">def</span><span class="w"> </span><span class="nf">backward</span><span class="b0">(</span><span class="bp">self</span><span class="b0">)</span><span class="p">:</span>
+        <span class="n">grad</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="py">y_prob</span><span class="o">.</span><span class="nf">copy</span><span class="b0">(</span><span class="b0">)</span>
+        <span class="n">batch_size</span> <span class="o">=</span> <span class="n">grad</span><span class="o">.</span><span class="py">shape</span><span class="b0">[</span><span class="mi">0</span><span class="b0">]</span>
+        <span class="n">grad</span><span class="b0">[</span><span class="n">np</span><span class="o">.</span><span class="nf">arange</span><span class="b1">(</span><span class="n">batch_size</span><span class="b1">)</span><span class="p">,</span> <span class="bp">self</span><span class="o">.</span><span class="py">y_true</span><span class="b0">]</span> <span class="o">-=</span> <span class="mi">1</span>
+        <span class="k">return</span> <span class="n">grad</span> <span class="o">/</span> <span class="n">batch_size</span></code></pre></figure>
     <figure class="diagram">
       <svg role="img" aria-labelledby="softmax-backward-title softmax-backward-desc" viewBox="0 0 400 606">
         <title id="softmax-backward-title">SoftmaxWithLoss.backward의 배열</title>
@@ -48,19 +46,16 @@
 
   <section class="chapter" id="affine2" aria-labelledby="affine2-title">
     <h2 id="affine2-title">2. 두 번째 Affine: 기울기의 세 도착점</h2>
-    <figure class="win">
-      <figcaption class="bar"><span class="lights" aria-hidden="true"><i></i><i></i><i></i></span><span class="source">src/layers.py</span></figcaption>
-      <pre class="hl"><code class="language-python"><span class="k">class</span> <span class="nc">Affine</span>:
-    <span class="k">def</span> <span class="nf">backward</span>(self, dout):
-        forward_inputs = self.x
-        <span class="k">if</span> forward_inputs <span class="k">is</span> <span class="k">None</span>:
-            <span class="k">raise</span> RuntimeError(<span class="s">&quot;forward()를 먼저 호출하세요.&quot;</span>)
-        output_grads = dout
-        self.dW = forward_inputs.transpose() @ output_grads
-        self.db = output_grads.sum(axis=<span class="mi">0</span>)
-        input_grads = dout @ self.W.transpose()
-        <span class="k">return</span> input_grads</code></pre>
-    </figure>
+    <figure class="win"><figcaption class="bar"><span class="lights" aria-hidden="true"><i></i><i></i><i></i></span><span class="source">src/layers.py</span></figcaption><pre class="hl"><code><span class="k">class</span><span class="w"> </span><span class="nc">Affine</span><span class="p">:</span>
+    <span class="k">def</span><span class="w"> </span><span class="nf">backward</span><span class="b0">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">dout</span><span class="b0">)</span><span class="p">:</span>
+        <span class="n">forward_inputs</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="py">x</span>
+        <span class="k">if</span> <span class="n">forward_inputs</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">:</span>
+            <span class="k">raise</span> <span class="ne">RuntimeError</span><span class="b0">(</span><span class="s2">&quot;forward()를 먼저 호출하세요.&quot;</span><span class="b0">)</span>
+        <span class="n">output_grads</span> <span class="o">=</span> <span class="n">dout</span>
+        <span class="bp">self</span><span class="o">.</span><span class="py">dW</span> <span class="o">=</span> <span class="n">forward_inputs</span><span class="o">.</span><span class="nf">transpose</span><span class="b0">(</span><span class="b0">)</span> <span class="o">@</span> <span class="n">output_grads</span>
+        <span class="bp">self</span><span class="o">.</span><span class="py">db</span> <span class="o">=</span> <span class="n">output_grads</span><span class="o">.</span><span class="nf">sum</span><span class="b0">(</span><span class="n">axis</span><span class="o">=</span><span class="mi">0</span><span class="b0">)</span>
+        <span class="n">input_grads</span> <span class="o">=</span> <span class="n">dout</span> <span class="o">@</span> <span class="bp">self</span><span class="o">.</span><span class="py">W</span><span class="o">.</span><span class="nf">transpose</span><span class="b0">(</span><span class="b0">)</span>
+        <span class="k">return</span> <span class="n">input_grads</span></code></pre></figure>
     <figure class="diagram">
       <svg role="img" aria-labelledby="affine2-backward-title affine2-backward-desc" viewBox="0 0 400 1030">
         <title id="affine2-backward-title">두 번째 Affine.backward의 배열</title>
@@ -115,14 +110,11 @@
 
   <section class="chapter" id="relu" aria-labelledby="relu-title">
     <h2 id="relu-title">3. ReLU: Forward에서 막힌 자리</h2>
-    <figure class="win">
-      <figcaption class="bar"><span class="lights" aria-hidden="true"><i></i><i></i><i></i></span><span class="source">src/activations.py</span></figcaption>
-      <pre class="hl"><code class="language-python"><span class="k">class</span> <span class="nc">ReLU</span>:
-    <span class="k">def</span> <span class="nf">backward</span>(self, dout):
-        input_grad = dout.copy()
-        input_grad[self.mask] = <span class="mi">0</span>
-        <span class="k">return</span> input_grad</code></pre>
-    </figure>
+    <figure class="win"><figcaption class="bar"><span class="lights" aria-hidden="true"><i></i><i></i><i></i></span><span class="source">src/activations.py</span></figcaption><pre class="hl"><code><span class="k">class</span><span class="w"> </span><span class="nc">ReLU</span><span class="p">:</span>
+    <span class="k">def</span><span class="w"> </span><span class="nf">backward</span><span class="b0">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">dout</span><span class="b0">)</span><span class="p">:</span>
+        <span class="n">input_grad</span> <span class="o">=</span> <span class="n">dout</span><span class="o">.</span><span class="nf">copy</span><span class="b0">(</span><span class="b0">)</span>
+        <span class="n">input_grad</span><span class="b0">[</span><span class="bp">self</span><span class="o">.</span><span class="py">mask</span><span class="b0">]</span> <span class="o">=</span> <span class="mi">0</span>
+        <span class="k">return</span> <span class="n">input_grad</span></code></pre></figure>
     <figure class="diagram">
       <svg role="img" aria-labelledby="relu-backward-title relu-backward-desc" viewBox="0 0 400 586">
         <title id="relu-backward-title">ReLU.backward의 배열</title>

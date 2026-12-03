@@ -23,6 +23,9 @@ import time
 from datetime import date
 from pathlib import Path
 
+sys.path.insert(0, str(Path(__file__).resolve().parents[5] / "benjohnbill.github.io/tools"))
+from code_window import code_window  # noqa: E402
+
 HERE = Path(__file__).resolve().parent
 GRAPH = "main-trial"
 LOGSEQ_ASSETS = Path("/mnt/c/Users/benjohnbill/logseq/graphs/main-trial/assets")
@@ -137,23 +140,6 @@ def table(t):
     return "\n".join(out + ["</table></div>"])
 
 
-def code_window(source, language):
-    if language.casefold() == "python":
-        code = subprocess.run(
-            ["pygmentize", "-l", "python", "-f", "html",
-             "-O", "nowrap=True,stripnl=False,ensurenl=False"],
-            input=source, text=True, stdout=subprocess.PIPE, check=True,
-        ).stdout.removesuffix("\n")
-    else:
-        code = html.escape(source)
-    return (
-        '<figure class="win"><figcaption class="bar">'
-        '<span class="lights" aria-hidden="true"><i></i><i></i><i></i></span>'
-        f'<span class="source">{html.escape(language)}</span></figcaption>'
-        f'<pre><code>{code}</code></pre></figure>'
-    )
-
-
 class Renderer:
     def __init__(self, fixes):
         self.spell = fixes.get("spell", {})
@@ -196,7 +182,7 @@ class Renderer:
                 body = ""
                 cls.append("blank")
             elif language := b.get("logseq.property.code/lang"):
-                body = code_window(b["block/title"].strip("\n"), language)
+                body = code_window(b["block/title"].strip("\n"), language, language)
                 cls.append("src")
             elif t.startswith("|"):
                 body = table(t)

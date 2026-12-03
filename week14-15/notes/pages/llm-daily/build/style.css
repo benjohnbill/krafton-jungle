@@ -59,29 +59,7 @@ ins.fix { background: var(--s2-soft); text-decoration: none; }
 s.own { color: var(--ink-2); }
 /* a block he wrote as several hand-aligned lines: one line each */
 ul.tree .cont { display: block; }
-/* Carbon window with the study site's Ayu Light palette and code font. */
 ul.tree li.src::before { display: none; }
-.win { margin: 4px 0; border: 1px solid #dedede; border-radius: 10px; color-scheme: light; background: var(--ayu-light-bg, #fcfcfc); color: var(--ayu-light-fg, #5c6166); }
-.win .bar { display: flex; align-items: center; gap: 12px; padding: 10px 14px 0; }
-.win .lights { display: flex; flex: none; gap: 8px; }
-.win .lights i { width: 12px; height: 12px; border-radius: 50%; }
-.win .lights i:nth-child(1) { background: #ff5f56; }
-.win .lights i:nth-child(2) { background: #ffbd2e; }
-.win .lights i:nth-child(3) { background: #27c93f; }
-.win .source { font: 13px var(--font-block, monospace); }
-.win pre { margin: 0; padding: 12px 14px; font: 16px/1.6 var(--font-block, monospace); white-space: pre-wrap; overflow-wrap: anywhere; word-break: normal; }
-.win pre code { padding: 0; background: transparent; font: inherit; }
-.win :is(.k, .kn) { color: var(--ayu-light-keyword, #ab612a); }
-.win .o { color: var(--ayu-light-operator, inherit); }
-.win .ow { color: var(--ayu-light-operator, #ab612a); }
-.win .nc { color: var(--ayu-light-class, #2c79b1); }
-.win .nb { color: var(--ayu-light-builtin-type, #2c79b1); }
-.win .nf { color: var(--ayu-light-function, #9a6b00); }
-.win .kc { color: var(--ayu-light-literal, #ab612a); }
-.win :is(.mi, .mf) { color: var(--ayu-light-literal, #8765aa); }
-.win :is(.s1, .s2) { color: var(--ayu-light-string, #5f7e00); }
-.win .c1 { color: var(--ayu-light-comment, #727478); }
-.win ::selection { background: var(--ayu-light-selection, #ffe7a3); color: inherit; }
 a.ev { font-size: .8rem; white-space: nowrap; margin-left: 4px; }
 /* fold card from DESIGN.md section 6 */
 details.fold { border: 1px solid var(--line); border-radius: 4px; margin: 22px 0 0; }
@@ -106,7 +84,6 @@ details.fold li + li { margin-top: 6px; }
   ul.tree ul { margin-left: .25em; padding-left: .5em; }
   ul.tree li { padding-left: .9em; }
   ul.tree li.num { padding-left: 1.3em; }
-  .win pre { font-size: 14px; }
   ul.tree .hint { display: block; }
   ul.tree .scroll th, ul.tree .scroll td { overflow-wrap: normal; white-space: nowrap; }
 }

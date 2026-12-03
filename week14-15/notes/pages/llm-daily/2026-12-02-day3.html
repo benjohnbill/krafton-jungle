@@ -5,6 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Day 3: token ID를 sample로 자르는 Dataset</title>
 <link rel="stylesheet" href="https://benjohnbill.github.io/assets/site.css">
+<link rel="stylesheet" href="https://benjohnbill.github.io/assets/code-window.css">
 <style>
 /* llm-daily: every page copies this block unchanged. Type scale per DESIGN.md: root 19px, headings x1.25, code 16px */
 html { font-size: 19px; }
@@ -67,6 +68,7 @@ ins.fix { background: var(--s2-soft); text-decoration: none; }
 s.own { color: var(--ink-2); }
 /* a block he wrote as several hand-aligned lines: one line each */
 ul.tree .cont { display: block; }
+ul.tree li.src::before { display: none; }
 a.ev { font-size: .8rem; white-space: nowrap; margin-left: 4px; }
 /* fold card from DESIGN.md section 6 */
 details.fold { border: 1px solid var(--line); border-radius: 4px; margin: 22px 0 0; }
@@ -155,7 +157,7 @@ details.fold li + li { margin-top: 6px; }
 <li class="gap"><h4>Attention Preview</h4>
   <ul>
   <li><code>token embedding</code> + <code>position embedding</code> -&gt; <code>Attention</code></li>
-  <li>"attention이 순서를 모르기 때문에 위치를 벡터에 미리 더한다"</li>
+  <li>&quot;attention이 순서를 모르기 때문에 위치를 벡터에 미리 더한다&quot;</li>
   </ul></li>
 <li class="gap"><del class="fix">Token마다</del> <ins class="fix">칸마다</ins> <code>token Embedding</code> + <code>position embedding</code>이 정해지고, <del class="fix"><code>sample</code>은 그 token들을 담은 1차원 벡터</del> <ins class="fix"><code>sample</code>은 token ID를 담은 1차원 벡터 두 줄(input, target)</ins></li>
 </ul>

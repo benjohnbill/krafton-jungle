@@ -5,6 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>MNIST Forward: 입력에서 logits까지</title>
 <link rel="stylesheet" href="https://benjohnbill.github.io/assets/site.css">
+<link rel="stylesheet" href="https://benjohnbill.github.io/assets/code-window.css">
 <link rel="stylesheet" href="note.css">
 </head>
 <body>
@@ -26,13 +27,10 @@
         <tr><th scope="row">C</th><td><code>[3, 1]</code></td><td><code>0</code></td></tr>
       </tbody>
     </table>
-    <figure class="win">
-      <figcaption class="bar"><span class="lights" aria-hidden="true"><i></i><i></i><i></i></span><span class="source">src/layers.py</span></figcaption>
-      <pre class="hl"><code class="language-python"><span class="k">class</span> <span class="nc">Affine</span>:
-    <span class="k">def</span> <span class="nf">forward</span>(self, x):
-        self.x = x
-        <span class="k">return</span> x @ self.W + self.b</code></pre>
-    </figure>
+    <figure class="win"><figcaption class="bar"><span class="lights" aria-hidden="true"><i></i><i></i><i></i></span><span class="source">src/layers.py</span></figcaption><pre class="hl"><code><span class="k">class</span><span class="w"> </span><span class="nc">Affine</span><span class="p">:</span>
+    <span class="k">def</span><span class="w"> </span><span class="nf">forward</span><span class="b0">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">x</span><span class="b0">)</span><span class="p">:</span>
+        <span class="bp">self</span><span class="o">.</span><span class="py">x</span> <span class="o">=</span> <span class="n">x</span>
+        <span class="k">return</span> <span class="n">x</span> <span class="o">@</span> <span class="bp">self</span><span class="o">.</span><span class="py">W</span> <span class="o">+</span> <span class="bp">self</span><span class="o">.</span><span class="py">b</span></code></pre></figure>
     <figure class="diagram">
       <svg role="img" aria-labelledby="affine-forward-title affine-forward-desc" viewBox="0 0 400 632">
         <title id="affine-forward-title">return x @ self.W + self.b에 들어가는 배열</title>
@@ -119,15 +117,12 @@
 
   <section class="chapter" id="relu" aria-labelledby="relu-title">
     <h2 id="relu-title">2. ReLU: 음수가 있던 칸</h2>
-    <figure class="win">
-      <figcaption class="bar"><span class="lights" aria-hidden="true"><i></i><i></i><i></i></span><span class="source">src/activations.py</span></figcaption>
-      <pre class="hl"><code class="language-python"><span class="k">class</span> <span class="nc">ReLU</span>:
-    <span class="k">def</span> <span class="nf">forward</span>(self, x):
-        self.mask = x &lt;= <span class="mi">0</span>
-        activated_value = x.copy()
-        activated_value[self.mask] = <span class="mi">0</span>
-        <span class="k">return</span> activated_value</code></pre>
-    </figure>
+    <figure class="win"><figcaption class="bar"><span class="lights" aria-hidden="true"><i></i><i></i><i></i></span><span class="source">src/activations.py</span></figcaption><pre class="hl"><code><span class="k">class</span><span class="w"> </span><span class="nc">ReLU</span><span class="p">:</span>
+    <span class="k">def</span><span class="w"> </span><span class="nf">forward</span><span class="b0">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">x</span><span class="b0">)</span><span class="p">:</span>
+        <span class="bp">self</span><span class="o">.</span><span class="py">mask</span> <span class="o">=</span> <span class="n">x</span> <span class="o">&lt;=</span> <span class="mi">0</span>
+        <span class="n">activated_value</span> <span class="o">=</span> <span class="n">x</span><span class="o">.</span><span class="nf">copy</span><span class="b0">(</span><span class="b0">)</span>
+        <span class="n">activated_value</span><span class="b0">[</span><span class="bp">self</span><span class="o">.</span><span class="py">mask</span><span class="b0">]</span> <span class="o">=</span> <span class="mi">0</span>
+        <span class="k">return</span> <span class="n">activated_value</span></code></pre></figure>
     <figure class="diagram">
       <svg role="img" aria-labelledby="relu-forward-title relu-forward-desc" viewBox="0 0 400 742">
         <title id="relu-forward-title">ReLU.forward에 들어가는 배열</title>

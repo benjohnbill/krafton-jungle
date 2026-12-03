@@ -5,6 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Day 2: text를 token ID로 바꾸는 BPE</title>
 <link rel="stylesheet" href="https://benjohnbill.github.io/assets/site.css">
+<link rel="stylesheet" href="https://benjohnbill.github.io/assets/code-window.css">
 <style>
 /* llm-daily: every page copies this block unchanged. Type scale per DESIGN.md: root 19px, headings x1.25, code 16px */
 html { font-size: 19px; }
@@ -67,6 +68,7 @@ ins.fix { background: var(--s2-soft); text-decoration: none; }
 s.own { color: var(--ink-2); }
 /* a block he wrote as several hand-aligned lines: one line each */
 ul.tree .cont { display: block; }
+ul.tree li.src::before { display: none; }
 a.ev { font-size: .8rem; white-space: nowrap; margin-left: 4px; }
 /* fold card from DESIGN.md section 6 */
 details.fold { border: 1px solid var(--line); border-radius: 4px; margin: 22px 0 0; }
@@ -131,8 +133,8 @@ details.fold li + li { margin-top: 6px; }
 <li class="tbl"><p class="hint" data-scroll-hint>표를 옆으로 밀어 보세요</p>
 <div class="scroll"><table>
 <tr><th>단계</th><th>하는 일</th><th>ids (ID)</th><th>bytes로 읽으면</th><th>개수</th></tr>
-<tr><td>text</td><td>입력</td><td><code>"aaabdaaabac"</code></td><td><code>aaabdaaabac</code></td><td>11</td></tr>
-<tr><td>UTF-8 bytes</td><td><code>corpus.encode("utf-8")</code></td><td><code>[97, 97, 97, 98, 100, 97, 97, 97, 98, 97, 99]</code></td><td><code>[a, a, a, b, d, a, a, a, b, a, c]</code></td><td>11</td></tr>
+<tr><td>text</td><td>입력</td><td><code>&quot;aaabdaaabac&quot;</code></td><td><code>aaabdaaabac</code></td><td>11</td></tr>
+<tr><td>UTF-8 bytes</td><td><code>corpus.encode(&quot;utf-8&quot;)</code></td><td><code>[97, 97, 97, 98, 100, 97, 97, 97, 98, 97, 99]</code></td><td><code>[a, a, a, b, d, a, a, a, b, a, c]</code></td><td>11</td></tr>
 <tr><td>byte ID</td><td>byte + 4 (<code>BYTE_OFFSET</code>)</td><td><code>[101, 101, 101, 102, 104, 101, 101, 101, 102, 101, 103]</code></td><td><code>[a, a, a, b, d, a, a, a, b, a, c]</code></td><td>11</td></tr>
 <tr><td>merge 1</td><td><code>(101, 101)</code> → 260 = <code>aa</code></td><td><code>[260, 101, 102, 104, 260, 101, 102, 101, 103]</code></td><td><code>[aa, a, b, d, aa, a, b, a, c]</code></td><td>9</td></tr>
 <tr><td>merge 2</td><td><code>(101, 102)</code> → 261 = <code>ab</code></td><td><code>[260, 261, 104, 260, 261, 101, 103]</code></td><td><code>[aa, ab, d, aa, ab, a, c]</code></td><td>7</td></tr>
@@ -164,11 +166,11 @@ details.fold li + li { margin-top: 6px; }
   <li class="num">What if <code>word</code> as a unit?
     <ul>
     <li><strong><em>Too big unit</em></strong></li>
-    <li>It separates "영화가", "영화는", "영화를" ...
+    <li>It separates &quot;영화가&quot;, &quot;영화는&quot;, &quot;영화를&quot; ...
       <ul>
       <li><strong>-&gt; Vocabulary Cap(size) in <del class="fix">Dictionary</del> <ins class="fix">vocabulary</ins> is the bar.</strong>
         <ul>
-        <li><strong>-&gt; Firstly met words can't be <del class="fix">translated</del> <ins class="fix">encoded</ins>.</strong></li>
+        <li><strong>-&gt; Firstly met words can&#x27;t be <del class="fix">translated</del> <ins class="fix">encoded</ins>.</strong></li>
         </ul></li>
       </ul></li>
     </ul></li>
@@ -176,11 +178,11 @@ details.fold li + li { margin-top: 6px; }
 <li>... =&gt; <del class="fix"><code>Merge token</code></del> <ins class="fix">BPE (byte token + merge token)</ins> as a unit is the middle point, by pair-token connection.</li>
 <li class="gap"><h4>Think more</h4>
   <ul>
-  <li><h5><del class="fix">Dictionary</del> <ins class="fix">Vocabulary</ins> size = Embedding model's row</h5></li>
+  <li><h5><del class="fix">Dictionary</del> <ins class="fix">Vocabulary</ins> size = Embedding model&#x27;s row</h5></li>
   <li><h5>The amount of once read is measured by <code>token count</code></h5></li>
-  <li><h5>Token <del class="fix">couldn't be the one letter like '한'</del> <ins class="fix">isn't always one letter: '한' = 1 token, '글' = 3 byte tokens</ins></h5></li>
+  <li><h5>Token <del class="fix">couldn&#x27;t be the one letter like &#x27;한&#x27;</del> <ins class="fix">isn&#x27;t always one letter: &#x27;한&#x27; = 1 token, &#x27;글&#x27; = 3 byte tokens</ins></h5></li>
   </ul></li>
-<li class="gap"><h4><code>50,257</code> is the <code>GPT-3 tokenizer</code>'s <del class="fix">dictionary</del> <ins class="fix">vocabulary</ins> size.</h4>
+<li class="gap"><h4><code>50,257</code> is the <code>GPT-3 tokenizer</code>&#x27;s <del class="fix">dictionary</del> <ins class="fix">vocabulary</ins> size.</h4>
   <ul>
   <li><code>byte token</code> 256</li>
   <li><code>merge token</code> 50,000</li>

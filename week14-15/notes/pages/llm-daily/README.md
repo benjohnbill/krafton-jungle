@@ -61,9 +61,10 @@ One page for each study Day of `LLM-from-scratch`. The agent writes it at close
    block that is not on the page.
 3. Run `python3 notes/pages/llm-daily/build/render.py PAGE --fetch` from
    `week14-15/`. Without `--fetch`, it renders from the snapshot.
-   Python code blocks use `pygmentize` at build time. The HTML includes the
-   highlighted text. The shared `site.css` supplies the official Ayu Light
-   colors. The page needs no client-side library.
+   Code blocks use `benjohnbill.github.io/tools/code_window.py` at build time.
+   The HTML includes the highlighted text. The shared `site.css` supplies the
+   official Ayu Light colors, and the shared `code-window.css` supplies the code
+   window style. The page needs no client-side library.
 4. Check `PAGE.html`: the site `DESIGN.md` section 7 (headless render at 1000 px
    and 390 px, then `page-check`), and `benjohnbill.github.io/tools/check-text.py`.
 5. Publish per memory `notes-always-deploy`:

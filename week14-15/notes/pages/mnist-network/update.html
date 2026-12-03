@@ -5,6 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>MNIST Update: 기울기에서 다음 batch까지</title>
 <link rel="stylesheet" href="https://benjohnbill.github.io/assets/site.css">
+<link rel="stylesheet" href="https://benjohnbill.github.io/assets/code-window.css">
 <link rel="stylesheet" href="note.css">
 </head>
 <body>
@@ -17,13 +18,10 @@
 
   <section class="chapter" id="sgd" aria-labelledby="sgd-title">
     <h2 id="sgd-title">1. SGD: <code>b2[1]</code>이 바뀌는 계산</h2>
-    <figure class="win">
-      <figcaption class="bar"><span class="lights" aria-hidden="true"><i></i><i></i><i></i></span><span class="source">src/optimizers.py</span></figcaption>
-      <pre class="hl"><code class="language-python"><span class="k">class</span> <span class="nc">SGD</span>:
-    <span class="k">def</span> <span class="nf">update</span>(self, params, grads):
-        <span class="k">for</span> key <span class="k">in</span> params:
-            params[key] -= self.lr * grads[key]</code></pre>
-    </figure>
+    <figure class="win"><figcaption class="bar"><span class="lights" aria-hidden="true"><i></i><i></i><i></i></span><span class="source">src/optimizers.py</span></figcaption><pre class="hl"><code><span class="k">class</span><span class="w"> </span><span class="nc">SGD</span><span class="p">:</span>
+    <span class="k">def</span><span class="w"> </span><span class="nf">update</span><span class="b0">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">params</span><span class="p">,</span> <span class="n">grads</span><span class="b0">)</span><span class="p">:</span>
+        <span class="k">for</span> <span class="n">key</span> <span class="ow">in</span> <span class="n">params</span><span class="p">:</span>
+            <span class="n">params</span><span class="b0">[</span><span class="n">key</span><span class="b0">]</span> <span class="o">-=</span> <span class="bp">self</span><span class="o">.</span><span class="py">lr</span> <span class="o">*</span> <span class="n">grads</span><span class="b0">[</span><span class="n">key</span><span class="b0">]</span></code></pre></figure>
     <figure class="diagram">
       <svg role="img" aria-labelledby="sgd-update-title sgd-update-desc" viewBox="0 0 400 410">
         <title id="sgd-update-title">SGD.update의 b2 갱신</title>
@@ -74,30 +72,27 @@
 
   <section class="chapter" id="train" aria-labelledby="train-title">
     <h2 id="train-title">5. <code>train()</code>: 한 batch에서 네 단계 연결</h2>
-    <figure class="win">
-      <figcaption class="bar"><span class="lights" aria-hidden="true"><i></i><i></i><i></i></span><span class="source">src/training.py</span></figcaption>
-      <pre class="hl"><code class="language-python"><span class="k">def</span> <span class="nf">train</span>(model, criterion, optimizer, x_train, y_train,
-          epochs=<span class="mi">10</span>, batch_size=<span class="mi">128</span>, seed=<span class="mi">0</span>, verbose=<span class="k">True</span>):
-    rng = np.random.default_rng(seed)
-    loss_history = []
-    start_time = time.time()
-    <span class="k">for</span> epoch <span class="k">in</span> range(epochs):
-        batch_losses = []
-        <span class="k">for</span> x_batch, y_batch <span class="k">in</span> iterate_minibatches(
-            x_train, y_train, batch_size, rng=rng
-        ):
-            <mark>logits = model.forward(x_batch, train=<span class="k">True</span>)</mark>
-            <mark>loss = criterion.forward(logits, y_batch)</mark>
-            <mark>model.backward(criterion.backward())</mark>
-            <mark>optimizer.update(model.params, model.grads)</mark>
-            batch_losses.append(loss)
-        epoch_loss = float(np.mean(batch_losses))
-        loss_history.append(epoch_loss)
-        <span class="k">if</span> verbose:
-            elapsed = time.time() - start_time
-            print(<span class="s">f&quot;epoch {epoch + 1:3d}/{epochs}  loss {epoch_loss:.4f}  ({elapsed:.1f}s)&quot;</span>)
-    <span class="k">return</span> loss_history</code></pre>
-    </figure>
+    <figure class="win"><figcaption class="bar"><span class="lights" aria-hidden="true"><i></i><i></i><i></i></span><span class="source">src/training.py</span></figcaption><pre class="hl"><code><span class="k">def</span><span class="w"> </span><span class="nf">train</span><span class="b0">(</span><span class="n">model</span><span class="p">,</span> <span class="n">criterion</span><span class="p">,</span> <span class="n">optimizer</span><span class="p">,</span> <span class="n">x_train</span><span class="p">,</span> <span class="n">y_train</span><span class="p">,</span>
+          <span class="n">epochs</span><span class="o">=</span><span class="mi">10</span><span class="p">,</span> <span class="n">batch_size</span><span class="o">=</span><span class="mi">128</span><span class="p">,</span> <span class="n">seed</span><span class="o">=</span><span class="mi">0</span><span class="p">,</span> <span class="n">verbose</span><span class="o">=</span><span class="kc">True</span><span class="b0">)</span><span class="p">:</span>
+    <span class="n">rng</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="py">random</span><span class="o">.</span><span class="nf">default_rng</span><span class="b0">(</span><span class="n">seed</span><span class="b0">)</span>
+    <span class="n">loss_history</span> <span class="o">=</span> <span class="b0">[</span><span class="b0">]</span>
+    <span class="n">start_time</span> <span class="o">=</span> <span class="n">time</span><span class="o">.</span><span class="nf">time</span><span class="b0">(</span><span class="b0">)</span>
+    <span class="k">for</span> <span class="n">epoch</span> <span class="ow">in</span> <span class="nb">range</span><span class="b0">(</span><span class="n">epochs</span><span class="b0">)</span><span class="p">:</span>
+        <span class="n">batch_losses</span> <span class="o">=</span> <span class="b0">[</span><span class="b0">]</span>
+        <span class="k">for</span> <span class="n">x_batch</span><span class="p">,</span> <span class="n">y_batch</span> <span class="ow">in</span> <span class="nf">iterate_minibatches</span><span class="b0">(</span>
+            <span class="n">x_train</span><span class="p">,</span> <span class="n">y_train</span><span class="p">,</span> <span class="n">batch_size</span><span class="p">,</span> <span class="n">rng</span><span class="o">=</span><span class="n">rng</span>
+        <span class="b0">)</span><span class="p">:</span>
+<mark>            <span class="n">logits</span> <span class="o">=</span> <span class="n">model</span><span class="o">.</span><span class="nf">forward</span><span class="b0">(</span><span class="n">x_batch</span><span class="p">,</span> <span class="n">train</span><span class="o">=</span><span class="kc">True</span><span class="b0">)</span></mark>
+<mark>            <span class="n">loss</span> <span class="o">=</span> <span class="n">criterion</span><span class="o">.</span><span class="nf">forward</span><span class="b0">(</span><span class="n">logits</span><span class="p">,</span> <span class="n">y_batch</span><span class="b0">)</span></mark>
+<mark>            <span class="n">model</span><span class="o">.</span><span class="nf">backward</span><span class="b0">(</span><span class="n">criterion</span><span class="o">.</span><span class="nf">backward</span><span class="b1">(</span><span class="b1">)</span><span class="b0">)</span></mark>
+<mark>            <span class="n">optimizer</span><span class="o">.</span><span class="nf">update</span><span class="b0">(</span><span class="n">model</span><span class="o">.</span><span class="py">params</span><span class="p">,</span> <span class="n">model</span><span class="o">.</span><span class="py">grads</span><span class="b0">)</span></mark>
+            <span class="n">batch_losses</span><span class="o">.</span><span class="nf">append</span><span class="b0">(</span><span class="n">loss</span><span class="b0">)</span>
+        <span class="n">epoch_loss</span> <span class="o">=</span> <span class="nb">float</span><span class="b0">(</span><span class="n">np</span><span class="o">.</span><span class="nf">mean</span><span class="b1">(</span><span class="n">batch_losses</span><span class="b1">)</span><span class="b0">)</span>
+        <span class="n">loss_history</span><span class="o">.</span><span class="nf">append</span><span class="b0">(</span><span class="n">epoch_loss</span><span class="b0">)</span>
+        <span class="k">if</span> <span class="n">verbose</span><span class="p">:</span>
+            <span class="n">elapsed</span> <span class="o">=</span> <span class="n">time</span><span class="o">.</span><span class="nf">time</span><span class="b0">(</span><span class="b0">)</span> <span class="o">-</span> <span class="n">start_time</span>
+            <span class="nb">print</span><span class="b0">(</span><span class="sa">f</span><span class="s2">&quot;epoch </span><span class="si">{</span><span class="n">epoch</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="mi">1</span><span class="si">:</span><span class="s2">3d</span><span class="si">}</span><span class="s2">/</span><span class="si">{</span><span class="n">epochs</span><span class="si">}</span><span class="s2">  loss </span><span class="si">{</span><span class="n">epoch_loss</span><span class="si">:</span><span class="s2">.4f</span><span class="si">}</span><span class="s2">  (</span><span class="si">{</span><span class="n">elapsed</span><span class="si">:</span><span class="s2">.1f</span><span class="si">}</span><span class="s2">s)&quot;</span><span class="b0">)</span>
+    <span class="k">return</span> <span class="n">loss_history</span></code></pre></figure>
     <p>강조한 네 줄이 TODO 1–4. 반복, 기록, 출력은 템플릿이 제공.</p>
     <figure class="diagram">
       <svg role="img" aria-labelledby="train-batch-title train-batch-desc" viewBox="0 0 400 378">

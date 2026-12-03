@@ -116,6 +116,20 @@ details.fold li + li { margin-top: 6px; }
 }
 ::selection { background: var(--s3-soft); }
 body { word-break: keep-all; overflow-wrap: break-word; }
+/* VS Code Ayu Light colors (ayu-light.json blob 001ae6b). Keep the shared
+   higher-contrast palette when the reader requests more contrast. */
+@media (prefers-contrast: no-preference), (prefers-contrast: less) {
+  .win { background: #fcfcfc; color: #020a12a3; }
+  .win :is(.k, .kn) { color: #fa8532; }
+  .win :is(.o, .ow) { color: #f2a191; }
+  .win .nc { color: #22a4e6; }
+  .win .nb { color: #55b4d4; }
+  .win .nf { color: #eba400; }
+  .win :is(.kc, .mi, .mf) { color: #a37acc; }
+  .win :is(.s1, .s2) { color: #86b300; }
+  .win .c1 { color: #adaeb1; }
+  .win ::selection { background: #035bd626; color: inherit; }
+}
 </style>
 </head>
 <body>

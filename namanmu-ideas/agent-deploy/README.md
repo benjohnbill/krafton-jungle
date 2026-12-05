@@ -1,29 +1,102 @@
 ---
 scope: 나만무 아이디어 조사 — 에이전트 중심 셀프호스팅 배포 플랫폼
-role: 결론과 팀 회의용 결정 질문. 근거는 01–07 문서에 있다
+role: 결론과 팀 회의용 결정 질문. 근거는 01–10 문서에 있다
 updated: 2026-12-06
 sources_checked: 2026-12-06
 ---
 
 # agent-deploy: research summary
 
-조사 설계는 [00-design.md](00-design.md)에 있다. 이 문서는 결론만 모은다. 모든 사실 주장은 01–07 문서의 출처를 따른다. `[INFERENCE]`는 조사자의 추론이다.
+조사 설계는 [00-design.md](00-design.md)에 있다. 이 문서는 결론만 모은다. 모든 사실 주장은 01–10 문서의 출처를 따른다. `[INFERENCE]`는 조사자의 추론이다.
 
-조사는 두 차례 했다. 1차(01–04)는 "에이전트가 배포하는 셀프호스팅 플랫폼"의 빈자리를 확인했다. 2차(05–07)는 1차 결론의 약점을 보고 방향을 운영 쪽으로 옮겨 다시 확인했다.
+조사는 세 차례 했다.
+
+- 1차(01–04): "에이전트가 배포하는 셀프호스팅 플랫폼"의 빈자리를 확인했다.
+- 2차(05–07): 1차 결론의 약점을 보고 방향을 운영 쪽으로 옮겼다.
+- 3차(08–10): 2차에서 "있으면 좋은 것"이던 Promotion(사고 → 규칙)을 중심에 두고 다시 확인했다.
 
 ## Verdict
 
-**아이디어의 중심을 배포에서 운영으로 옮긴다.**
+**아이디어의 중심은 "사고가 날 때마다 서버가 단단해지는 구조"(ratchet)다.**
 
-- 1차 핵심 문장("비용이 보이는 배포 계획 → 승인 → 적용 → 표준 파일")은 차별점이 약하다. 계획과 비용 조사는 사용자의 코딩 에이전트가 혼자 한다. 플랫폼 없이 도는 표준 파일은 Coolify도 이미 남긴다. 두 요소는 대표 기능이 아니라 설계 원칙으로 둔다.
-- "항상 켜져 있는 LLM 에이전트"도 그 자체로는 차별점이 아니다. Claude Code scheduled tasks, Cursor Automations, Railway Automations가 이미 알림으로 에이전트를 깨운다 [05](05-ai-sre-landscape.md).
-- 사용자의 코딩 에이전트가 구조적으로 못 하는 것은 서버 쪽에만 있을 수 있는 것이다: 위험한 작업의 거부, 모든 배포 경로에 대한 검사 강제, 초 단위 결정적 롤백, 최소 권한, 배포 기록과 마지막 정상 버전(last known good, LKG) 관리 [07](07-ops-harness-design.md).
+- 1차 핵심 문장(비용이 보이는 계획, 표준 파일)은 사용자의 코딩 에이전트나 Coolify가 이미 한다.
+- 2차 핵심 문장(항상 켜진 에이전트, 감시와 롤백)도 그것만으로는 약하다. 알림으로 에이전트를 깨우는 기능은 흔하고, 기본 자가 치유는 Coolify에 있다.
+- 3차에서 확인한 빈자리: **사고 → 새 규칙 제안 → 사람 승인 → 누가 배포하든 서버가 그 규칙을 강제 → 규칙의 출처 기록**까지 이어지는 루프를 제품으로 제공하는 사례는 찾지 못했다 [08](08-incident-to-rule-landscape.md).
 
-2차 핵심 문장은 아래와 같다 `[INFERENCE]`.
+3차 핵심 문장은 아래와 같다 `[INFERENCE]`.
 
-> 어떤 에이전트가 배포하든 **서버가 지키는 운영 하네스**. 서버가 위험한 작업을 거부하고 배포 전 검사를 강제하며, 장애가 나면 규칙이 즉시 되돌린다. 그 위의 작은 진단 에이전트가 사고 보고서를 쓰고, 앱 버그는 재현 정보와 함께 사용자의 코딩 에이전트에게 넘긴다.
+> 사고 하나가 서버 규칙 하나가 된다. 플랫폼은 사고를 수습한 뒤 재발을 막는 규칙을 제안하고, 그 규칙이 이번 사고를 잡았을지 기록으로 검증한다. 사람이 승인하면 어떤 에이전트나 사람이 배포하든 서버가 그 규칙을 강제한다. 규칙은 다른 사용자와 나눌 수 있다.
+
+2차의 운영 하네스(감지, 결정적 롤백, 승인 강제)는 이 루프의 바닥으로 남는다.
+
+## Round 3 findings
+
+### 9. 경쟁 지도: ratchet 루프 전체를 하는 제품은 없다
+
+[08](08-incident-to-rule-landscape.md)의 결론이다.
+
+| Segment | 대표 사례 | 사고에서 나오는 것 | 강제하는가 |
+|---|---|---|---|
+| 사고 관리 | PagerDuty, incident.io, Rootly, FireHydrant | AI가 쓴 follow-up ticket | 아니다. ticket을 닫았는지만 본다 |
+| AI SRE | Datadog Bits, Cleric, PagerDuty | 다음 조사를 위한 memory와 playbook(글) | 아니다. Datadog의 새 monitor는 감지일 뿐 차단이 아니다 |
+| K8s 상용 | Komodor, Nirmata `nctl ai` | Komodor: 반복 장애에서 새 automation agent 제안, 승인 후 동작. Nirmata: 재발 방지 Kyverno policy 추천 | **가장 가깝다.** Kubernetes 전용, 상용 계정 필요 |
+| 코드 쪽 ratchet | Cursor Bugbot learned rules, Copilot, Devin, Claude Code memory | 교정을 규칙으로 바꾼다 | 글 계층이고 그 에이전트만 묶는다. 서버 강제가 아니다 |
+| 사내 체계 | Cloudflare 내부 | 사고 → RFC → 규칙 → 모든 merge request에서 강제 | 강제한다. 제품이 아니라 사람 조직과 수 분기의 투자로 돌린다 |
+| 셀프호스팅 PaaS | Dokku, CapRover, Coolify | 배포를 막을 수 있는 hook만 있다 | 사고와 연결되지 않고 출처 기록도 없다 |
+
+사고 후 조치가 잘 이행되지 않는다는 근거도 있다. Google은 postmortem의 가장 흔한 결함을 "follow-up 부족"으로 꼽는다. Wikimedia 10년 데이터에서 사고 후 변경 task는 다른 task보다 중앙값 기준 2.3배 오래 열려 있다 [08](08-incident-to-rule-landscape.md).
+
+주의: "첫날의 기본 규칙 세트"는 차별점이 아니다. 로그 크기 상한, 디스크 정리, 교체 전 health check는 Coolify에 이미 기본값으로 있다.
+
+### 10. 공유 규칙 세트: 검증된 방식이 있지만 5주 핵심은 아니다
+
+[09](09-shared-rule-sets.md)의 결론이다.
+
+- **통하는 방식은 관리자가 검토하는 git 저장소다.** Sigma(약 3,800개), Nuclei(약 14,600개), Semgrep(약 2,000개), Kyverno(211개), Falco(96개), CrowdSec Hub(796개)가 모두 같은 길을 쓴다: PR → CI 테스트 → 관리자 검토 → 버전이 붙은 묶음.
+- **CrowdSec식 통계 합의는 작은 규모에서 안 된다.** 30만 개 이상의 설치와 규칙당 50개 이상의 참여를 전제로 하기 때문이다 `[INFERENCE]`.
+- **나쁜 규칙을 막는 장치 세 가지가 반복된다.**
+  - 성숙도 단계: Falco는 stable 규칙만 기본 포함하고, 새 규칙은 stable로 시작할 수 없다.
+  - 실행 모드: Kyverno의 Audit/Warn/Deny처럼 새 규칙은 기록만 하는 모드로 먼저 돈다.
+  - 버전 고정.
+- **배포 통로는 공급망 공격 경로다.** 2026-03-19 유출된 자격증명으로 `trivy-action` 태그 77개 중 76개가 악성 commit으로 바뀌었다. 서버가 강제하는 규칙을 자동 갱신하려면 서명, digest 고정, audit 모드 시작이 필요하다.
+- **AI 시대에는 기여 통로 자체가 공격받는다.** Coolify는 저품질 PR 때문에 외부 template 기여를 무기한 멈췄다. 사고에서 나온 규칙 PR에는 "실패해야 하는 재현 fixture"와 "통과해야 하는 정상 사례"를 요구하는 편이 안전하다 `[INFERENCE]`.
+- **규칙 자체로는 돈이 되지 않는다.** 오래가는 생태계는 대부분 회사가 받친다. 후원만으로는 ESLint가 연 약 13.7만 달러, hadolint가 연 약 2,500달러다.
+- **작은 규모에서도 통할 네트워크 효과**: 특정 Coolify, Dokploy 버전의 결함을 막는 규칙 묶음이다. 2차(06)에서 사고의 큰 원인이 플랫폼 자체 결함이었기 때문이다 `[INFERENCE]`.
+- 5주 안에서는 Nice다. 장기 오픈소스와 후원의 축으로는 유효하다.
+
+### 11. Ratchet 설계
+
+[10](10-ratchet-design.md)의 결론이다. 실행 중인 서버에서 시험하지 않은 설계다.
+
+- **강제 지점은 Docker Engine authorization plugin이다.** Docker daemon은 모든 API 요청마다 plugin에 허락을 묻는다. 그래서 `POST /containers/create`에 건 규칙은 Coolify UI, API, webhook, MCP, 사람이 직접 친 `docker run` 모두에 적용된다 `[INFERENCE]`. OPA가 비슷한 plugin(`opa-docker-authz`)을 이미 관리한다.
+  - 위험: plugin이 오류를 내면 daemon이 요청을 거부한다(fail-closed). 그래서 plugin은 create와 update 요청만 평가하고 나머지는 그대로 통과시킨다.
+  - 대안: 2주차 점검에서 plugin이 실패하면 Docker events를 보고 규칙을 어긴 컨테이너를 시작 직후 멈춘다.
+- **규칙 형식**: 작은 YAML + CEL 표현식 + 정해진 행동 목록. CEL은 부작용이 없어서 남의 규칙 묶음을 들여와도 외부 코드가 실행되지 않는다. Rego는 사람이 읽기 어렵고 LLM 생성 정확도도 낮아서 제외했다.
+- **LLM은 한 단계에만 있다.** 규칙 template과 parameter와 근거를 제안한다. 그 뒤는 모두 결정적이다.
+  1. 형식, 타입, 허용 행동 검사
+  2. **재생**: 이번 사고 기록에 넣었을 때 피해보다 먼저 규칙이 걸려야 한다
+  3. **오탐 검사**: 지난 30일의 정상 배포와 현재 정상 버전에 넣어 본다
+  4. 충돌 검사 → 기록만 하는 모드 → URL mode 승인 페이지에서 사람 승인 → 강제
+- **규칙을 더하거나 풀거나 끄는 일은 모두 사람 승인을 거친다.** 에이전트는 규칙을 제안할 수 있지만 강제하거나 느슨하게 할 수 없다.
+- **사용자가 보는 개선**: 막은 배포 수, 같은 유형 사고의 재발 수(목표 0), 사람이 규칙을 무시한 횟수(오탐 신호). "막은 사고 수"는 쓰지 않는다. 막은 배포가 실제로 사고를 냈을지 알 수 없기 때문이다.
+- **추천 데모: 메모리 상한이 없는 앱이 옆 앱을 굶긴다.**
+  1. Coolify의 앱 메모리 상한 기본값은 `'0'`(무제한)이다. 현재 Coolify 스키마에서 확인했다.
+  2. 같은 장애를 두 번 일으킨다. 첫 번째는 옆 앱이 느려지거나 죽는다.
+  3. 플랫폼이 "앱 컨테이너는 메모리 상한이 있어야 한다" 규칙을 제안한다. 상한값은 사고 기록의 최대 사용량 × 1.5다.
+  4. 승인 후 두 번째는 문제 앱만 자기 상한 안에서 재시작한다. 상한 없는 새 배포는 Claude Code 경로와 Coolify UI 경로 모두에서 1초 안에 거부된다 `[INFERENCE]`.
+  - 대안 데모: 가장 흔한 사고인 인증서 문제를 막는 "새 도메인 추가 전 DNS와 80번 포트 검사".
+- **5주 범위** `[INFERENCE]`: Ops-on-Coolify에 ratchet을 더하면 약 12.5–18.5 pw로, 중간값이 15 pw를 넘는다. 07의 M2와 M4를 규칙 엔진에 합치고, verification contract(M8)와 GitHub issue 인계를 Nice로 내리고, 자체 Stage 1 엔진(H1-ops)을 포기해야 맞는다. 2주차 말에 손으로 쓴 규칙 하나로 차단이 되는지 먼저 확인하고, 그 뒤에 LLM 작업을 시작한다.
+
+### 3차 조사 사이의 긴장
+
+- 08은 코드 쪽 ratchet(Bugbot learned rules 등)이 이미 흔하다고 했다. 이 아이디어의 차이는 "서버에서, 모든 배포 경로에 강제"라는 점 하나다. 이 차이를 데모에서 보여 주지 못하면 Bugbot의 서버판처럼 보일 위험이 있다 `[INFERENCE]`.
+- 10은 로그로 디스크가 차는 데모를 버렸다. 최신 Coolify 설치는 log rotation을 이미 설정해서 재현이 안 될 수 있기 때문이다.
 
 ## Round 2 findings
+
+2차 조사 결과다. 사실 자료는 유효하다. 차별점 판단은 위 Verdict가 대체한다.
+
+2차 핵심 문장은 "어떤 에이전트가 배포하든 서버가 지키는 운영 하네스. 서버가 위험한 작업을 거부하고 배포 전 검사를 강제하며, 장애가 나면 규칙이 즉시 되돌린다. 그 위의 작은 진단 에이전트가 사고 보고서를 쓰고, 앱 버그는 재현 정보와 함께 사용자의 코딩 에이전트에게 넘긴다"였다.
 
 ### 6. 경쟁 지도: 조각은 모두 있고, 조합은 없다
 
@@ -159,9 +232,9 @@ Coolify MCP의 `deploy` 도구가 배포 큐를 우회해 롤링 업데이트끼
 
 ## Recommended path
 
-**H1-ops** [07](07-ops-harness-design.md) `[INFERENCE]`. 1차의 H1과 같은 구조에서 에이전트 계층 자리에 운영 하네스가 들어간다. 1차의 "intent → plan" 부품은 빠진다.
+**Ops-on-Coolify + ratchet** [10](10-ratchet-design.md) `[INFERENCE]`. 2차 추천이던 H1-ops는 자체 Stage 1 엔진에 시간을 써서 ratchet과 함께 15 pw에 들어가지 않는다. 엔진은 Coolify에 맡기고, Docker authorization plugin으로 모든 배포 경로에 규칙을 강제한다.
 
-1차 추천(H1: Engine seam first [04](04-build-scope.md))은 아래에 기록으로 남긴다.
+2차 추천은 H1-ops였다 [07](07-ops-harness-design.md). 1차 추천(H1: Engine seam first [04](04-build-scope.md))은 아래에 기록으로 남긴다.
 
 1. 1–2주차: 에이전트 계층(의도 수준 MCP 도구, 계획 생성, 승인 강제, Exit 산출물 export)을 "배포 엔진 interface" 뒤에 둔다. Coolify adapter로 end-to-end 데모를 먼저 완성한다.
 2. 3–5주차: 같은 interface로 자체 Stage 1 엔진(Docker Engine API + Traefik + Railpack)을 구현해 교체한다. 실패하면 Coolify adapter로 데모를 지킨다.
@@ -173,19 +246,22 @@ Coolify MCP의 `deploy` 도구가 배포 큐를 우회해 롤링 업데이트끼
 
 | # | Question | 고를 수 있는 답 | 근거 문서 |
 |---|---|---|---|
-| D1 | 2차 핵심 문장(운영 하네스)을 받아들이는가 | 수용 / 1차 문장으로 돌아감 / 다른 방향 탐색 | 이 문서 Verdict |
+| D1 | 3차 핵심 문장(ratchet)을 받아들이는가 | 수용 / 2차 운영 하네스로 돌아감 / 다른 방향 탐색 | 이 문서 Verdict |
 | D2 | 배포 주체는 누구인가 | BYO agent(사용자의 코딩 에이전트) / Platform agent(자체 배포 에이전트) | [02](02-agent-protocols.md) |
-| D3 | 직접 구현 범위는 어디까지인가 | Ops-on-Coolify / H1-ops. 팀원 인프라 경험과 원하는 Depth로 정한다 | [04](04-build-scope.md), [07](07-ops-harness-design.md) |
+| D3 | 직접 구현 범위는 어디까지인가 | Ops-on-Coolify + ratchet / H1-ops(ratchet은 Nice로). 팀원 인프라 경험과 원하는 Depth로 정한다 | [04](04-build-scope.md), [07](07-ops-harness-design.md), [10](10-ratchet-design.md) |
 | D4 | Stage 0 엔진은 무엇인가 | Coolify / Dokploy | [01](01-self-hosted-paas.md) |
-| D5 | 데모 시나리오는 무엇인가 | 지연 crash loop 자동 롤백 / 인증서 갱신 실패 사전 감지 / 디스크 증가 대응 | [06](06-incident-taxonomy.md), [07](07-ops-harness-design.md) |
+| D5 | 데모 시나리오는 무엇인가 | 메모리 상한 규칙 학습 / 도메인 추가 전 DNS 검사 규칙 / 지연 crash loop 자동 롤백 | [06](06-incident-taxonomy.md), [10](10-ratchet-design.md) |
 | D6 | 비목표를 어디까지 못 박는가 | multi-tenancy, multi-server, preview deployment, 백업, 알림 | [04](04-build-scope.md) |
 | D7 | 승인 강도는 어디까지인가 | 서버 측 강제 + URL mode 승인 페이지 / 클라이언트 확인에 위임 | [02](02-agent-protocols.md) |
 | D8 | 데이터에 닿는 행동(DB, 볼륨)의 승인 선은 어디인가 | 항상 승인 / snapshot이 있으면 자동 | [06](06-incident-taxonomy.md), [07](07-ops-harness-design.md) |
 | D9 | verification contract를 누가 쓰는가 | 사용자의 코딩 에이전트가 배포 때 제출 / 플랫폼이 기본값 생성 | [07](07-ops-harness-design.md) |
+| D10 | 규칙 형식은 무엇인가 | YAML + CEL / Rego / 자체 DSL | [10](10-ratchet-design.md) |
+| D11 | 공유 규칙 세트를 5주 안에 어디까지 하는가 | 내보내기만 / 들여오기(audit 모드)까지 / 하지 않음 | [09](09-shared-rule-sets.md) |
 
 ## Open risks
 
-- **경쟁 속도**: Coolify와 Dokploy의 에이전트 기능은 2026년 4–5월에 시작해 빠르게 늘고 있다. 5주 뒤 "목적 → 계획" 기능을 이들이 먼저 낼 수 있다. 발표에서는 기능 목록보다 설계 결정(plan/apply, 승인 강제, Exit 계약)을 내세우는 편이 안전하다 `[INFERENCE]`.
+- **경쟁 속도**: Coolify와 Dokploy의 에이전트 기능은 2026년 4–5월에 시작해 빠르게 늘고 있다. Komodor와 Nirmata는 Kubernetes에서 ratchet의 앞부분(사고 → 규칙 제안)을 이미 한다. 발표에서는 기능 목록보다 설계 결정(서버 측 강제, 재생 검증, 승인 없이는 규칙이 바뀌지 않는 구조)을 내세우는 편이 안전하다 `[INFERENCE]`.
+- **강제 지점의 운영 위험**: Docker authorization plugin이 오류를 내면 그 서버의 Docker 요청이 거부된다. 하네스가 새로운 장애 원인이 되지 않도록 평가 범위를 좁히고 2주차에 먼저 검증한다 [10](10-ratchet-design.md).
 - **MCP 스펙 변동**: 2026-07-28 revision이 핸드셰이크와 세션을 없앴다. 클라이언트는 아직 두 세대를 함께 쓴다. Tasks와 MCP Apps는 클라이언트 지원이 고르지 않아서, 모든 클라이언트에서 동작하는 기준선은 `deployment_id` + 상태 조회 도구다.
 - **비용 추정의 근거**: "싸게"를 계획에 반영하려면 셀프호스팅 서버의 비용 모델(VPS 요금, 리소스 할당)이 필요하다. 이 부분은 조사하지 않았다.
 
@@ -197,6 +273,7 @@ Coolify MCP의 `deploy` 도구가 배포 큐를 우회해 롤링 업데이트끼
 - Coolify MCP가 셀프호스팅에서 기본 비활성인지. middleware 구성으로 보아 명시적 활성화가 필요한 것으로 추정한다 [04](04-build-scope.md).
 - Zeabur, Defang, Hostinger의 승인 단계 유무 [03](03-agent-deploy-cases.md).
 - Cursor, Codex, Gemini CLI의 elicitation 지원 여부 [02](02-agent-protocols.md).
+- Coolify의 모든 배포 경로가 Docker HTTP API를 거쳐 authorization plugin에 걸리는지. plugin 추가에 daemon 재시작이 필요한지 [10](10-ratchet-design.md).
 - 모든 effort 수치와 lock-in 등급. 추정이다.
 
 ## Documents
@@ -211,3 +288,6 @@ Coolify MCP의 `deploy` 도구가 배포 큐를 우회해 롤링 업데이트끼
 | [05-ai-sre-landscape.md](05-ai-sre-landscape.md) | Q5. AI SRE와 운영 에이전트 경쟁 지도 |
 | [06-incident-taxonomy.md](06-incident-taxonomy.md) | Q6. 소규모 셀프호스팅 서버의 장애 유형과 자동 처리 가능 비율 |
 | [07-ops-harness-design.md](07-ops-harness-design.md) | Q7. 신뢰 피라미드를 옮긴 운영 하네스 설계, 5주 범위, 데모 루프 |
+| [08-incident-to-rule-landscape.md](08-incident-to-rule-landscape.md) | Q8. 사고를 강제 규칙으로 바꾸는 제품이 있는지 경쟁 확인 |
+| [09-shared-rule-sets.md](09-shared-rule-sets.md) | Q9. 공유 규칙 세트 선례, 신뢰와 보안, 지속 가능성 |
+| [10-ratchet-design.md](10-ratchet-design.md) | Q10. 규칙 형식, 승격 파이프라인, 5주 범위, 데모 루프 |

@@ -1,0 +1,14 @@
+Docker 29.10.1 with BuildKit and Buildx detected on deployment server (localhost).
+Starting deployment of <REDACTED> to localhost.
+Some environment variable values are hidden in this log. To show values that are not locked, go to Environment Variables > Environment values in logs and select "Hide locked values only".
+Preparing container with helper image: docker.io/coollabsio/coolify-helper:1.0.19
+----------------------------------------
+Building docker image started.
+To check the current progress, click on Show Debug Logs.
+Building docker image completed.
+----------------------------------------
+Rolling update started.
+New container started.
+Waiting 5 seconds for the proxy to send traffic to the new container.
+Removing old containers.
+Rolling update completed.

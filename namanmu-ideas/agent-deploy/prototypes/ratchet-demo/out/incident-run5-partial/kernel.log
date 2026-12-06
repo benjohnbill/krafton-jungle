@@ -1,0 +1,70 @@
+2026-12-06T16:20:33.368898+00:00 nmm-coolify kernel: pgrep invoked oom-killer: gfp_mask=0x140cca(GFP_HIGHUSER_MOVABLE|__GFP_COMP), order=0, oom_score_adj=0
+2026-12-06T16:20:33.418095+00:00 nmm-coolify kernel:  oom_kill_process+0x118/0x280
+2026-12-06T16:20:33.418104+00:00 nmm-coolify kernel:  ? oom_evaluate_task+0x143/0x1e0
+2026-12-06T16:20:33.419681+00:00 nmm-coolify kernel:  __alloc_pages_may_oom+0x10c/0x1d0
+2026-12-06T16:20:33.434390+00:00 nmm-coolify kernel: [  pid  ]   uid  tgid total_vm      rss rss_anon rss_file rss_shmem pgtables_bytes swapents oom_score_adj name
+2026-12-06T16:20:33.450613+00:00 nmm-coolify kernel: oom-kill:constraint=CONSTRAINT_NONE,nodemask=(null),cpuset=user.slice,mems_allowed=0,global_oom,task_memcg=/system.slice/docker-435be0e0c5c52eedb046155ee7084cb16c50ec8086dc382f9f9bdd609a6acc09.scope,task=python,pid=93481,uid=0
+2026-12-06T16:20:33.450630+00:00 nmm-coolify kernel: Out of memory: Killed process 93481 (python) total-vm:484940kB, anon-rss:470144kB, file-rss:128kB, shmem-rss:0kB, UID:0 pgtables:992kB oom_score_adj:0
+2026-12-06T16:20:34.503839+00:00 nmm-coolify kernel: python invoked oom-killer: gfp_mask=0x140dca(GFP_HIGHUSER_MOVABLE|__GFP_COMP|__GFP_ZERO), order=0, oom_score_adj=0
+2026-12-06T16:20:34.521920+00:00 nmm-coolify kernel:  oom_kill_process+0x118/0x280
+2026-12-06T16:20:34.521927+00:00 nmm-coolify kernel:  ? oom_evaluate_task+0x143/0x1e0
+2026-12-06T16:20:34.521951+00:00 nmm-coolify kernel:  __alloc_pages_may_oom+0x10c/0x1d0
+2026-12-06T16:20:34.535157+00:00 nmm-coolify kernel: [  pid  ]   uid  tgid total_vm      rss rss_anon rss_file rss_shmem pgtables_bytes swapents oom_score_adj name
+2026-12-06T16:20:34.549511+00:00 nmm-coolify kernel: oom-kill:constraint=CONSTRAINT_NONE,nodemask=(null),cpuset=docker-435be0e0c5c52eedb046155ee7084cb16c50ec8086dc382f9f9bdd609a6acc09.scope,mems_allowed=0,global_oom,task_memcg=/system.slice/docker-435be0e0c5c52eedb046155ee7084cb16c50ec8086dc382f9f9bdd609a6acc09.scope,task=python,pid=112483,uid=0
+2026-12-06T16:20:34.549520+00:00 nmm-coolify kernel: Out of memory: Killed process 112483 (python) total-vm:484208kB, anon-rss:431104kB, file-rss:0kB, shmem-rss:0kB, UID:0 pgtables:920kB oom_score_adj:0
+2026-12-06T16:20:35.709204+00:00 nmm-coolify kernel: python invoked oom-killer: gfp_mask=0x140dca(GFP_HIGHUSER_MOVABLE|__GFP_COMP|__GFP_ZERO), order=0, oom_score_adj=0
+2026-12-06T16:20:35.739203+00:00 nmm-coolify kernel:  oom_kill_process+0x118/0x280
+2026-12-06T16:20:35.739331+00:00 nmm-coolify kernel:  ? oom_evaluate_task+0x143/0x1e0
+2026-12-06T16:20:35.742243+00:00 nmm-coolify kernel:  __alloc_pages_may_oom+0x10c/0x1d0
+2026-12-06T16:20:35.749937+00:00 nmm-coolify kernel: [  pid  ]   uid  tgid total_vm      rss rss_anon rss_file rss_shmem pgtables_bytes swapents oom_score_adj name
+2026-12-06T16:20:35.760842+00:00 nmm-coolify kernel: oom-kill:constraint=CONSTRAINT_NONE,nodemask=(null),cpuset=docker-435be0e0c5c52eedb046155ee7084cb16c50ec8086dc382f9f9bdd609a6acc09.scope,mems_allowed=0,global_oom,task_memcg=/system.slice/docker-435be0e0c5c52eedb046155ee7084cb16c50ec8086dc382f9f9bdd609a6acc09.scope,task=python,pid=112623,uid=0
+2026-12-06T16:20:35.760932+00:00 nmm-coolify kernel: Out of memory: Killed process 112623 (python) total-vm:484208kB, anon-rss:418176kB, file-rss:0kB, shmem-rss:0kB, UID:0 pgtables:888kB oom_score_adj:0
+2026-12-06T16:20:36.991531+00:00 nmm-coolify kernel: redis-server invoked oom-killer: gfp_mask=0x140cca(GFP_HIGHUSER_MOVABLE|__GFP_COMP), order=0, oom_score_adj=0
+2026-12-06T16:20:37.009532+00:00 nmm-coolify kernel:  oom_kill_process+0x118/0x280
+2026-12-06T16:20:37.009545+00:00 nmm-coolify kernel:  ? oom_evaluate_task+0x143/0x1e0
+2026-12-06T16:20:37.009676+00:00 nmm-coolify kernel:  __alloc_pages_may_oom+0x10c/0x1d0
+2026-12-06T16:20:37.016892+00:00 nmm-coolify kernel: [  pid  ]   uid  tgid total_vm      rss rss_anon rss_file rss_shmem pgtables_bytes swapents oom_score_adj name
+2026-12-06T16:20:37.039198+00:00 nmm-coolify kernel: oom-kill:constraint=CONSTRAINT_NONE,nodemask=(null),cpuset=docker-33ef77741c4c51d318a465760013c2d96938feb3d1b9964bae60a664d0e425c0.scope,mems_allowed=0,global_oom,task_memcg=/system.slice/docker-435be0e0c5c52eedb046155ee7084cb16c50ec8086dc382f9f9bdd609a6acc09.scope,task=python,pid=112799,uid=0
+2026-12-06T16:20:37.039207+00:00 nmm-coolify kernel: Out of memory: Killed process 112799 (python) total-vm:484208kB, anon-rss:413036kB, file-rss:0kB, shmem-rss:0kB, UID:0 pgtables:880kB oom_score_adj:0
+2026-12-06T16:20:38.647177+00:00 nmm-coolify kernel: python invoked oom-killer: gfp_mask=0x140dca(GFP_HIGHUSER_MOVABLE|__GFP_COMP|__GFP_ZERO), order=0, oom_score_adj=0
+2026-12-06T16:20:38.687141+00:00 nmm-coolify kernel:  oom_kill_process+0x118/0x280
+2026-12-06T16:20:38.687158+00:00 nmm-coolify kernel:  ? oom_evaluate_task+0x143/0x1e0
+2026-12-06T16:20:38.687173+00:00 nmm-coolify kernel:  __alloc_pages_may_oom+0x10c/0x1d0
+2026-12-06T16:20:38.692387+00:00 nmm-coolify kernel: [  pid  ]   uid  tgid total_vm      rss rss_anon rss_file rss_shmem pgtables_bytes swapents oom_score_adj name
+2026-12-06T16:20:38.703566+00:00 nmm-coolify kernel: oom-kill:constraint=CONSTRAINT_NONE,nodemask=(null),cpuset=docker-435be0e0c5c52eedb046155ee7084cb16c50ec8086dc382f9f9bdd609a6acc09.scope,mems_allowed=0,global_oom,task_memcg=/system.slice/docker-435be0e0c5c52eedb046155ee7084cb16c50ec8086dc382f9f9bdd609a6acc09.scope,task=python,pid=112996,uid=0
+2026-12-06T16:20:38.703572+00:00 nmm-coolify kernel: Out of memory: Killed process 112996 (python) total-vm:484208kB, anon-rss:410748kB, file-rss:0kB, shmem-rss:0kB, UID:0 pgtables:888kB oom_score_adj:0
+2026-12-06T16:20:41.105886+00:00 nmm-coolify kernel: python invoked oom-killer: gfp_mask=0x140dca(GFP_HIGHUSER_MOVABLE|__GFP_COMP|__GFP_ZERO), order=0, oom_score_adj=0
+2026-12-06T16:20:41.125588+00:00 nmm-coolify kernel:  oom_kill_process+0x118/0x280
+2026-12-06T16:20:41.125776+00:00 nmm-coolify kernel:  ? oom_evaluate_task+0x143/0x1e0
+2026-12-06T16:20:41.125933+00:00 nmm-coolify kernel:  __alloc_pages_may_oom+0x10c/0x1d0
+2026-12-06T16:20:41.133250+00:00 nmm-coolify kernel: [  pid  ]   uid  tgid total_vm      rss rss_anon rss_file rss_shmem pgtables_bytes swapents oom_score_adj name
+2026-12-06T16:20:41.143184+00:00 nmm-coolify kernel: oom-kill:constraint=CONSTRAINT_NONE,nodemask=(null),cpuset=docker-435be0e0c5c52eedb046155ee7084cb16c50ec8086dc382f9f9bdd609a6acc09.scope,mems_allowed=0,global_oom,task_memcg=/system.slice/docker-435be0e0c5c52eedb046155ee7084cb16c50ec8086dc382f9f9bdd609a6acc09.scope,task=python,pid=113176,uid=0
+2026-12-06T16:20:41.143194+00:00 nmm-coolify kernel: Out of memory: Killed process 113176 (python) total-vm:484208kB, anon-rss:408960kB, file-rss:128kB, shmem-rss:0kB, UID:0 pgtables:872kB oom_score_adj:0
+2026-12-06T16:20:45.156306+00:00 nmm-coolify kernel: python invoked oom-killer: gfp_mask=0x140cca(GFP_HIGHUSER_MOVABLE|__GFP_COMP), order=0, oom_score_adj=0
+2026-12-06T16:20:45.185113+00:00 nmm-coolify kernel:  oom_kill_process+0x118/0x280
+2026-12-06T16:20:45.185256+00:00 nmm-coolify kernel:  ? oom_evaluate_task+0x143/0x1e0
+2026-12-06T16:20:45.186693+00:00 nmm-coolify kernel:  __alloc_pages_may_oom+0x10c/0x1d0
+2026-12-06T16:20:45.194440+00:00 nmm-coolify kernel: [  pid  ]   uid  tgid total_vm      rss rss_anon rss_file rss_shmem pgtables_bytes swapents oom_score_adj name
+2026-12-06T16:20:45.212260+00:00 nmm-coolify kernel: oom-kill:constraint=CONSTRAINT_NONE,nodemask=(null),cpuset=docker-435be0e0c5c52eedb046155ee7084cb16c50ec8086dc382f9f9bdd609a6acc09.scope,mems_allowed=0,global_oom,task_memcg=/user.slice/user-1000.slice/user@1000.service/init.scope,task=systemd,pid=107609,uid=1000
+2026-12-06T16:20:45.212276+00:00 nmm-coolify kernel: Out of memory: Killed process 107609 (systemd) total-vm:20408kB, anon-rss:2176kB, file-rss:2816kB, shmem-rss:0kB, UID:1000 pgtables:84kB oom_score_adj:100
+2026-12-06T16:20:45.212294+00:00 nmm-coolify kernel: in:imklog invoked oom-killer: gfp_mask=0x140cca(GFP_HIGHUSER_MOVABLE|__GFP_COMP), order=0, oom_score_adj=0
+2026-12-06T16:20:45.212373+00:00 nmm-coolify kernel:  oom_kill_process+0x118/0x280
+2026-12-06T16:20:45.212378+00:00 nmm-coolify kernel:  ? oom_evaluate_task+0x143/0x1e0
+2026-12-06T16:20:45.212401+00:00 nmm-coolify kernel:  __alloc_pages_may_oom+0x10c/0x1d0
+2026-12-06T16:20:45.213532+00:00 nmm-coolify kernel: [  pid  ]   uid  tgid total_vm      rss rss_anon rss_file rss_shmem pgtables_bytes swapents oom_score_adj name
+2026-12-06T16:20:45.215759+00:00 nmm-coolify kernel: oom-kill:constraint=CONSTRAINT_NONE,nodemask=(null),cpuset=rsyslog.service,mems_allowed=0,global_oom,task_memcg=/user.slice/user-1000.slice/user@1000.service/init.scope,task=(sd-pam),pid=107610,uid=1000
+2026-12-06T16:20:45.215770+00:00 nmm-coolify kernel: Out of memory: Killed process 107610 ((sd-pam)) total-vm:21168kB, anon-rss:1724kB, file-rss:1024kB, shmem-rss:0kB, UID:1000 pgtables:76kB oom_score_adj:100
+2026-12-06T16:20:45.215840+00:00 nmm-coolify kernel: systemd-journal invoked oom-killer: gfp_mask=0x140cca(GFP_HIGHUSER_MOVABLE|__GFP_COMP), order=0, oom_score_adj=-250
+2026-12-06T16:20:45.216101+00:00 nmm-coolify kernel:  oom_kill_process+0x118/0x280
+2026-12-06T16:20:45.216114+00:00 nmm-coolify kernel:  ? oom_evaluate_task+0x143/0x1e0
+2026-12-06T16:20:45.216273+00:00 nmm-coolify kernel:  __alloc_pages_may_oom+0x10c/0x1d0
+2026-12-06T16:20:45.216807+00:00 nmm-coolify kernel: [  pid  ]   uid  tgid total_vm      rss rss_anon rss_file rss_shmem pgtables_bytes swapents oom_score_adj name
+2026-12-06T16:20:45.217952+00:00 nmm-coolify kernel: oom-kill:constraint=CONSTRAINT_NONE,nodemask=(null),cpuset=systemd-journald.service,mems_allowed=0,global_oom,task_memcg=/system.slice/docker-435be0e0c5c52eedb046155ee7084cb16c50ec8086dc382f9f9bdd609a6acc09.scope,task=python,pid=113454,uid=0
+2026-12-06T16:20:45.217967+00:00 nmm-coolify kernel: Out of memory: Killed process 113454 (python) total-vm:484208kB, anon-rss:400640kB, file-rss:0kB, shmem-rss:0kB, UID:0 pgtables:864kB oom_score_adj:0
+2026-12-06T16:20:52.656116+00:00 nmm-coolify kernel: python invoked oom-killer: gfp_mask=0x140cca(GFP_HIGHUSER_MOVABLE|__GFP_COMP), order=0, oom_score_adj=0
+2026-12-06T16:20:52.687879+00:00 nmm-coolify kernel:  oom_kill_process+0x118/0x280
+2026-12-06T16:20:52.688273+00:00 nmm-coolify kernel:  ? oom_evaluate_task+0x143/0x1e0
+2026-12-06T16:20:52.688300+00:00 nmm-coolify kernel:  __alloc_pages_may_oom+0x10c/0x1d0
+2026-12-06T16:20:52.692370+00:00 nmm-coolify kernel: [  pid  ]   uid  tgid total_vm      rss rss_anon rss_file rss_shmem pgtables_bytes swapents oom_score_adj name
+2026-12-06T16:20:52.700954+00:00 nmm-coolify kernel: oom-kill:constraint=CONSTRAINT_NONE,nodemask=(null),cpuset=docker-4d87bdec852ed68d8abbc38dfc138de9c29669125af5bda5f415d767ec8cc042.scope,mems_allowed=0,global_oom,task_memcg=/system.slice/docker-435be0e0c5c52eedb046155ee7084cb16c50ec8086dc382f9f9bdd609a6acc09.scope,task=python,pid=113862,uid=0
+2026-12-06T16:20:52.700963+00:00 nmm-coolify kernel: Out of memory: Killed process 113862 (python) total-vm:484208kB, anon-rss:414592kB, file-rss:128kB, shmem-rss:0kB, UID:0 pgtables:880kB oom_score_adj:0

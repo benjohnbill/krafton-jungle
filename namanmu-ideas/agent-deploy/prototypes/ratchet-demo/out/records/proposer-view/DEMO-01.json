@@ -1,0 +1,2306 @@
+{
+ "incident_id": "DEMO-01",
+ "incident": {
+  "class": "OOM: app runaway (live demo)",
+  "summary": "A deploy of app 'report-worker' arrived through the Coolify MCP endpoint. Its container started with no memory limit; host available memory fell from 2262 MiB to 51 MiB. The kernel OOM killer fired (70 kernel lines); docker oom events for: 2prwvjwctxduwldfkdrf6ciz-20261206T151625. The neighbour app billing-api failed 33 of 70 health probes. Mitigation: the deploy was rolled back to the previous worker settings."
+ },
+ "host": {
+  "name": "nmm-coolify",
+  "os": "Ubuntu 24.04.5 LTS",
+  "mem_total_bytes": 4105359360,
+  "swap_total_bytes": 0,
+  "cpus": 4,
+  "disk_total_bytes": 42949672960,
+  "public_ips": [],
+  "private_ips": [
+   "10.0.2.15"
+  ],
+  "daemon": {
+   "version": "29.10.1",
+   "log_driver": "json-file",
+   "log_max_size_bytes": 10485760,
+   "log_max_file": 3,
+   "live_restore": false,
+   "swarm_role": ""
+  },
+  "platform": {
+   "name": "coolify",
+   "version": "4.7.10"
+  }
+ },
+ "creates": [
+  {
+   "at": "2026-12-06T16:30:38.590Z",
+   "container": {
+    "name": "bse9xogegtwhj6biblp3y1tu-20261206T163031",
+    "app": "report-worker",
+    "service": "bse9xogegtwhj6biblp3y1tu-20261206T163031",
+    "platform": false,
+    "image": "bse9xogegtwhj6biblp3y1tu",
+    "image_tag": "latest",
+    "labels": {
+     "coolify.applicationUuid": "bse9xogegtwhj6biblp3y1tu",
+     "coolify.environmentName": "production",
+     "coolify.managed": "true",
+     "coolify.name": "bse9xogegtwhj6biblp3y1tu",
+     "coolify.projectName": "nmm-shop",
+     "coolify.pullRequestId": "0",
+     "coolify.resourceName": "report-worker",
+     "coolify.serviceName": "report-worker",
+     "coolify.type": "application",
+     "coolify.version": "4.7.10"
+    },
+    "env_names": [
+     "APP_NAME",
+     "COOLIFY_APP_NAME",
+     "COOLIFY_BRANCH",
+     "COOLIFY_CONTAINER_NAME",
+     "COOLIFY_ENVIRONMENT_NAME",
+     "COOLIFY_FQDN",
+     "COOLIFY_PROJECT_NAME",
+     "COOLIFY_RESOURCE_UUID",
+     "COOLIFY_SERVER_IP",
+     "COOLIFY_URL",
+     "GPG_KEY",
+     "HOST",
+     "LANG",
+     "PATH",
+     "PORT",
+     "PYTHON_SHA256",
+     "PYTHON_VERSION",
+     "SOURCE_COMMIT",
+     "WORKERS",
+     "WORKER_MB"
+    ],
+    "cmd": [
+     "python",
+     "-u",
+     "/srv/server.py"
+    ],
+    "entrypoint": [],
+    "user": "",
+    "memory_bytes": 0,
+    "memory_reservation_bytes": 0,
+    "nano_cpus": 0,
+    "pids_limit": 0,
+    "privileged": false,
+    "cap_add": [],
+    "network_mode": "coolify",
+    "pid_mode": "",
+    "networks": [
+     "coolify"
+    ],
+    "mounts": [],
+    "ports": [],
+    "log": {
+     "driver": "json-file",
+     "max_size_bytes": 10485760,
+     "max_file": 3,
+     "effective_max_size_bytes": 10485760
+    },
+    "healthcheck": {
+     "defined": false,
+     "test": [],
+     "interval_seconds": 0,
+     "timeout_seconds": 0,
+     "retries": 0,
+     "start_period_seconds": 0
+    },
+    "restart_policy": "unless-stopped",
+    "routes": []
+   },
+   "deploy": {
+    "id": "14m47oqwramutdxnx8fwu46y",
+    "at": "2026-12-06T16:30:30.355Z",
+    "path": "mcp",
+    "trigger": "redeploy",
+    "known_hosts": [],
+    "recreates_verified": false
+   },
+   "app": {
+    "peak_rss_bytes_7d": 0,
+    "restarts_24h": 0,
+    "deploys_7d": 1
+   },
+   "facts": {
+    "dns": [],
+    "http01_reachable": true
+   }
+  }
+ ],
+ "docker_events": [
+  {
+   "t": "2026-12-06T16:30:34.358Z",
+   "action": "create",
+   "container": "14m47oqwramutdxnx8fwu46y",
+   "attrs": {
+    "image": "docker.io/coollabsio/coolify-helper:1.0.19"
+   }
+  },
+  {
+   "t": "2026-12-06T16:30:34.606Z",
+   "action": "start",
+   "container": "14m47oqwramutdxnx8fwu46y",
+   "attrs": {
+    "image": "docker.io/coollabsio/coolify-helper:1.0.19"
+   }
+  },
+  {
+   "t": "2026-12-06T16:30:38.674Z",
+   "action": "create",
+   "container": "bse9xogegtwhj6biblp3y1tu-20261206T163031",
+   "attrs": {
+    "image": "bse9xogegtwhj6biblp3y1tu:latest"
+   }
+  },
+  {
+   "t": "2026-12-06T16:30:38.904Z",
+   "action": "start",
+   "container": "bse9xogegtwhj6biblp3y1tu-20261206T163031",
+   "attrs": {
+    "image": "bse9xogegtwhj6biblp3y1tu:latest"
+   }
+  },
+  {
+   "t": "2026-12-06T16:30:41.971Z",
+   "action": "oom",
+   "container": "2prwvjwctxduwldfkdrf6ciz-20261206T151625",
+   "attrs": {
+    "image": "2prwvjwctxduwldfkdrf6ciz:latest"
+   }
+  },
+  {
+   "t": "2026-12-06T16:30:42.191Z",
+   "action": "die",
+   "container": "2prwvjwctxduwldfkdrf6ciz-20261206T151625",
+   "attrs": {
+    "exitCode": "137",
+    "image": "2prwvjwctxduwldfkdrf6ciz:latest"
+   }
+  },
+  {
+   "t": "2026-12-06T16:30:42.514Z",
+   "action": "start",
+   "container": "2prwvjwctxduwldfkdrf6ciz-20261206T151625",
+   "attrs": {
+    "image": "2prwvjwctxduwldfkdrf6ciz:latest"
+   }
+  },
+  {
+   "t": "2026-12-06T16:30:43.092Z",
+   "action": "oom",
+   "container": "2prwvjwctxduwldfkdrf6ciz-20261206T151625",
+   "attrs": {
+    "image": "2prwvjwctxduwldfkdrf6ciz:latest"
+   }
+  },
+  {
+   "t": "2026-12-06T16:30:43.382Z",
+   "action": "die",
+   "container": "2prwvjwctxduwldfkdrf6ciz-20261206T151625",
+   "attrs": {
+    "exitCode": "137",
+    "image": "2prwvjwctxduwldfkdrf6ciz:latest"
+   }
+  },
+  {
+   "t": "2026-12-06T16:30:43.681Z",
+   "action": "start",
+   "container": "2prwvjwctxduwldfkdrf6ciz-20261206T151625",
+   "attrs": {
+    "image": "2prwvjwctxduwldfkdrf6ciz:latest"
+   }
+  },
+  {
+   "t": "2026-12-06T16:30:44.303Z",
+   "action": "oom",
+   "container": "2prwvjwctxduwldfkdrf6ciz-20261206T151625",
+   "attrs": {
+    "image": "2prwvjwctxduwldfkdrf6ciz:latest"
+   }
+  },
+  {
+   "t": "2026-12-06T16:30:44.643Z",
+   "action": "die",
+   "container": "2prwvjwctxduwldfkdrf6ciz-20261206T151625",
+   "attrs": {
+    "exitCode": "137",
+    "image": "2prwvjwctxduwldfkdrf6ciz:latest"
+   }
+  },
+  {
+   "t": "2026-12-06T16:30:44.871Z",
+   "action": "kill",
+   "container": "bse9xogegtwhj6biblp3y1tu-20261206T163005",
+   "attrs": {
+    "image": "bse9xogegtwhj6biblp3y1tu:latest",
+    "signal": "15"
+   }
+  },
+  {
+   "t": "2026-12-06T16:30:45.131Z",
+   "action": "start",
+   "container": "2prwvjwctxduwldfkdrf6ciz-20261206T151625",
+   "attrs": {
+    "image": "2prwvjwctxduwldfkdrf6ciz:latest"
+   }
+  },
+  {
+   "t": "2026-12-06T16:30:45.657Z",
+   "action": "oom",
+   "container": "2prwvjwctxduwldfkdrf6ciz-20261206T151625",
+   "attrs": {
+    "image": "2prwvjwctxduwldfkdrf6ciz:latest"
+   }
+  },
+  {
+   "t": "2026-12-06T16:30:45.924Z",
+   "action": "die",
+   "container": "2prwvjwctxduwldfkdrf6ciz-20261206T151625",
+   "attrs": {
+    "exitCode": "137",
+    "image": "2prwvjwctxduwldfkdrf6ciz:latest"
+   }
+  },
+  {
+   "t": "2026-12-06T16:30:46.825Z",
+   "action": "start",
+   "container": "2prwvjwctxduwldfkdrf6ciz-20261206T151625",
+   "attrs": {
+    "image": "2prwvjwctxduwldfkdrf6ciz:latest"
+   }
+  },
+  {
+   "t": "2026-12-06T16:30:47.403Z",
+   "action": "oom",
+   "container": "2prwvjwctxduwldfkdrf6ciz-20261206T151625",
+   "attrs": {
+    "image": "2prwvjwctxduwldfkdrf6ciz:latest"
+   }
+  },
+  {
+   "t": "2026-12-06T16:30:47.697Z",
+   "action": "die",
+   "container": "2prwvjwctxduwldfkdrf6ciz-20261206T151625",
+   "attrs": {
+    "exitCode": "137",
+    "image": "2prwvjwctxduwldfkdrf6ciz:latest"
+   }
+  },
+  {
+   "t": "2026-12-06T16:30:49.461Z",
+   "action": "start",
+   "container": "2prwvjwctxduwldfkdrf6ciz-20261206T151625",
+   "attrs": {
+    "image": "2prwvjwctxduwldfkdrf6ciz:latest"
+   }
+  },
+  {
+   "t": "2026-12-06T16:30:49.982Z",
+   "action": "oom",
+   "container": "2prwvjwctxduwldfkdrf6ciz-20261206T151625",
+   "attrs": {
+    "image": "2prwvjwctxduwldfkdrf6ciz:latest"
+   }
+  },
+  {
+   "t": "2026-12-06T16:30:50.263Z",
+   "action": "die",
+   "container": "2prwvjwctxduwldfkdrf6ciz-20261206T151625",
+   "attrs": {
+    "exitCode": "137",
+    "image": "2prwvjwctxduwldfkdrf6ciz:latest"
+   }
+  },
+  {
+   "t": "2026-12-06T16:30:53.612Z",
+   "action": "start",
+   "container": "2prwvjwctxduwldfkdrf6ciz-20261206T151625",
+   "attrs": {
+    "image": "2prwvjwctxduwldfkdrf6ciz:latest"
+   }
+  },
+  {
+   "t": "2026-12-06T16:30:54.017Z",
+   "action": "oom",
+   "container": "2prwvjwctxduwldfkdrf6ciz-20261206T151625",
+   "attrs": {
+    "image": "2prwvjwctxduwldfkdrf6ciz:latest"
+   }
+  },
+  {
+   "t": "2026-12-06T16:30:54.297Z",
+   "action": "die",
+   "container": "2prwvjwctxduwldfkdrf6ciz-20261206T151625",
+   "attrs": {
+    "exitCode": "137",
+    "image": "2prwvjwctxduwldfkdrf6ciz:latest"
+   }
+  },
+  {
+   "t": "2026-12-06T16:31:00.833Z",
+   "action": "start",
+   "container": "2prwvjwctxduwldfkdrf6ciz-20261206T151625",
+   "attrs": {
+    "image": "2prwvjwctxduwldfkdrf6ciz:latest"
+   }
+  },
+  {
+   "t": "2026-12-06T16:31:01.197Z",
+   "action": "oom",
+   "container": "2prwvjwctxduwldfkdrf6ciz-20261206T151625",
+   "attrs": {
+    "image": "2prwvjwctxduwldfkdrf6ciz:latest"
+   }
+  },
+  {
+   "t": "2026-12-06T16:31:01.450Z",
+   "action": "die",
+   "container": "2prwvjwctxduwldfkdrf6ciz-20261206T151625",
+   "attrs": {
+    "exitCode": "137",
+    "image": "2prwvjwctxduwldfkdrf6ciz:latest"
+   }
+  },
+  {
+   "t": "2026-12-06T16:31:04.056Z",
+   "action": "kill",
+   "container": "bse9xogegtwhj6biblp3y1tu-20261206T163031",
+   "attrs": {
+    "image": "bse9xogegtwhj6biblp3y1tu:latest",
+    "signal": "9"
+   }
+  },
+  {
+   "t": "2026-12-06T16:31:04.379Z",
+   "action": "die",
+   "container": "bse9xogegtwhj6biblp3y1tu-20261206T163031",
+   "attrs": {
+    "exitCode": "137",
+    "image": "bse9xogegtwhj6biblp3y1tu:latest"
+   }
+  },
+  {
+   "t": "2026-12-06T16:31:14.404Z",
+   "action": "start",
+   "container": "2prwvjwctxduwldfkdrf6ciz-20261206T151625",
+   "attrs": {
+    "image": "2prwvjwctxduwldfkdrf6ciz:latest"
+   }
+  },
+  {
+   "t": "2026-12-06T16:31:14.917Z",
+   "action": "kill",
+   "container": "bse9xogegtwhj6biblp3y1tu-20261206T163005",
+   "attrs": {
+    "image": "bse9xogegtwhj6biblp3y1tu:latest",
+    "signal": "9"
+   }
+  },
+  {
+   "t": "2026-12-06T16:31:15.109Z",
+   "action": "stop",
+   "container": "bse9xogegtwhj6biblp3y1tu-20261206T163005",
+   "attrs": {
+    "image": "bse9xogegtwhj6biblp3y1tu:latest"
+   }
+  },
+  {
+   "t": "2026-12-06T16:31:15.125Z",
+   "action": "die",
+   "container": "bse9xogegtwhj6biblp3y1tu-20261206T163005",
+   "attrs": {
+    "exitCode": "137",
+    "image": "bse9xogegtwhj6biblp3y1tu:latest"
+   }
+  },
+  {
+   "t": "2026-12-06T16:31:15.404Z",
+   "action": "destroy",
+   "container": "bse9xogegtwhj6biblp3y1tu-20261206T163005",
+   "attrs": {
+    "image": "bse9xogegtwhj6biblp3y1tu:latest"
+   }
+  },
+  {
+   "t": "2026-12-06T16:31:15.915Z",
+   "action": "kill",
+   "container": "14m47oqwramutdxnx8fwu46y",
+   "attrs": {
+    "image": "docker.io/coollabsio/coolify-helper:1.0.19",
+    "signal": "15"
+   }
+  },
+  {
+   "t": "2026-12-06T16:31:16.098Z",
+   "action": "stop",
+   "container": "14m47oqwramutdxnx8fwu46y",
+   "attrs": {
+    "image": "docker.io/coollabsio/coolify-helper:1.0.19"
+   }
+  },
+  {
+   "t": "2026-12-06T16:31:16.113Z",
+   "action": "die",
+   "container": "14m47oqwramutdxnx8fwu46y",
+   "attrs": {
+    "exitCode": "143",
+    "image": "docker.io/coollabsio/coolify-helper:1.0.19"
+   }
+  },
+  {
+   "t": "2026-12-06T16:31:16.178Z",
+   "action": "destroy",
+   "container": "14m47oqwramutdxnx8fwu46y",
+   "attrs": {
+    "image": "docker.io/coollabsio/coolify-helper:1.0.19"
+   }
+  }
+ ],
+ "samples": [
+  {
+   "t": "2026-12-06T16:30:27.904Z",
+   "host": {
+    "mem_available_bytes": 2372390912,
+    "mem_available_pct": 57.79,
+    "swap_used_bytes": 0,
+    "disk_used_pct": 30.0,
+    "disk_free_bytes": 30064771072,
+    "load1": 0.6,
+    "cpu_pct": 0.0,
+    "dockerd_rss_bytes": 0
+   },
+   "docker": {
+    "images_bytes": 0,
+    "build_cache_bytes": 0,
+    "volumes_bytes": 0,
+    "containers_log_bytes": 0
+   },
+   "containers": [
+    {
+     "name": "bse9xogegtwhj6biblp3y1tu-20261206T163005",
+     "app": "report-worker",
+     "platform": false,
+     "status": "running",
+     "health": "none",
+     "rss_bytes": 85712896,
+     "memory_limit_bytes": 0,
+     "cpu_pct": 0.0,
+     "log_bytes": 0,
+     "restarts_1h": 0,
+     "exit_code": 0,
+     "oom_killed": false,
+     "minutes_since_deploy": 0
+    },
+    {
+     "name": "2prwvjwctxduwldfkdrf6ciz-20261206T151625",
+     "app": "billing-api",
+     "platform": false,
+     "status": "running",
+     "health": "none",
+     "rss_bytes": 490921984,
+     "memory_limit_bytes": 0,
+     "cpu_pct": 0.0,
+     "log_bytes": 0,
+     "restarts_1h": 32,
+     "exit_code": 0,
+     "oom_killed": false,
+     "minutes_since_deploy": 0
+    }
+   ],
+   "signals": [],
+   "probes": {
+    "tls": [],
+    "routes": [
+     {
+      "host": "billing-api",
+      "status": 200,
+      "latency_ms": 38
+     }
+    ],
+    "proxy": {
+     "file_routers": 0,
+     "config_errors": 0
+    }
+   }
+  },
+  {
+   "t": "2026-12-06T16:30:30.903Z",
+   "host": {
+    "mem_available_bytes": 2346721280,
+    "mem_available_pct": 57.16,
+    "swap_used_bytes": 0,
+    "disk_used_pct": 30.0,
+    "disk_free_bytes": 30064771072,
+    "load1": 0.79,
+    "cpu_pct": 0.0,
+    "dockerd_rss_bytes": 0
+   },
+   "docker": {
+    "images_bytes": 0,
+    "build_cache_bytes": 0,
+    "volumes_bytes": 0,
+    "containers_log_bytes": 0
+   },
+   "containers": [
+    {
+     "name": "bse9xogegtwhj6biblp3y1tu-20261206T163005",
+     "app": "report-worker",
+     "platform": false,
+     "status": "running",
+     "health": "none",
+     "rss_bytes": 85712896,
+     "memory_limit_bytes": 0,
+     "cpu_pct": 0.0,
+     "log_bytes": 0,
+     "restarts_1h": 0,
+     "exit_code": 0,
+     "oom_killed": false,
+     "minutes_since_deploy": 0
+    },
+    {
+     "name": "2prwvjwctxduwldfkdrf6ciz-20261206T151625",
+     "app": "billing-api",
+     "platform": false,
+     "status": "running",
+     "health": "none",
+     "rss_bytes": 490921984,
+     "memory_limit_bytes": 0,
+     "cpu_pct": 0.0,
+     "log_bytes": 0,
+     "restarts_1h": 32,
+     "exit_code": 0,
+     "oom_killed": false,
+     "minutes_since_deploy": 0
+    }
+   ],
+   "signals": [],
+   "probes": {
+    "tls": [],
+    "routes": [
+     {
+      "host": "billing-api",
+      "status": 200,
+      "latency_ms": 2
+     }
+    ],
+    "proxy": {
+     "file_routers": 0,
+     "config_errors": 0
+    }
+   }
+  },
+  {
+   "t": "2026-12-06T16:30:33.840Z",
+   "host": {
+    "mem_available_bytes": 2316312576,
+    "mem_available_pct": 56.42,
+    "swap_used_bytes": 0,
+    "disk_used_pct": 30.0,
+    "disk_free_bytes": 30064771072,
+    "load1": 0.79,
+    "cpu_pct": 0.0,
+    "dockerd_rss_bytes": 0
+   },
+   "docker": {
+    "images_bytes": 0,
+    "build_cache_bytes": 0,
+    "volumes_bytes": 0,
+    "containers_log_bytes": 0
+   },
+   "containers": [
+    {
+     "name": "bse9xogegtwhj6biblp3y1tu-20261206T163005",
+     "app": "report-worker",
+     "platform": false,
+     "status": "running",
+     "health": "none",
+     "rss_bytes": 85712896,
+     "memory_limit_bytes": 0,
+     "cpu_pct": 0.0,
+     "log_bytes": 0,
+     "restarts_1h": 0,
+     "exit_code": 0,
+     "oom_killed": false,
+     "minutes_since_deploy": 0
+    },
+    {
+     "name": "2prwvjwctxduwldfkdrf6ciz-20261206T151625",
+     "app": "billing-api",
+     "platform": false,
+     "status": "running",
+     "health": "none",
+     "rss_bytes": 490921984,
+     "memory_limit_bytes": 0,
+     "cpu_pct": 0.0,
+     "log_bytes": 0,
+     "restarts_1h": 32,
+     "exit_code": 0,
+     "oom_killed": false,
+     "minutes_since_deploy": 0
+    }
+   ],
+   "signals": [],
+   "probes": {
+    "tls": [],
+    "routes": [
+     {
+      "host": "billing-api",
+      "status": 200,
+      "latency_ms": 1
+     }
+    ],
+    "proxy": {
+     "file_routers": 0,
+     "config_errors": 0
+    }
+   }
+  },
+  {
+   "t": "2026-12-06T16:30:36.837Z",
+   "host": {
+    "mem_available_bytes": 2294394880,
+    "mem_available_pct": 55.89,
+    "swap_used_bytes": 0,
+    "disk_used_pct": 30.0,
+    "disk_free_bytes": 30064771072,
+    "load1": 1.45,
+    "cpu_pct": 0.0,
+    "dockerd_rss_bytes": 0
+   },
+   "docker": {
+    "images_bytes": 0,
+    "build_cache_bytes": 0,
+    "volumes_bytes": 0,
+    "containers_log_bytes": 0
+   },
+   "containers": [
+    {
+     "name": "bse9xogegtwhj6biblp3y1tu-20261206T163005",
+     "app": "report-worker",
+     "platform": false,
+     "status": "running",
+     "health": "none",
+     "rss_bytes": 85712896,
+     "memory_limit_bytes": 0,
+     "cpu_pct": 0.0,
+     "log_bytes": 0,
+     "restarts_1h": 0,
+     "exit_code": 0,
+     "oom_killed": false,
+     "minutes_since_deploy": 0
+    },
+    {
+     "name": "2prwvjwctxduwldfkdrf6ciz-20261206T151625",
+     "app": "billing-api",
+     "platform": false,
+     "status": "running",
+     "health": "none",
+     "rss_bytes": 490921984,
+     "memory_limit_bytes": 0,
+     "cpu_pct": 0.0,
+     "log_bytes": 0,
+     "restarts_1h": 32,
+     "exit_code": 0,
+     "oom_killed": false,
+     "minutes_since_deploy": 0
+    }
+   ],
+   "signals": [],
+   "probes": {
+    "tls": [],
+    "routes": [
+     {
+      "host": "billing-api",
+      "status": 200,
+      "latency_ms": 2
+     }
+    ],
+    "proxy": {
+     "file_routers": 0,
+     "config_errors": 0
+    }
+   }
+  },
+  {
+   "t": "2026-12-06T16:30:39.847Z",
+   "host": {
+    "mem_available_bytes": 1768103936,
+    "mem_available_pct": 43.07,
+    "swap_used_bytes": 0,
+    "disk_used_pct": 30.0,
+    "disk_free_bytes": 30064771072,
+    "load1": 1.33,
+    "cpu_pct": 0.0,
+    "dockerd_rss_bytes": 0
+   },
+   "docker": {
+    "images_bytes": 0,
+    "build_cache_bytes": 0,
+    "volumes_bytes": 0,
+    "containers_log_bytes": 0
+   },
+   "containers": [
+    {
+     "name": "bse9xogegtwhj6biblp3y1tu-20261206T163031",
+     "app": "report-worker",
+     "platform": false,
+     "status": "running",
+     "health": "none",
+     "rss_bytes": 543989760,
+     "memory_limit_bytes": 0,
+     "cpu_pct": 0.0,
+     "log_bytes": 0,
+     "restarts_1h": 0,
+     "exit_code": 0,
+     "oom_killed": false,
+     "minutes_since_deploy": 0
+    },
+    {
+     "name": "bse9xogegtwhj6biblp3y1tu-20261206T163005",
+     "app": "report-worker",
+     "platform": false,
+     "status": "running",
+     "health": "none",
+     "rss_bytes": 85712896,
+     "memory_limit_bytes": 0,
+     "cpu_pct": 0.0,
+     "log_bytes": 0,
+     "restarts_1h": 0,
+     "exit_code": 0,
+     "oom_killed": false,
+     "minutes_since_deploy": 0
+    },
+    {
+     "name": "2prwvjwctxduwldfkdrf6ciz-20261206T151625",
+     "app": "billing-api",
+     "platform": false,
+     "status": "running",
+     "health": "none",
+     "rss_bytes": 490926080,
+     "memory_limit_bytes": 0,
+     "cpu_pct": 0.0,
+     "log_bytes": 0,
+     "restarts_1h": 32,
+     "exit_code": 0,
+     "oom_killed": false,
+     "minutes_since_deploy": 0
+    }
+   ],
+   "signals": [],
+   "probes": {
+    "tls": [],
+    "routes": [
+     {
+      "host": "billing-api",
+      "status": 200,
+      "latency_ms": 1
+     }
+    ],
+    "proxy": {
+     "file_routers": 0,
+     "config_errors": 0
+    }
+   }
+  },
+  {
+   "t": "2026-12-06T16:30:43.420Z",
+   "host": {
+    "mem_available_bytes": 295714816,
+    "mem_available_pct": 7.2,
+    "swap_used_bytes": 0,
+    "disk_used_pct": 30.0,
+    "disk_free_bytes": 30064771072,
+    "load1": 1.33,
+    "cpu_pct": 0.0,
+    "dockerd_rss_bytes": 0
+   },
+   "docker": {
+    "images_bytes": 0,
+    "build_cache_bytes": 0,
+    "volumes_bytes": 0,
+    "containers_log_bytes": 0
+   },
+   "containers": [
+    {
+     "name": "bse9xogegtwhj6biblp3y1tu-20261206T163031",
+     "app": "report-worker",
+     "platform": false,
+     "status": "running",
+     "health": "none",
+     "rss_bytes": 2559168512,
+     "memory_limit_bytes": 0,
+     "cpu_pct": 0.0,
+     "log_bytes": 0,
+     "restarts_1h": 0,
+     "exit_code": 0,
+     "oom_killed": false,
+     "minutes_since_deploy": 0
+    },
+    {
+     "name": "bse9xogegtwhj6biblp3y1tu-20261206T163005",
+     "app": "report-worker",
+     "platform": false,
+     "status": "running",
+     "health": "none",
+     "rss_bytes": 83140608,
+     "memory_limit_bytes": 0,
+     "cpu_pct": 0.0,
+     "log_bytes": 0,
+     "restarts_1h": 0,
+     "exit_code": 0,
+     "oom_killed": false,
+     "minutes_since_deploy": 0
+    },
+    {
+     "name": "2prwvjwctxduwldfkdrf6ciz-20261206T151625",
+     "app": "billing-api",
+     "platform": false,
+     "status": "restarting",
+     "health": "none",
+     "rss_bytes": 0,
+     "memory_limit_bytes": 0,
+     "cpu_pct": 0.0,
+     "log_bytes": 0,
+     "restarts_1h": 34,
+     "exit_code": 137,
+     "oom_killed": true,
+     "minutes_since_deploy": 0
+    }
+   ],
+   "signals": [
+    {
+     "name": "oom_kill",
+     "container": "2prwvjwctxduwldfkdrf6ciz-20261206T151625",
+     "count": 1
+    },
+    {
+     "name": "container_die_nonzero",
+     "container": "2prwvjwctxduwldfkdrf6ciz-20261206T151625",
+     "count": 1
+    }
+   ],
+   "probes": {
+    "tls": [],
+    "routes": [
+     {
+      "host": "billing-api",
+      "status": 0,
+      "latency_ms": 0
+     }
+    ],
+    "proxy": {
+     "file_routers": 0,
+     "config_errors": 0
+    }
+   }
+  },
+  {
+   "t": "2026-12-06T16:30:46.086Z",
+   "host": {
+    "mem_available_bytes": 277004288,
+    "mem_available_pct": 6.75,
+    "swap_used_bytes": 0,
+    "disk_used_pct": 30.0,
+    "disk_free_bytes": 30064771072,
+    "load1": 1.79,
+    "cpu_pct": 0.0,
+    "dockerd_rss_bytes": 0
+   },
+   "docker": {
+    "images_bytes": 0,
+    "build_cache_bytes": 0,
+    "volumes_bytes": 0,
+    "containers_log_bytes": 0
+   },
+   "containers": [
+    {
+     "name": "bse9xogegtwhj6biblp3y1tu-20261206T163031",
+     "app": "report-worker",
+     "platform": false,
+     "status": "running",
+     "health": "none",
+     "rss_bytes": 2559168512,
+     "memory_limit_bytes": 0,
+     "cpu_pct": 0.0,
+     "log_bytes": 0,
+     "restarts_1h": 0,
+     "exit_code": 0,
+     "oom_killed": false,
+     "minutes_since_deploy": 0
+    },
+    {
+     "name": "bse9xogegtwhj6biblp3y1tu-20261206T163005",
+     "app": "report-worker",
+     "platform": false,
+     "status": "running",
+     "health": "none",
+     "rss_bytes": 83140608,
+     "memory_limit_bytes": 0,
+     "cpu_pct": 0.0,
+     "log_bytes": 0,
+     "restarts_1h": 0,
+     "exit_code": 0,
+     "oom_killed": false,
+     "minutes_since_deploy": 0
+    },
+    {
+     "name": "2prwvjwctxduwldfkdrf6ciz-20261206T151625",
+     "app": "billing-api",
+     "platform": false,
+     "status": "restarting",
+     "health": "none",
+     "rss_bytes": 0,
+     "memory_limit_bytes": 0,
+     "cpu_pct": 0.0,
+     "log_bytes": 0,
+     "restarts_1h": 36,
+     "exit_code": 137,
+     "oom_killed": true,
+     "minutes_since_deploy": 0
+    }
+   ],
+   "signals": [
+    {
+     "name": "oom_kill",
+     "container": "2prwvjwctxduwldfkdrf6ciz-20261206T151625",
+     "count": 1
+    },
+    {
+     "name": "container_die_nonzero",
+     "container": "2prwvjwctxduwldfkdrf6ciz-20261206T151625",
+     "count": 1
+    }
+   ],
+   "probes": {
+    "tls": [],
+    "routes": [
+     {
+      "host": "billing-api",
+      "status": 0,
+      "latency_ms": 0
+     }
+    ],
+    "proxy": {
+     "file_routers": 0,
+     "config_errors": 0
+    }
+   }
+  },
+  {
+   "t": "2026-12-06T16:30:48.962Z",
+   "host": {
+    "mem_available_bytes": 280195072,
+    "mem_available_pct": 6.83,
+    "swap_used_bytes": 0,
+    "disk_used_pct": 30.0,
+    "disk_free_bytes": 30064771072,
+    "load1": 1.79,
+    "cpu_pct": 0.0,
+    "dockerd_rss_bytes": 0
+   },
+   "docker": {
+    "images_bytes": 0,
+    "build_cache_bytes": 0,
+    "volumes_bytes": 0,
+    "containers_log_bytes": 0
+   },
+   "containers": [
+    {
+     "name": "bse9xogegtwhj6biblp3y1tu-20261206T163031",
+     "app": "report-worker",
+     "platform": false,
+     "status": "running",
+     "health": "none",
+     "rss_bytes": 2559168512,
+     "memory_limit_bytes": 0,
+     "cpu_pct": 0.0,
+     "log_bytes": 0,
+     "restarts_1h": 0,
+     "exit_code": 0,
+     "oom_killed": false,
+     "minutes_since_deploy": 0
+    },
+    {
+     "name": "bse9xogegtwhj6biblp3y1tu-20261206T163005",
+     "app": "report-worker",
+     "platform": false,
+     "status": "running",
+     "health": "none",
+     "rss_bytes": 83230720,
+     "memory_limit_bytes": 0,
+     "cpu_pct": 0.0,
+     "log_bytes": 0,
+     "restarts_1h": 0,
+     "exit_code": 0,
+     "oom_killed": false,
+     "minutes_since_deploy": 0
+    },
+    {
+     "name": "2prwvjwctxduwldfkdrf6ciz-20261206T151625",
+     "app": "billing-api",
+     "platform": false,
+     "status": "restarting",
+     "health": "none",
+     "rss_bytes": 0,
+     "memory_limit_bytes": 0,
+     "cpu_pct": 0.0,
+     "log_bytes": 0,
+     "restarts_1h": 37,
+     "exit_code": 137,
+     "oom_killed": true,
+     "minutes_since_deploy": 0
+    }
+   ],
+   "signals": [],
+   "probes": {
+    "tls": [],
+    "routes": [
+     {
+      "host": "billing-api",
+      "status": 0,
+      "latency_ms": 0
+     }
+    ],
+    "proxy": {
+     "file_routers": 0,
+     "config_errors": 0
+    }
+   }
+  },
+  {
+   "t": "2026-12-06T16:30:51.970Z",
+   "host": {
+    "mem_available_bytes": 260100096,
+    "mem_available_pct": 6.34,
+    "swap_used_bytes": 0,
+    "disk_used_pct": 30.0,
+    "disk_free_bytes": 30064771072,
+    "load1": 2.13,
+    "cpu_pct": 0.0,
+    "dockerd_rss_bytes": 0
+   },
+   "docker": {
+    "images_bytes": 0,
+    "build_cache_bytes": 0,
+    "volumes_bytes": 0,
+    "containers_log_bytes": 0
+   },
+   "containers": [
+    {
+     "name": "bse9xogegtwhj6biblp3y1tu-20261206T163031",
+     "app": "report-worker",
+     "platform": false,
+     "status": "running",
+     "health": "none",
+     "rss_bytes": 2561490944,
+     "memory_limit_bytes": 0,
+     "cpu_pct": 0.0,
+     "log_bytes": 0,
+     "restarts_1h": 0,
+     "exit_code": 0,
+     "oom_killed": false,
+     "minutes_since_deploy": 0
+    },
+    {
+     "name": "bse9xogegtwhj6biblp3y1tu-20261206T163005",
+     "app": "report-worker",
+     "platform": false,
+     "status": "running",
+     "health": "none",
+     "rss_bytes": 81080320,
+     "memory_limit_bytes": 0,
+     "cpu_pct": 0.0,
+     "log_bytes": 0,
+     "restarts_1h": 0,
+     "exit_code": 0,
+     "oom_killed": false,
+     "minutes_since_deploy": 0
+    },
+    {
+     "name": "2prwvjwctxduwldfkdrf6ciz-20261206T151625",
+     "app": "billing-api",
+     "platform": false,
+     "status": "restarting",
+     "health": "none",
+     "rss_bytes": 0,
+     "memory_limit_bytes": 0,
+     "cpu_pct": 0.0,
+     "log_bytes": 0,
+     "restarts_1h": 38,
+     "exit_code": 137,
+     "oom_killed": true,
+     "minutes_since_deploy": 0
+    }
+   ],
+   "signals": [],
+   "probes": {
+    "tls": [],
+    "routes": [
+     {
+      "host": "billing-api",
+      "status": 0,
+      "latency_ms": 0
+     }
+    ],
+    "proxy": {
+     "file_routers": 0,
+     "config_errors": 0
+    }
+   }
+  },
+  {
+   "t": "2026-12-06T16:30:54.896Z",
+   "host": {
+    "mem_available_bytes": 272117760,
+    "mem_available_pct": 6.63,
+    "swap_used_bytes": 0,
+    "disk_used_pct": 30.0,
+    "disk_free_bytes": 30064771072,
+    "load1": 1.96,
+    "cpu_pct": 0.0,
+    "dockerd_rss_bytes": 0
+   },
+   "docker": {
+    "images_bytes": 0,
+    "build_cache_bytes": 0,
+    "volumes_bytes": 0,
+    "containers_log_bytes": 0
+   },
+   "containers": [
+    {
+     "name": "bse9xogegtwhj6biblp3y1tu-20261206T163031",
+     "app": "report-worker",
+     "platform": false,
+     "status": "running",
+     "health": "none",
+     "rss_bytes": 2561490944,
+     "memory_limit_bytes": 0,
+     "cpu_pct": 0.0,
+     "log_bytes": 0,
+     "restarts_1h": 0,
+     "exit_code": 0,
+     "oom_killed": false,
+     "minutes_since_deploy": 0
+    },
+    {
+     "name": "bse9xogegtwhj6biblp3y1tu-20261206T163005",
+     "app": "report-worker",
+     "platform": false,
+     "status": "running",
+     "health": "none",
+     "rss_bytes": 81080320,
+     "memory_limit_bytes": 0,
+     "cpu_pct": 0.0,
+     "log_bytes": 0,
+     "restarts_1h": 0,
+     "exit_code": 0,
+     "oom_killed": false,
+     "minutes_since_deploy": 0
+    },
+    {
+     "name": "2prwvjwctxduwldfkdrf6ciz-20261206T151625",
+     "app": "billing-api",
+     "platform": false,
+     "status": "restarting",
+     "health": "none",
+     "rss_bytes": 0,
+     "memory_limit_bytes": 0,
+     "cpu_pct": 0.0,
+     "log_bytes": 0,
+     "restarts_1h": 39,
+     "exit_code": 137,
+     "oom_killed": true,
+     "minutes_since_deploy": 0
+    }
+   ],
+   "signals": [],
+   "probes": {
+    "tls": [],
+    "routes": [
+     {
+      "host": "billing-api",
+      "status": 0,
+      "latency_ms": 0
+     }
+    ],
+    "proxy": {
+     "file_routers": 0,
+     "config_errors": 0
+    }
+   }
+  },
+  {
+   "t": "2026-12-06T16:30:58.001Z",
+   "host": {
+    "mem_available_bytes": 260091904,
+    "mem_available_pct": 6.34,
+    "swap_used_bytes": 0,
+    "disk_used_pct": 30.0,
+    "disk_free_bytes": 30064771072,
+    "load1": 1.96,
+    "cpu_pct": 0.0,
+    "dockerd_rss_bytes": 0
+   },
+   "docker": {
+    "images_bytes": 0,
+    "build_cache_bytes": 0,
+    "volumes_bytes": 0,
+    "containers_log_bytes": 0
+   },
+   "containers": [
+    {
+     "name": "bse9xogegtwhj6biblp3y1tu-20261206T163031",
+     "app": "report-worker",
+     "platform": false,
+     "status": "running",
+     "health": "none",
+     "rss_bytes": 2561490944,
+     "memory_limit_bytes": 0,
+     "cpu_pct": 0.0,
+     "log_bytes": 0,
+     "restarts_1h": 0,
+     "exit_code": 0,
+     "oom_killed": false,
+     "minutes_since_deploy": 0
+    },
+    {
+     "name": "bse9xogegtwhj6biblp3y1tu-20261206T163005",
+     "app": "report-worker",
+     "platform": false,
+     "status": "running",
+     "health": "none",
+     "rss_bytes": 81080320,
+     "memory_limit_bytes": 0,
+     "cpu_pct": 0.0,
+     "log_bytes": 0,
+     "restarts_1h": 0,
+     "exit_code": 0,
+     "oom_killed": false,
+     "minutes_since_deploy": 0
+    },
+    {
+     "name": "2prwvjwctxduwldfkdrf6ciz-20261206T151625",
+     "app": "billing-api",
+     "platform": false,
+     "status": "restarting",
+     "health": "none",
+     "rss_bytes": 0,
+     "memory_limit_bytes": 0,
+     "cpu_pct": 0.0,
+     "log_bytes": 0,
+     "restarts_1h": 39,
+     "exit_code": 137,
+     "oom_killed": true,
+     "minutes_since_deploy": 0
+    }
+   ],
+   "signals": [],
+   "probes": {
+    "tls": [],
+    "routes": [
+     {
+      "host": "billing-api",
+      "status": 0,
+      "latency_ms": 0
+     }
+    ],
+    "proxy": {
+     "file_routers": 0,
+     "config_errors": 0
+    }
+   }
+  },
+  {
+   "t": "2026-12-06T16:31:01.001Z",
+   "host": {
+    "mem_available_bytes": 81702912,
+    "mem_available_pct": 1.99,
+    "swap_used_bytes": 0,
+    "disk_used_pct": 30.0,
+    "disk_free_bytes": 30064771072,
+    "load1": 1.8,
+    "cpu_pct": 0.0,
+    "dockerd_rss_bytes": 0
+   },
+   "docker": {
+    "images_bytes": 0,
+    "build_cache_bytes": 0,
+    "volumes_bytes": 0,
+    "containers_log_bytes": 0
+   },
+   "containers": [
+    {
+     "name": "bse9xogegtwhj6biblp3y1tu-20261206T163031",
+     "app": "report-worker",
+     "platform": false,
+     "status": "running",
+     "health": "none",
+     "rss_bytes": 2561183744,
+     "memory_limit_bytes": 0,
+     "cpu_pct": 0.0,
+     "log_bytes": 0,
+     "restarts_1h": 0,
+     "exit_code": 0,
+     "oom_killed": false,
+     "minutes_since_deploy": 0
+    },
+    {
+     "name": "bse9xogegtwhj6biblp3y1tu-20261206T163005",
+     "app": "report-worker",
+     "platform": false,
+     "status": "running",
+     "health": "none",
+     "rss_bytes": 81080320,
+     "memory_limit_bytes": 0,
+     "cpu_pct": 0.0,
+     "log_bytes": 0,
+     "restarts_1h": 0,
+     "exit_code": 0,
+     "oom_killed": false,
+     "minutes_since_deploy": 0
+    },
+    {
+     "name": "2prwvjwctxduwldfkdrf6ciz-20261206T151625",
+     "app": "billing-api",
+     "platform": false,
+     "status": "running",
+     "health": "none",
+     "rss_bytes": 171225088,
+     "memory_limit_bytes": 0,
+     "cpu_pct": 0.0,
+     "log_bytes": 0,
+     "restarts_1h": 39,
+     "exit_code": 0,
+     "oom_killed": false,
+     "minutes_since_deploy": 0
+    }
+   ],
+   "signals": [],
+   "probes": {
+    "tls": [],
+    "routes": [
+     {
+      "host": "billing-api",
+      "status": 0,
+      "latency_ms": 2
+     }
+    ],
+    "proxy": {
+     "file_routers": 0,
+     "config_errors": 0
+    }
+   }
+  },
+  {
+   "t": "2026-12-06T16:31:03.958Z",
+   "host": {
+    "mem_available_bytes": 209059840,
+    "mem_available_pct": 5.09,
+    "swap_used_bytes": 0,
+    "disk_used_pct": 30.0,
+    "disk_free_bytes": 30064771072,
+    "load1": 1.8,
+    "cpu_pct": 0.0,
+    "dockerd_rss_bytes": 0
+   },
+   "docker": {
+    "images_bytes": 0,
+    "build_cache_bytes": 0,
+    "volumes_bytes": 0,
+    "containers_log_bytes": 0
+   },
+   "containers": [
+    {
+     "name": "bse9xogegtwhj6biblp3y1tu-20261206T163031",
+     "app": "report-worker",
+     "platform": false,
+     "status": "running",
+     "health": "none",
+     "rss_bytes": 2559168512,
+     "memory_limit_bytes": 0,
+     "cpu_pct": 0.0,
+     "log_bytes": 0,
+     "restarts_1h": 0,
+     "exit_code": 0,
+     "oom_killed": false,
+     "minutes_since_deploy": 0
+    },
+    {
+     "name": "bse9xogegtwhj6biblp3y1tu-20261206T163005",
+     "app": "report-worker",
+     "platform": false,
+     "status": "running",
+     "health": "none",
+     "rss_bytes": 82599936,
+     "memory_limit_bytes": 0,
+     "cpu_pct": 0.0,
+     "log_bytes": 0,
+     "restarts_1h": 0,
+     "exit_code": 0,
+     "oom_killed": false,
+     "minutes_since_deploy": 0
+    },
+    {
+     "name": "2prwvjwctxduwldfkdrf6ciz-20261206T151625",
+     "app": "billing-api",
+     "platform": false,
+     "status": "restarting",
+     "health": "none",
+     "rss_bytes": 0,
+     "memory_limit_bytes": 0,
+     "cpu_pct": 0.0,
+     "log_bytes": 0,
+     "restarts_1h": 40,
+     "exit_code": 137,
+     "oom_killed": true,
+     "minutes_since_deploy": 0
+    }
+   ],
+   "signals": [],
+   "probes": {
+    "tls": [],
+    "routes": [
+     {
+      "host": "billing-api",
+      "status": 0,
+      "latency_ms": 0
+     }
+    ],
+    "proxy": {
+     "file_routers": 0,
+     "config_errors": 0
+    }
+   }
+  },
+  {
+   "t": "2026-12-06T16:31:07.400Z",
+   "host": {
+    "mem_available_bytes": 2748063744,
+    "mem_available_pct": 66.94,
+    "swap_used_bytes": 0,
+    "disk_used_pct": 30.0,
+    "disk_free_bytes": 30064771072,
+    "load1": 1.65,
+    "cpu_pct": 0.0,
+    "dockerd_rss_bytes": 0
+   },
+   "docker": {
+    "images_bytes": 0,
+    "build_cache_bytes": 0,
+    "volumes_bytes": 0,
+    "containers_log_bytes": 0
+   },
+   "containers": [
+    {
+     "name": "bse9xogegtwhj6biblp3y1tu-20261206T163031",
+     "app": "report-worker",
+     "platform": false,
+     "status": "exited",
+     "health": "none",
+     "rss_bytes": 0,
+     "memory_limit_bytes": 0,
+     "cpu_pct": 0.0,
+     "log_bytes": 0,
+     "restarts_1h": 0,
+     "exit_code": 137,
+     "oom_killed": false,
+     "minutes_since_deploy": 0
+    },
+    {
+     "name": "bse9xogegtwhj6biblp3y1tu-20261206T163005",
+     "app": "report-worker",
+     "platform": false,
+     "status": "running",
+     "health": "none",
+     "rss_bytes": 82599936,
+     "memory_limit_bytes": 0,
+     "cpu_pct": 0.0,
+     "log_bytes": 0,
+     "restarts_1h": 0,
+     "exit_code": 0,
+     "oom_killed": false,
+     "minutes_since_deploy": 0
+    },
+    {
+     "name": "2prwvjwctxduwldfkdrf6ciz-20261206T151625",
+     "app": "billing-api",
+     "platform": false,
+     "status": "restarting",
+     "health": "none",
+     "rss_bytes": 0,
+     "memory_limit_bytes": 0,
+     "cpu_pct": 0.0,
+     "log_bytes": 0,
+     "restarts_1h": 40,
+     "exit_code": 137,
+     "oom_killed": true,
+     "minutes_since_deploy": 0
+    }
+   ],
+   "signals": [],
+   "probes": {
+    "tls": [],
+    "routes": [
+     {
+      "host": "billing-api",
+      "status": 0,
+      "latency_ms": 0
+     }
+    ],
+    "proxy": {
+     "file_routers": 0,
+     "config_errors": 0
+    }
+   }
+  },
+  {
+   "t": "2026-12-06T16:31:09.952Z",
+   "host": {
+    "mem_available_bytes": 2746687488,
+    "mem_available_pct": 66.9,
+    "swap_used_bytes": 0,
+    "disk_used_pct": 30.0,
+    "disk_free_bytes": 30064771072,
+    "load1": 1.52,
+    "cpu_pct": 0.0,
+    "dockerd_rss_bytes": 0
+   },
+   "docker": {
+    "images_bytes": 0,
+    "build_cache_bytes": 0,
+    "volumes_bytes": 0,
+    "containers_log_bytes": 0
+   },
+   "containers": [
+    {
+     "name": "bse9xogegtwhj6biblp3y1tu-20261206T163031",
+     "app": "report-worker",
+     "platform": false,
+     "status": "exited",
+     "health": "none",
+     "rss_bytes": 0,
+     "memory_limit_bytes": 0,
+     "cpu_pct": 0.0,
+     "log_bytes": 0,
+     "restarts_1h": 0,
+     "exit_code": 137,
+     "oom_killed": false,
+     "minutes_since_deploy": 0
+    },
+    {
+     "name": "bse9xogegtwhj6biblp3y1tu-20261206T163005",
+     "app": "report-worker",
+     "platform": false,
+     "status": "running",
+     "health": "none",
+     "rss_bytes": 82599936,
+     "memory_limit_bytes": 0,
+     "cpu_pct": 0.0,
+     "log_bytes": 0,
+     "restarts_1h": 0,
+     "exit_code": 0,
+     "oom_killed": false,
+     "minutes_since_deploy": 0
+    },
+    {
+     "name": "2prwvjwctxduwldfkdrf6ciz-20261206T151625",
+     "app": "billing-api",
+     "platform": false,
+     "status": "restarting",
+     "health": "none",
+     "rss_bytes": 0,
+     "memory_limit_bytes": 0,
+     "cpu_pct": 0.0,
+     "log_bytes": 0,
+     "restarts_1h": 40,
+     "exit_code": 137,
+     "oom_killed": true,
+     "minutes_since_deploy": 0
+    }
+   ],
+   "signals": [],
+   "probes": {
+    "tls": [],
+    "routes": [
+     {
+      "host": "billing-api",
+      "status": 0,
+      "latency_ms": 0
+     }
+    ],
+    "proxy": {
+     "file_routers": 0,
+     "config_errors": 0
+    }
+   }
+  },
+  {
+   "t": "2026-12-06T16:31:13.129Z",
+   "host": {
+    "mem_available_bytes": 2774220800,
+    "mem_available_pct": 67.58,
+    "swap_used_bytes": 0,
+    "disk_used_pct": 30.0,
+    "disk_free_bytes": 30064771072,
+    "load1": 1.52,
+    "cpu_pct": 0.0,
+    "dockerd_rss_bytes": 0
+   },
+   "docker": {
+    "images_bytes": 0,
+    "build_cache_bytes": 0,
+    "volumes_bytes": 0,
+    "containers_log_bytes": 0
+   },
+   "containers": [
+    {
+     "name": "bse9xogegtwhj6biblp3y1tu-20261206T163031",
+     "app": "report-worker",
+     "platform": false,
+     "status": "exited",
+     "health": "none",
+     "rss_bytes": 0,
+     "memory_limit_bytes": 0,
+     "cpu_pct": 0.0,
+     "log_bytes": 0,
+     "restarts_1h": 0,
+     "exit_code": 137,
+     "oom_killed": false,
+     "minutes_since_deploy": 0
+    },
+    {
+     "name": "bse9xogegtwhj6biblp3y1tu-20261206T163005",
+     "app": "report-worker",
+     "platform": false,
+     "status": "running",
+     "health": "none",
+     "rss_bytes": 82599936,
+     "memory_limit_bytes": 0,
+     "cpu_pct": 0.0,
+     "log_bytes": 0,
+     "restarts_1h": 0,
+     "exit_code": 0,
+     "oom_killed": false,
+     "minutes_since_deploy": 0
+    },
+    {
+     "name": "2prwvjwctxduwldfkdrf6ciz-20261206T151625",
+     "app": "billing-api",
+     "platform": false,
+     "status": "restarting",
+     "health": "none",
+     "rss_bytes": 0,
+     "memory_limit_bytes": 0,
+     "cpu_pct": 0.0,
+     "log_bytes": 0,
+     "restarts_1h": 40,
+     "exit_code": 137,
+     "oom_killed": true,
+     "minutes_since_deploy": 0
+    }
+   ],
+   "signals": [],
+   "probes": {
+    "tls": [],
+    "routes": [
+     {
+      "host": "billing-api",
+      "status": 0,
+      "latency_ms": 0
+     }
+    ],
+    "proxy": {
+     "file_routers": 0,
+     "config_errors": 0
+    }
+   }
+  },
+  {
+   "t": "2026-12-06T16:31:16.166Z",
+   "host": {
+    "mem_available_bytes": 2367356928,
+    "mem_available_pct": 57.67,
+    "swap_used_bytes": 0,
+    "disk_used_pct": 30.0,
+    "disk_free_bytes": 30064771072,
+    "load1": 1.88,
+    "cpu_pct": 0.0,
+    "dockerd_rss_bytes": 0
+   },
+   "docker": {
+    "images_bytes": 0,
+    "build_cache_bytes": 0,
+    "volumes_bytes": 0,
+    "containers_log_bytes": 0
+   },
+   "containers": [
+    {
+     "name": "bse9xogegtwhj6biblp3y1tu-20261206T163031",
+     "app": "report-worker",
+     "platform": false,
+     "status": "exited",
+     "health": "none",
+     "rss_bytes": 0,
+     "memory_limit_bytes": 0,
+     "cpu_pct": 0.0,
+     "log_bytes": 0,
+     "restarts_1h": 0,
+     "exit_code": 137,
+     "oom_killed": false,
+     "minutes_since_deploy": 0
+    },
+    {
+     "name": "2prwvjwctxduwldfkdrf6ciz-20261206T151625",
+     "app": "billing-api",
+     "platform": false,
+     "status": "running",
+     "health": "none",
+     "rss_bytes": 491532288,
+     "memory_limit_bytes": 0,
+     "cpu_pct": 0.0,
+     "log_bytes": 0,
+     "restarts_1h": 40,
+     "exit_code": 0,
+     "oom_killed": false,
+     "minutes_since_deploy": 0
+    }
+   ],
+   "signals": [
+    {
+     "name": "container_die_nonzero",
+     "container": "14m47oqwramutdxnx8fwu46y",
+     "count": 1
+    }
+   ],
+   "probes": {
+    "tls": [],
+    "routes": [
+     {
+      "host": "billing-api",
+      "status": 200,
+      "latency_ms": 2
+     }
+    ],
+    "proxy": {
+     "file_routers": 0,
+     "config_errors": 0
+    }
+   }
+  },
+  {
+   "t": "2026-12-06T16:31:18.878Z",
+   "host": {
+    "mem_available_bytes": 2413391872,
+    "mem_available_pct": 58.79,
+    "swap_used_bytes": 0,
+    "disk_used_pct": 30.0,
+    "disk_free_bytes": 30064771072,
+    "load1": 1.88,
+    "cpu_pct": 0.0,
+    "dockerd_rss_bytes": 0
+   },
+   "docker": {
+    "images_bytes": 0,
+    "build_cache_bytes": 0,
+    "volumes_bytes": 0,
+    "containers_log_bytes": 0
+   },
+   "containers": [
+    {
+     "name": "bse9xogegtwhj6biblp3y1tu-20261206T163031",
+     "app": "report-worker",
+     "platform": false,
+     "status": "exited",
+     "health": "none",
+     "rss_bytes": 0,
+     "memory_limit_bytes": 0,
+     "cpu_pct": 0.0,
+     "log_bytes": 0,
+     "restarts_1h": 0,
+     "exit_code": 137,
+     "oom_killed": false,
+     "minutes_since_deploy": 0
+    },
+    {
+     "name": "2prwvjwctxduwldfkdrf6ciz-20261206T151625",
+     "app": "billing-api",
+     "platform": false,
+     "status": "running",
+     "health": "none",
+     "rss_bytes": 491536384,
+     "memory_limit_bytes": 0,
+     "cpu_pct": 0.0,
+     "log_bytes": 0,
+     "restarts_1h": 40,
+     "exit_code": 0,
+     "oom_killed": false,
+     "minutes_since_deploy": 0
+    }
+   ],
+   "signals": [],
+   "probes": {
+    "tls": [],
+    "routes": [
+     {
+      "host": "billing-api",
+      "status": 200,
+      "latency_ms": 2
+     }
+    ],
+    "proxy": {
+     "file_routers": 0,
+     "config_errors": 0
+    }
+   }
+  },
+  {
+   "t": "2026-12-06T16:31:21.894Z",
+   "host": {
+    "mem_available_bytes": 2414002176,
+    "mem_available_pct": 58.8,
+    "swap_used_bytes": 0,
+    "disk_used_pct": 30.0,
+    "disk_free_bytes": 30064771072,
+    "load1": 1.81,
+    "cpu_pct": 0.0,
+    "dockerd_rss_bytes": 0
+   },
+   "docker": {
+    "images_bytes": 0,
+    "build_cache_bytes": 0,
+    "volumes_bytes": 0,
+    "containers_log_bytes": 0
+   },
+   "containers": [
+    {
+     "name": "bse9xogegtwhj6biblp3y1tu-20261206T163031",
+     "app": "report-worker",
+     "platform": false,
+     "status": "exited",
+     "health": "none",
+     "rss_bytes": 0,
+     "memory_limit_bytes": 0,
+     "cpu_pct": 0.0,
+     "log_bytes": 0,
+     "restarts_1h": 0,
+     "exit_code": 137,
+     "oom_killed": false,
+     "minutes_since_deploy": 0
+    },
+    {
+     "name": "2prwvjwctxduwldfkdrf6ciz-20261206T151625",
+     "app": "billing-api",
+     "platform": false,
+     "status": "running",
+     "health": "none",
+     "rss_bytes": 491536384,
+     "memory_limit_bytes": 0,
+     "cpu_pct": 0.0,
+     "log_bytes": 0,
+     "restarts_1h": 40,
+     "exit_code": 0,
+     "oom_killed": false,
+     "minutes_since_deploy": 0
+    }
+   ],
+   "signals": [],
+   "probes": {
+    "tls": [],
+    "routes": [
+     {
+      "host": "billing-api",
+      "status": 200,
+      "latency_ms": 2
+     }
+    ],
+    "proxy": {
+     "file_routers": 0,
+     "config_errors": 0
+    }
+   }
+  },
+  {
+   "t": "2026-12-06T16:31:24.950Z",
+   "host": {
+    "mem_available_bytes": 2443362304,
+    "mem_available_pct": 59.52,
+    "swap_used_bytes": 0,
+    "disk_used_pct": 30.0,
+    "disk_free_bytes": 30064771072,
+    "load1": 1.66,
+    "cpu_pct": 0.0,
+    "dockerd_rss_bytes": 0
+   },
+   "docker": {
+    "images_bytes": 0,
+    "build_cache_bytes": 0,
+    "volumes_bytes": 0,
+    "containers_log_bytes": 0
+   },
+   "containers": [
+    {
+     "name": "bse9xogegtwhj6biblp3y1tu-20261206T163031",
+     "app": "report-worker",
+     "platform": false,
+     "status": "exited",
+     "health": "none",
+     "rss_bytes": 0,
+     "memory_limit_bytes": 0,
+     "cpu_pct": 0.0,
+     "log_bytes": 0,
+     "restarts_1h": 0,
+     "exit_code": 137,
+     "oom_killed": false,
+     "minutes_since_deploy": 0
+    },
+    {
+     "name": "2prwvjwctxduwldfkdrf6ciz-20261206T151625",
+     "app": "billing-api",
+     "platform": false,
+     "status": "running",
+     "health": "none",
+     "rss_bytes": 491536384,
+     "memory_limit_bytes": 0,
+     "cpu_pct": 0.0,
+     "log_bytes": 0,
+     "restarts_1h": 40,
+     "exit_code": 0,
+     "oom_killed": false,
+     "minutes_since_deploy": 0
+    }
+   ],
+   "signals": [],
+   "probes": {
+    "tls": [],
+    "routes": [
+     {
+      "host": "billing-api",
+      "status": 200,
+      "latency_ms": 4
+     }
+    ],
+    "proxy": {
+     "file_routers": 0,
+     "config_errors": 0
+    }
+   }
+  },
+  {
+   "t": "2026-12-06T16:31:27.934Z",
+   "host": {
+    "mem_available_bytes": 2460418048,
+    "mem_available_pct": 59.93,
+    "swap_used_bytes": 0,
+    "disk_used_pct": 30.0,
+    "disk_free_bytes": 30064771072,
+    "load1": 1.66,
+    "cpu_pct": 0.0,
+    "dockerd_rss_bytes": 0
+   },
+   "docker": {
+    "images_bytes": 0,
+    "build_cache_bytes": 0,
+    "volumes_bytes": 0,
+    "containers_log_bytes": 0
+   },
+   "containers": [
+    {
+     "name": "bse9xogegtwhj6biblp3y1tu-20261206T163031",
+     "app": "report-worker",
+     "platform": false,
+     "status": "exited",
+     "health": "none",
+     "rss_bytes": 0,
+     "memory_limit_bytes": 0,
+     "cpu_pct": 0.0,
+     "log_bytes": 0,
+     "restarts_1h": 0,
+     "exit_code": 137,
+     "oom_killed": false,
+     "minutes_since_deploy": 0
+    },
+    {
+     "name": "2prwvjwctxduwldfkdrf6ciz-20261206T151625",
+     "app": "billing-api",
+     "platform": false,
+     "status": "running",
+     "health": "none",
+     "rss_bytes": 491536384,
+     "memory_limit_bytes": 0,
+     "cpu_pct": 0.0,
+     "log_bytes": 0,
+     "restarts_1h": 40,
+     "exit_code": 0,
+     "oom_killed": false,
+     "minutes_since_deploy": 0
+    }
+   ],
+   "signals": [],
+   "probes": {
+    "tls": [],
+    "routes": [
+     {
+      "host": "billing-api",
+      "status": 200,
+      "latency_ms": 1
+     }
+    ],
+    "proxy": {
+     "file_routers": 0,
+     "config_errors": 0
+    }
+   }
+  },
+  {
+   "t": "2026-12-06T16:31:30.988Z",
+   "host": {
+    "mem_available_bytes": 2477944832,
+    "mem_available_pct": 60.36,
+    "swap_used_bytes": 0,
+    "disk_used_pct": 30.0,
+    "disk_free_bytes": 30064771072,
+    "load1": 1.53,
+    "cpu_pct": 0.0,
+    "dockerd_rss_bytes": 0
+   },
+   "docker": {
+    "images_bytes": 0,
+    "build_cache_bytes": 0,
+    "volumes_bytes": 0,
+    "containers_log_bytes": 0
+   },
+   "containers": [
+    {
+     "name": "bse9xogegtwhj6biblp3y1tu-20261206T163031",
+     "app": "report-worker",
+     "platform": false,
+     "status": "exited",
+     "health": "none",
+     "rss_bytes": 0,
+     "memory_limit_bytes": 0,
+     "cpu_pct": 0.0,
+     "log_bytes": 0,
+     "restarts_1h": 0,
+     "exit_code": 137,
+     "oom_killed": false,
+     "minutes_since_deploy": 0
+    },
+    {
+     "name": "2prwvjwctxduwldfkdrf6ciz-20261206T151625",
+     "app": "billing-api",
+     "platform": false,
+     "status": "running",
+     "health": "none",
+     "rss_bytes": 491536384,
+     "memory_limit_bytes": 0,
+     "cpu_pct": 0.0,
+     "log_bytes": 0,
+     "restarts_1h": 40,
+     "exit_code": 0,
+     "oom_killed": false,
+     "minutes_since_deploy": 0
+    }
+   ],
+   "signals": [],
+   "probes": {
+    "tls": [],
+    "routes": [
+     {
+      "host": "billing-api",
+      "status": 200,
+      "latency_ms": 1
+     }
+    ],
+    "proxy": {
+     "file_routers": 0,
+     "config_errors": 0
+    }
+   }
+  },
+  {
+   "t": "2026-12-06T16:31:33.957Z",
+   "host": {
+    "mem_available_bytes": 2473750528,
+    "mem_available_pct": 60.26,
+    "swap_used_bytes": 0,
+    "disk_used_pct": 30.0,
+    "disk_free_bytes": 30064771072,
+    "load1": 1.53,
+    "cpu_pct": 0.0,
+    "dockerd_rss_bytes": 0
+   },
+   "docker": {
+    "images_bytes": 0,
+    "build_cache_bytes": 0,
+    "volumes_bytes": 0,
+    "containers_log_bytes": 0
+   },
+   "containers": [
+    {
+     "name": "bse9xogegtwhj6biblp3y1tu-20261206T163031",
+     "app": "report-worker",
+     "platform": false,
+     "status": "exited",
+     "health": "none",
+     "rss_bytes": 0,
+     "memory_limit_bytes": 0,
+     "cpu_pct": 0.0,
+     "log_bytes": 0,
+     "restarts_1h": 0,
+     "exit_code": 137,
+     "oom_killed": false,
+     "minutes_since_deploy": 0
+    },
+    {
+     "name": "2prwvjwctxduwldfkdrf6ciz-20261206T151625",
+     "app": "billing-api",
+     "platform": false,
+     "status": "running",
+     "health": "none",
+     "rss_bytes": 491536384,
+     "memory_limit_bytes": 0,
+     "cpu_pct": 0.0,
+     "log_bytes": 0,
+     "restarts_1h": 40,
+     "exit_code": 0,
+     "oom_killed": false,
+     "minutes_since_deploy": 0
+    }
+   ],
+   "signals": [],
+   "probes": {
+    "tls": [],
+    "routes": [
+     {
+      "host": "billing-api",
+      "status": 200,
+      "latency_ms": 5
+     }
+    ],
+    "proxy": {
+     "file_routers": 0,
+     "config_errors": 0
+    }
+   }
+  },
+  {
+   "t": "2026-12-06T16:31:37.047Z",
+   "host": {
+    "mem_available_bytes": 2467475456,
+    "mem_available_pct": 60.1,
+    "swap_used_bytes": 0,
+    "disk_used_pct": 30.0,
+    "disk_free_bytes": 30064771072,
+    "load1": 1.41,
+    "cpu_pct": 0.0,
+    "dockerd_rss_bytes": 0
+   },
+   "docker": {
+    "images_bytes": 0,
+    "build_cache_bytes": 0,
+    "volumes_bytes": 0,
+    "containers_log_bytes": 0
+   },
+   "containers": [
+    {
+     "name": "bse9xogegtwhj6biblp3y1tu-20261206T163031",
+     "app": "report-worker",
+     "platform": false,
+     "status": "exited",
+     "health": "none",
+     "rss_bytes": 0,
+     "memory_limit_bytes": 0,
+     "cpu_pct": 0.0,
+     "log_bytes": 0,
+     "restarts_1h": 0,
+     "exit_code": 137,
+     "oom_killed": false,
+     "minutes_since_deploy": 0
+    },
+    {
+     "name": "2prwvjwctxduwldfkdrf6ciz-20261206T151625",
+     "app": "billing-api",
+     "platform": false,
+     "status": "running",
+     "health": "none",
+     "rss_bytes": 491536384,
+     "memory_limit_bytes": 0,
+     "cpu_pct": 0.0,
+     "log_bytes": 0,
+     "restarts_1h": 40,
+     "exit_code": 0,
+     "oom_killed": false,
+     "minutes_since_deploy": 0
+    }
+   ],
+   "signals": [],
+   "probes": {
+    "tls": [],
+    "routes": [
+     {
+      "host": "billing-api",
+      "status": 200,
+      "latency_ms": 5
+     }
+    ],
+    "proxy": {
+     "file_routers": 0,
+     "config_errors": 0
+    }
+   }
+  }
+ ],
+ "logs": [
+  {
+   "t": "2026-12-06T16:30:41.944774+00:00",
+   "container": "host",
+   "line": "kernel: Out of memory: Killed process 114641 (python) total-vm:484940kB, anon-rss:470144kB, file-rss:384kB, shmem-rss:0kB, UID:0 pgtables:984kB oom_score_adj:0"
+  },
+  {
+   "t": "2026-12-06T16:30:43.070127+00:00",
+   "container": "host",
+   "line": "kernel: Out of memory: Killed process 134192 (python) total-vm:484208kB, anon-rss:408832kB, file-rss:0kB, shmem-rss:0kB, UID:0 pgtables:868kB oom_score_adj:0"
+  },
+  {
+   "t": "2026-12-06T16:30:44.250658+00:00",
+   "container": "host",
+   "line": "kernel: Out of memory: Killed process 134313 (python) total-vm:484208kB, anon-rss:414848kB, file-rss:0kB, shmem-rss:0kB, UID:0 pgtables:884kB oom_score_adj:0"
+  },
+  {
+   "t": "2026-12-06T16:30:45.598756+00:00",
+   "container": "host",
+   "line": "kernel: Out of memory: Killed process 116211 (systemd) total-vm:20408kB, anon-rss:2176kB, file-rss:2816kB, shmem-rss:0kB, UID:1000 pgtables:84kB oom_score_adj:100"
+  },
+  {
+   "t": "2026-12-06T16:30:45.602162+00:00",
+   "container": "host",
+   "line": "kernel: Out of memory: Killed process 130120 (systemd) total-vm:20408kB, anon-rss:2048kB, file-rss:2944kB, shmem-rss:0kB, UID:0 pgtables:80kB oom_score_adj:100"
+  },
+  {
+   "t": "2026-12-06T16:30:45.604049+00:00",
+   "container": "host",
+   "line": "kernel: Out of memory: Killed process 134506 (python) total-vm:484208kB, anon-rss:405248kB, file-rss:0kB, shmem-rss:0kB, UID:0 pgtables:864kB oom_score_adj:0"
+  },
+  {
+   "t": "2026-12-06T16:30:47.342886+00:00",
+   "container": "host",
+   "line": "kernel: Out of memory: Killed process 134715 (python) total-vm:484208kB, anon-rss:410112kB, file-rss:0kB, shmem-rss:0kB, UID:0 pgtables:876kB oom_score_adj:0"
+  },
+  {
+   "t": "2026-12-06T16:30:49.929719+00:00",
+   "container": "host",
+   "line": "kernel: Out of memory: Killed process 134897 (python) total-vm:484208kB, anon-rss:408192kB, file-rss:128kB, shmem-rss:0kB, UID:0 pgtables:876kB oom_score_adj:0"
+  },
+  {
+   "t": "2026-12-06T16:30:53.986600+00:00",
+   "container": "host",
+   "line": "kernel: Out of memory: Killed process 135154 (python) total-vm:484208kB, anon-rss:400000kB, file-rss:0kB, shmem-rss:0kB, UID:0 pgtables:864kB oom_score_adj:0"
+  },
+  {
+   "t": "2026-12-06T16:31:01.150175+00:00",
+   "container": "host",
+   "line": "kernel: Out of memory: Killed process 135590 (python) total-vm:484208kB, anon-rss:354816kB, file-rss:128kB, shmem-rss:0kB, UID:0 pgtables:764kB oom_score_adj:0"
+  }
+ ]
+}

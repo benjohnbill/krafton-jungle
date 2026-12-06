@@ -1,0 +1,17 @@
+{
+ "enforce": "every container create (new apps, new deploys, docker run)",
+ "audit_only_existing_apps": [
+  {
+   "coolify.applicationUuid": "2prwvjwctxduwldfkdrf6ciz",
+   "record": "LIVE-billing-api"
+  }
+ ],
+ "incident_app_enforced": "bse9xogegtwhj6biblp3y1tu",
+ "corpus_fp": "37/48",
+ "live_fp": [
+  "LIVE-billing-api",
+  "LIVE-report-worker"
+ ],
+ "caught": true,
+ "lead_time_s": 3.6
+}

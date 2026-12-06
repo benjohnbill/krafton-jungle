@@ -1,0 +1,23 @@
+docker.io/library/alpine:3.22
+docker.io/library/python:3.13-alpine
+Created symlink /etc/systemd/system/multi-user.target.wants/ratchet-authz-eval.service → /etc/systemd/system/ratchet-authz-eval.service.
+Created symlink /etc/systemd/system/multi-user.target.wants/ratchet-authz-front.service → /etc/systemd/system/ratchet-authz-front.service.
+Created symlink /etc/systemd/system/multi-user.target.wants/ratchet-authz-watchdog.service → /etc/systemd/system/ratchet-authz-watchdog.service.
+dockerd MainPID before=7598 after=7598
+{
+  "default-address-pools": [
+    {
+      "base": "10.0.0.0/8",
+      "size": 24
+    }
+  ],
+  "log-driver": "json-file",
+  "log-opts": {
+    "max-file": "3",
+    "max-size": "10m"
+  },
+  "authorization-plugins": [
+    "ratchet"
+  ]
+}
+unlimited-ok

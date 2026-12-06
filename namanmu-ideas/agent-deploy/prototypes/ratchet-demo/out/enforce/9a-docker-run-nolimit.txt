@@ -1,0 +1,4 @@
+docker: Error response from daemon: authorization denied by plugin ratchet: [R-DEMO-01 rev 20] Memory limit is missing. An unlimited container can use all host RAM and get neighbouring apps OOM-killed. (incident DEMO-01) Fix: Set a memory limit for the app (for example in Coolify: Resource Limits > Maximum Memory Limit). Base it on the app's peak RSS plus some headroom, and keep it at or below half of host RAM.
+
+Run 'docker run --help' for more information
+wall_ms=68

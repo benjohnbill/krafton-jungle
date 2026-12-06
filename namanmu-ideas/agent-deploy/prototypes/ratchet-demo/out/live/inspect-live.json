@@ -1,0 +1,533 @@
+[
+    {
+        "Id": "0adbc0246c551383fb1fbc59db884c276bd4535aaa02b38709d07d6b4457a477",
+        "Created": "2026-12-06T16:32:02.472761775Z",
+        "Path": "python",
+        "Args": [
+            "-u",
+            "/srv/server.py"
+        ],
+        "State": {
+            "Status": "running",
+            "Running": true,
+            "Paused": false,
+            "Restarting": false,
+            "OOMKilled": false,
+            "Dead": false,
+            "Pid": 139798,
+            "ExitCode": 0,
+            "Error": "",
+            "StartedAt": "2026-12-06T16:32:02.664817994Z",
+            "FinishedAt": "0001-01-01T00:00:00Z"
+        },
+        "Image": "sha256:eec21bb587a0b287955e40ee3d3dc17c083fa6327339972062c585e78d17e66e",
+        "ResolvConfPath": "/var/lib/docker/containers/0adbc0246c551383fb1fbc59db884c276bd4535aaa02b38709d07d6b4457a477/resolv.conf",
+        "HostnamePath": "/var/lib/docker/containers/0adbc0246c551383fb1fbc59db884c276bd4535aaa02b38709d07d6b4457a477/hostname",
+        "HostsPath": "/var/lib/docker/containers/0adbc0246c551383fb1fbc59db884c276bd4535aaa02b38709d07d6b4457a477/hosts",
+        "LogPath": "/var/lib/docker/containers/0adbc0246c551383fb1fbc59db884c276bd4535aaa02b38709d07d6b4457a477/0adbc0246c551383fb1fbc59db884c276bd4535aaa02b38709d07d6b4457a477-json.log",
+        "Name": "/bse9xogegtwhj6biblp3y1tu-20261206T163152",
+        "RestartCount": 0,
+        "Driver": "overlayfs",
+        "Platform": "linux",
+        "MountLabel": "",
+        "ProcessLabel": "",
+        "AppArmorProfile": "docker-default",
+        "ExecIDs": null,
+        "HostConfig": {
+            "Binds": null,
+            "ContainerIDFile": "",
+            "LogConfig": {
+                "Type": "json-file",
+                "Config": {
+                    "max-file": "3",
+                    "max-size": "10m"
+                }
+            },
+            "NetworkMode": "coolify",
+            "PortBindings": {},
+            "RestartPolicy": {
+                "Name": "unless-stopped",
+                "MaximumRetryCount": 0
+            },
+            "AutoRemove": false,
+            "VolumeDriver": "",
+            "VolumesFrom": null,
+            "ConsoleSize": [
+                0,
+                0
+            ],
+            "CapAdd": null,
+            "CapDrop": null,
+            "CgroupnsMode": "private",
+            "Dns": null,
+            "DnsOptions": null,
+            "DnsSearch": null,
+            "ExtraHosts": [],
+            "GroupAdd": null,
+            "IpcMode": "private",
+            "Cgroup": "",
+            "Links": null,
+            "OomScoreAdj": 0,
+            "PidMode": "",
+            "Privileged": false,
+            "PublishAllPorts": false,
+            "ReadonlyRootfs": false,
+            "SecurityOpt": null,
+            "UTSMode": "",
+            "UsernsMode": "",
+            "ShmSize": 67108864,
+            "Runtime": "runc",
+            "Isolation": "",
+            "CpuShares": 1024,
+            "Memory": 0,
+            "NanoCpus": 0,
+            "CgroupParent": "",
+            "BlkioWeight": 0,
+            "BlkioWeightDevice": null,
+            "BlkioDeviceReadBps": null,
+            "BlkioDeviceWriteBps": null,
+            "BlkioDeviceReadIOps": null,
+            "BlkioDeviceWriteIOps": null,
+            "CpuPeriod": 0,
+            "CpuQuota": 0,
+            "CpuRealtimePeriod": 0,
+            "CpuRealtimeRuntime": 0,
+            "CpusetCpus": "",
+            "CpusetMems": "",
+            "Devices": null,
+            "DeviceCgroupRules": null,
+            "DeviceRequests": null,
+            "MemoryReservation": 0,
+            "MemorySwap": 0,
+            "MemorySwappiness": null,
+            "OomKillDisable": null,
+            "PidsLimit": null,
+            "Ulimits": null,
+            "CpuCount": 0,
+            "CpuPercent": 0,
+            "IOMaximumIOps": 0,
+            "IOMaximumBandwidth": 0,
+            "MaskedPaths": [
+                "/proc/acpi",
+                "/proc/asound",
+                "/proc/interrupts",
+                "/proc/kcore",
+                "/proc/keys",
+                "/proc/latency_stats",
+                "/proc/sched_debug",
+                "/proc/scsi",
+                "/proc/timer_list",
+                "/proc/timer_stats",
+                "/sys/devices/virtual/powercap",
+                "/sys/firmware"
+            ],
+            "ReadonlyPaths": [
+                "/proc/bus",
+                "/proc/fs",
+                "/proc/irq",
+                "/proc/sys",
+                "/proc/sysrq-trigger"
+            ]
+        },
+        "Storage": {
+            "RootFS": {
+                "Snapshot": {
+                    "Name": "overlayfs"
+                }
+            }
+        },
+        "Mounts": [],
+        "Config": {
+            "Hostname": "0adbc0246c55",
+            "Domainname": "",
+            "User": "",
+            "AttachStdin": false,
+            "AttachStdout": true,
+            "AttachStderr": true,
+            "ExposedPorts": {
+                "80/tcp": {},
+                "8080/tcp": {}
+            },
+            "Tty": false,
+            "OpenStdin": false,
+            "StdinOnce": false,
+            "Env": [
+                "COOLIFY_BRANCH=main",
+                "COOLIFY_SERVER_IP=host.docker.internal",
+                "COOLIFY_CONTAINER_NAME=bse9xogegtwhj6biblp3y1tu-20261206T163152",
+                "WORKER_MB=60",
+                "SOURCE_COMMIT=HEAD",
+                "COOLIFY_RESOURCE_UUID=bse9xogegtwhj6biblp3y1tu",
+                "WORKERS=1",
+                "COOLIFY_ENVIRONMENT_NAME=production",
+                "COOLIFY_APP_NAME=report-worker",
+                "APP_NAME=report-worker",
+                "COOLIFY_PROJECT_NAME=nmm-shop",
+                "COOLIFY_URL=http://bse9xogegtwhj6biblp3y1tu.<public-ip-redacted>.sslip.io",
+                "HOST=0.0.0.0",
+                "COOLIFY_FQDN=bse9xogegtwhj6biblp3y1tu.<public-ip-redacted>.sslip.io",
+                "PORT=80",
+                "PATH=/usr/local/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin",
+                "LANG=C.UTF-8",
+                "GPG_KEY=7169605F62C751356D054A26A821E680E5FA6305",
+                "PYTHON_VERSION=3.13.18",
+                "PYTHON_SHA256=abb0102e6d4ae027509bcb82327d9dd85515b44a3ba8ad538cfc5e9847029f68"
+            ],
+            "Cmd": [
+                "python",
+                "-u",
+                "/srv/server.py"
+            ],
+            "Image": "bse9xogegtwhj6biblp3y1tu:latest",
+            "Volumes": null,
+            "WorkingDir": "/",
+            "Entrypoint": null,
+            "Labels": {
+                "caddy_0": "http://bse9xogegtwhj6biblp3y1tu.<public-ip-redacted>.sslip.io",
+                "caddy_0.encode": "zstd gzip",
+                "caddy_0.handle_path": "/*",
+                "caddy_0.handle_path.0_reverse_proxy": "{{upstreams 80}}",
+                "caddy_0.handle_path.0_reverse_proxy.stream_close_delay": "24h",
+                "caddy_0.header": "-Server",
+                "caddy_0.try_files": "{path} /index.html /index.php",
+                "caddy_ingress_network": "coolify",
+                "com.docker.compose.config-hash": "ab19d572a255580e5dbf2df3fd66b4dd7cea023722d6f360de28c0556f328a60",
+                "com.docker.compose.container-number": "1",
+                "com.docker.compose.depends_on": "",
+                "com.docker.compose.image": "sha256:ced136dabe55734db4efd18b560ab6a6d39476f80f94951d83a8ede53ecab919",
+                "com.docker.compose.oneoff": "False",
+                "com.docker.compose.project": "bse9xogegtwhj6biblp3y1tu",
+                "com.docker.compose.project.config_files": "/artifacts/axz9tu50yekwmpk15q4ty0xq/docker-compose.yaml",
+                "com.docker.compose.project.working_dir": "/artifacts/axz9tu50yekwmpk15q4ty0xq",
+                "com.docker.compose.service": "bse9xogegtwhj6biblp3y1tu-20261206T163152",
+                "com.docker.compose.version": "5.6.1",
+                "coolify.applicationUuid": "bse9xogegtwhj6biblp3y1tu",
+                "coolify.environmentName": "production",
+                "coolify.managed": "true",
+                "coolify.name": "bse9xogegtwhj6biblp3y1tu",
+                "coolify.projectName": "nmm-shop",
+                "coolify.pullRequestId": "0",
+                "coolify.resourceName": "report-worker",
+                "coolify.serviceName": "report-worker",
+                "coolify.type": "application",
+                "coolify.version": "4.7.10",
+                "traefik.enable": "true",
+                "traefik.http.middlewares.gzip-no-media.compress.excludedcontenttypes": "text/event-stream,video/mp4,video/webm,video/ogg,video/quicktime,video/x-matroska,video/x-msvideo,video/mpeg,video/mp2t,video/3gpp,video/x-m4v,video/x-flv,audio/mpeg,audio/mp4,audio/aac,audio/ogg,audio/opus,audio/webm,audio/wav,audio/x-wav,audio/flac,audio/x-m4a,image/jpeg,image/png,image/gif,image/webp,image/avif,application/pdf,application/octet-stream,application/zip,application/gzip,application/x-gzip,application/zstd,application/x-7z-compressed,application/x-rar-compressed,application/x-bzip2,application/x-xz,application/x-tar",
+                "traefik.http.middlewares.redirect-to-https.redirectscheme.scheme": "https",
+                "traefik.http.routers.http-0-bse9xogegtwhj6biblp3y1tu.entryPoints": "http",
+                "traefik.http.routers.http-0-bse9xogegtwhj6biblp3y1tu.middlewares": "gzip-no-media",
+                "traefik.http.routers.http-0-bse9xogegtwhj6biblp3y1tu.rule": "Host(`bse9xogegtwhj6biblp3y1tu.<public-ip-redacted>.sslip.io`) && PathPrefix(`/`)",
+                "traefik.http.routers.http-0-bse9xogegtwhj6biblp3y1tu.service": "http-0-bse9xogegtwhj6biblp3y1tu",
+                "traefik.http.services.http-0-bse9xogegtwhj6biblp3y1tu.loadbalancer.server.port": "80"
+            }
+        },
+        "NetworkSettings": {
+            "SandboxID": "333042d6d06ad2f37fcea5ad9aaa5881db2661fbbfad230baa063b7a2e406e4d",
+            "SandboxKey": "/var/run/docker/netns/333042d6d06a",
+            "Ports": {
+                "80/tcp": null,
+                "8080/tcp": null
+            },
+            "Networks": {
+                "coolify": {
+                    "IPAMConfig": {},
+                    "Links": null,
+                    "Aliases": [
+                        "bse9xogegtwhj6biblp3y1tu-20261206T163152",
+                        "bse9xogegtwhj6biblp3y1tu-20261206T163152",
+                        "bse9xogegtwhj6biblp3y1tu-20261206T163152"
+                    ],
+                    "DriverOpts": null,
+                    "GwPriority": 0,
+                    "NetworkID": "57f61e1fa3dbc180e9dbf6c93580dc3bc14a2e0fa93c984943c4170ead4f89e6",
+                    "EndpointID": "d9642cfdeb6e68763ce9a1fc464e1fb94d5b55c14bb2044ba2fff83fb00735ab",
+                    "Gateway": "10.0.1.1",
+                    "IPAddress": "10.0.1.10",
+                    "MacAddress": "4e:78:b8:4b:33:e6",
+                    "IPPrefixLen": 24,
+                    "IPv6Gateway": "fddf:f075:163b::1",
+                    "GlobalIPv6Address": "fddf:f075:163b::a",
+                    "GlobalIPv6PrefixLen": 64,
+                    "DNSNames": [
+                        "bse9xogegtwhj6biblp3y1tu-20261206T163152",
+                        "0adbc0246c55"
+                    ]
+                }
+            }
+        },
+        "ImageManifestDescriptor": {
+            "mediaType": "application/vnd.oci.image.manifest.v1+json",
+            "digest": "sha256:ced136dabe55734db4efd18b560ab6a6d39476f80f94951d83a8ede53ecab919",
+            "size": 1241,
+            "platform": {
+                "architecture": "amd64",
+                "os": "linux"
+            }
+        }
+    },
+    {
+        "Id": "435be0e0c5c52eedb046155ee7084cb16c50ec8086dc382f9f9bdd609a6acc09",
+        "Created": "2026-12-06T15:16:35.19503862Z",
+        "Path": "python",
+        "Args": [
+            "-u",
+            "/srv/server.py"
+        ],
+        "State": {
+            "Status": "running",
+            "Running": true,
+            "Paused": false,
+            "Restarting": false,
+            "OOMKilled": false,
+            "Dead": false,
+            "Pid": 136319,
+            "ExitCode": 0,
+            "Error": "",
+            "StartedAt": "2026-12-06T16:31:14.12962964Z",
+            "FinishedAt": "2026-12-06T16:31:01.132595391Z"
+        },
+        "Image": "sha256:dfc5fc9e8c21e9563dc0a4f57616aa139942d2413eb3df1a24e9d99943c0fe34",
+        "ResolvConfPath": "/var/lib/docker/containers/435be0e0c5c52eedb046155ee7084cb16c50ec8086dc382f9f9bdd609a6acc09/resolv.conf",
+        "HostnamePath": "/var/lib/docker/containers/435be0e0c5c52eedb046155ee7084cb16c50ec8086dc382f9f9bdd609a6acc09/hostname",
+        "HostsPath": "/var/lib/docker/containers/435be0e0c5c52eedb046155ee7084cb16c50ec8086dc382f9f9bdd609a6acc09/hosts",
+        "LogPath": "/var/lib/docker/containers/435be0e0c5c52eedb046155ee7084cb16c50ec8086dc382f9f9bdd609a6acc09/435be0e0c5c52eedb046155ee7084cb16c50ec8086dc382f9f9bdd609a6acc09-json.log",
+        "Name": "/2prwvjwctxduwldfkdrf6ciz-20261206T151625",
+        "RestartCount": 40,
+        "Driver": "overlayfs",
+        "Platform": "linux",
+        "MountLabel": "",
+        "ProcessLabel": "",
+        "AppArmorProfile": "docker-default",
+        "ExecIDs": null,
+        "HostConfig": {
+            "Binds": null,
+            "ContainerIDFile": "",
+            "LogConfig": {
+                "Type": "json-file",
+                "Config": {
+                    "max-file": "3",
+                    "max-size": "10m"
+                }
+            },
+            "NetworkMode": "coolify",
+            "PortBindings": {},
+            "RestartPolicy": {
+                "Name": "unless-stopped",
+                "MaximumRetryCount": 0
+            },
+            "AutoRemove": false,
+            "VolumeDriver": "",
+            "VolumesFrom": null,
+            "ConsoleSize": [
+                0,
+                0
+            ],
+            "CapAdd": null,
+            "CapDrop": null,
+            "CgroupnsMode": "private",
+            "Dns": null,
+            "DnsOptions": null,
+            "DnsSearch": null,
+            "ExtraHosts": [],
+            "GroupAdd": null,
+            "IpcMode": "private",
+            "Cgroup": "",
+            "Links": null,
+            "OomScoreAdj": 0,
+            "PidMode": "",
+            "Privileged": false,
+            "PublishAllPorts": false,
+            "ReadonlyRootfs": false,
+            "SecurityOpt": null,
+            "UTSMode": "",
+            "UsernsMode": "",
+            "ShmSize": 67108864,
+            "Runtime": "runc",
+            "Isolation": "",
+            "CpuShares": 1024,
+            "Memory": 0,
+            "NanoCpus": 0,
+            "CgroupParent": "",
+            "BlkioWeight": 0,
+            "BlkioWeightDevice": null,
+            "BlkioDeviceReadBps": null,
+            "BlkioDeviceWriteBps": null,
+            "BlkioDeviceReadIOps": null,
+            "BlkioDeviceWriteIOps": null,
+            "CpuPeriod": 0,
+            "CpuQuota": 0,
+            "CpuRealtimePeriod": 0,
+            "CpuRealtimeRuntime": 0,
+            "CpusetCpus": "",
+            "CpusetMems": "",
+            "Devices": null,
+            "DeviceCgroupRules": null,
+            "DeviceRequests": null,
+            "MemoryReservation": 0,
+            "MemorySwap": 0,
+            "MemorySwappiness": null,
+            "OomKillDisable": null,
+            "PidsLimit": null,
+            "Ulimits": null,
+            "CpuCount": 0,
+            "CpuPercent": 0,
+            "IOMaximumIOps": 0,
+            "IOMaximumBandwidth": 0,
+            "MaskedPaths": [
+                "/proc/acpi",
+                "/proc/asound",
+                "/proc/interrupts",
+                "/proc/kcore",
+                "/proc/keys",
+                "/proc/latency_stats",
+                "/proc/sched_debug",
+                "/proc/scsi",
+                "/proc/timer_list",
+                "/proc/timer_stats",
+                "/sys/devices/virtual/powercap",
+                "/sys/firmware"
+            ],
+            "ReadonlyPaths": [
+                "/proc/bus",
+                "/proc/fs",
+                "/proc/irq",
+                "/proc/sys",
+                "/proc/sysrq-trigger"
+            ]
+        },
+        "Storage": {
+            "RootFS": {
+                "Snapshot": {
+                    "Name": "overlayfs"
+                }
+            }
+        },
+        "Mounts": [],
+        "Config": {
+            "Hostname": "435be0e0c5c5",
+            "Domainname": "",
+            "User": "",
+            "AttachStdin": false,
+            "AttachStdout": true,
+            "AttachStderr": true,
+            "ExposedPorts": {
+                "80/tcp": {},
+                "8080/tcp": {}
+            },
+            "Tty": false,
+            "OpenStdin": false,
+            "StdinOnce": false,
+            "Env": [
+                "PORT=80",
+                "COOLIFY_FQDN=2prwvjwctxduwldfkdrf6ciz.<public-ip-redacted>.sslip.io",
+                "COOLIFY_BRANCH=main",
+                "HOST=0.0.0.0",
+                "COOLIFY_PROJECT_NAME=nmm-shop",
+                "COOLIFY_ENVIRONMENT_NAME=production",
+                "COOLIFY_URL=http://2prwvjwctxduwldfkdrf6ciz.<public-ip-redacted>.sslip.io",
+                "COOLIFY_SERVER_IP=host.docker.internal",
+                "COOLIFY_CONTAINER_NAME=2prwvjwctxduwldfkdrf6ciz-20261206T151625",
+                "APP_NAME=billing-api",
+                "COOLIFY_RESOURCE_UUID=2prwvjwctxduwldfkdrf6ciz",
+                "SOURCE_COMMIT=HEAD",
+                "CACHE_MB=450",
+                "COOLIFY_APP_NAME=billing-api",
+                "PATH=/usr/local/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin",
+                "LANG=C.UTF-8",
+                "GPG_KEY=7169605F62C751356D054A26A821E680E5FA6305",
+                "PYTHON_VERSION=3.13.18",
+                "PYTHON_SHA256=abb0102e6d4ae027509bcb82327d9dd85515b44a3ba8ad538cfc5e9847029f68"
+            ],
+            "Cmd": [
+                "python",
+                "-u",
+                "/srv/server.py"
+            ],
+            "Image": "2prwvjwctxduwldfkdrf6ciz:latest",
+            "Volumes": null,
+            "WorkingDir": "/",
+            "Entrypoint": null,
+            "Labels": {
+                "caddy_0": "http://2prwvjwctxduwldfkdrf6ciz.<public-ip-redacted>.sslip.io",
+                "caddy_0.encode": "zstd gzip",
+                "caddy_0.handle_path": "/*",
+                "caddy_0.handle_path.0_reverse_proxy": "{{upstreams 80}}",
+                "caddy_0.handle_path.0_reverse_proxy.stream_close_delay": "24h",
+                "caddy_0.header": "-Server",
+                "caddy_0.try_files": "{path} /index.html /index.php",
+                "caddy_ingress_network": "coolify",
+                "com.docker.compose.config-hash": "de3df4df2a1005bf844425058314ca82a1a45385248e97299fd1fc4391c379e7",
+                "com.docker.compose.container-number": "1",
+                "com.docker.compose.depends_on": "",
+                "com.docker.compose.image": "sha256:91aa655bd7b3a9bf8e0f28da34f0842447957ac502303532e6aabbc44008c6ac",
+                "com.docker.compose.oneoff": "False",
+                "com.docker.compose.project": "2prwvjwctxduwldfkdrf6ciz",
+                "com.docker.compose.project.config_files": "/artifacts/nc7tl9idkv36pxr0pprvl8k9/docker-compose.yaml",
+                "com.docker.compose.project.working_dir": "/artifacts/nc7tl9idkv36pxr0pprvl8k9",
+                "com.docker.compose.service": "2prwvjwctxduwldfkdrf6ciz-20261206T151625",
+                "com.docker.compose.version": "5.6.1",
+                "coolify.applicationUuid": "2prwvjwctxduwldfkdrf6ciz",
+                "coolify.environmentName": "production",
+                "coolify.managed": "true",
+                "coolify.name": "2prwvjwctxduwldfkdrf6ciz",
+                "coolify.projectName": "nmm-shop",
+                "coolify.pullRequestId": "0",
+                "coolify.resourceName": "billing-api",
+                "coolify.serviceName": "billing-api",
+                "coolify.type": "application",
+                "coolify.version": "4.7.10",
+                "traefik.enable": "true",
+                "traefik.http.middlewares.gzip-no-media.compress.excludedcontenttypes": "text/event-stream,video/mp4,video/webm,video/ogg,video/quicktime,video/x-matroska,video/x-msvideo,video/mpeg,video/mp2t,video/3gpp,video/x-m4v,video/x-flv,audio/mpeg,audio/mp4,audio/aac,audio/ogg,audio/opus,audio/webm,audio/wav,audio/x-wav,audio/flac,audio/x-m4a,image/jpeg,image/png,image/gif,image/webp,image/avif,application/pdf,application/octet-stream,application/zip,application/gzip,application/x-gzip,application/zstd,application/x-7z-compressed,application/x-rar-compressed,application/x-bzip2,application/x-xz,application/x-tar",
+                "traefik.http.middlewares.redirect-to-https.redirectscheme.scheme": "https",
+                "traefik.http.routers.http-0-2prwvjwctxduwldfkdrf6ciz.entryPoints": "http",
+                "traefik.http.routers.http-0-2prwvjwctxduwldfkdrf6ciz.middlewares": "gzip-no-media",
+                "traefik.http.routers.http-0-2prwvjwctxduwldfkdrf6ciz.rule": "Host(`2prwvjwctxduwldfkdrf6ciz.<public-ip-redacted>.sslip.io`) && PathPrefix(`/`)",
+                "traefik.http.routers.http-0-2prwvjwctxduwldfkdrf6ciz.service": "http-0-2prwvjwctxduwldfkdrf6ciz",
+                "traefik.http.services.http-0-2prwvjwctxduwldfkdrf6ciz.loadbalancer.server.port": "80"
+            }
+        },
+        "NetworkSettings": {
+            "SandboxID": "afbff879860529a9d9167b1c085c33f08f692d8eebf9c58a4f964d0338af8023",
+            "SandboxKey": "/var/run/docker/netns/afbff8798605",
+            "Ports": {
+                "80/tcp": null,
+                "8080/tcp": null
+            },
+            "Networks": {
+                "coolify": {
+                    "IPAMConfig": {},
+                    "Links": null,
+                    "Aliases": [
+                        "2prwvjwctxduwldfkdrf6ciz-20261206T151625",
+                        "2prwvjwctxduwldfkdrf6ciz-20261206T151625",
+                        "2prwvjwctxduwldfkdrf6ciz-20261206T151625"
+                    ],
+                    "DriverOpts": null,
+                    "GwPriority": 0,
+                    "NetworkID": "57f61e1fa3dbc180e9dbf6c93580dc3bc14a2e0fa93c984943c4170ead4f89e6",
+                    "EndpointID": "d7c66e24cfbfbac51eefd051902aef061c1fe0e9e7a61ec3ada5a12ae9bfdda3",
+                    "Gateway": "10.0.1.1",
+                    "IPAddress": "10.0.1.8",
+                    "MacAddress": "72:ea:b3:e0:be:8d",
+                    "IPPrefixLen": 24,
+                    "IPv6Gateway": "fddf:f075:163b::1",
+                    "GlobalIPv6Address": "fddf:f075:163b::8",
+                    "GlobalIPv6PrefixLen": 64,
+                    "DNSNames": [
+                        "2prwvjwctxduwldfkdrf6ciz-20261206T151625",
+                        "435be0e0c5c5"
+                    ]
+                }
+            }
+        },
+        "ImageManifestDescriptor": {
+            "mediaType": "application/vnd.oci.image.manifest.v1+json",
+            "digest": "sha256:91aa655bd7b3a9bf8e0f28da34f0842447957ac502303532e6aabbc44008c6ac",
+            "size": 1241,
+            "platform": {
+                "architecture": "amd64",
+                "os": "linux"
+            }
+        }
+    }
+]

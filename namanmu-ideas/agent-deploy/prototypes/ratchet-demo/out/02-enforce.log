@@ -1,0 +1,95 @@
+
+[1;36m[16:37:20.351] STEP 7  Approval: proposed rule, replay, false-positive check[0m
+apiVersion: ratchet/v0
+kind: Gate
+metadata:
+  id: R-PROPOSED
+  title: Require a bounded memory limit on non-platform app containers
+  template: require-memory-limit
+  tags: [memory, oom, noisy-neighbour]
+  origin: {incident: DEMO-01, proposer: llm}
+spec:
+  mode: audit
+  match: "!container.platform && !deploy.recreates_verified"
+  validations:
+    - expression: "container.memory_bytes > 0"
+      message: "Memory limit is missing. An unlimited container can use all host RAM and get neighbouring apps OOM-killed."
+    - expression: "container.memory_bytes <= host.mem_total_bytes / 2"
+      message: "Memory limit is above 50% of host RAM."
+  fixHint: "Set a memory limit for the app (for example in Coolify: Resource Limits > Maximum Memory Limit). Base it on the app's peak RSS plus some headroom, and keep it at or below half of host RAM."
+
+   firings: [('2026-12-06T16:30:38.590Z', 'bse9xogegtwhj6biblp3y1tu-20261206T163031')]
+   caught before impact: True  lead time (s): 3.6
+== FP live server (apps running now): {'LIVE-report-worker': True, 'LIVE-billing-api': True}
+== FP 14's synthetic healthy corpus: fires on 37/48 healthy deploy records
+   audit only (existing unlimited apps, grandfathered): ['LIVE-billing-api']
+   incident app stays enforced: bse9xogegtwhj6biblp3y1tu
+
+Will push to the authz plugin (rev 20):
+{"id":"R-DEMO-01-audit","mode":"audit","exempt_labels":[]}
+{"id":"R-DEMO-01","mode":"enforce","exempt_labels":["coolify.applicationUuid=2prwvjwctxduwldfkdrf6ciz"]}
+Not compiled (no CEL engine in the spike plugin): ["container.memory_bytes <= host.mem_total_bytes / 2"]
+Approve R-DEMO-01 (enforce for new deploys, audit for existing billing-api)? [y/N] y
+[0;90m[16:37:21.887] approved by benjohnbill at 16:37:21.884[0m
+
+[1;36m[16:37:21.890] STEP 8  Enforcement: push rules.json to the plugin, no daemon restart[0m
+[0;90m[16:37:23.483] approval -> enforcement (host clock, incl. copy into VM over SSH): 1223 ms[0m
+[0;90m[16:37:23.486] rules file replaced -> first denial (VM clock): 104 ms[0m
+[0;90m[16:37:23.489] dockerd MainPID before=7598 after=7598 (no restart)[0m
+2026/12/06 16:37:23.644648 rules: loaded revision 20 (2 rules)
+
+[1;36m[16:37:24.194] STEP 9a  Same mistake, plain docker run on the server (no limit)[0m
+docker: Error response from daemon: authorization denied by plugin ratchet: [R-DEMO-01 rev 20] Memory limit is missing. An unlimited container can use all host RAM and get neighbouring apps OOM-killed. (incident DEMO-01) Fix: Set a memory limit for the app (for example in Coolify: Resource Limits > Maximum Memory Limit). Base it on the app's peak RSS plus some headroom, and keep it at or below half of host RAM.
+
+Run 'docker run --help' for more information
+wall_ms=68
+
+[1;36m[16:37:24.602] STEP 9b  Same mistake through the Coolify REST API (report-worker, WORKERS=12, no limit)[0m
+[0;90m[16:37:24.857] POST /api/v1/deploy {uuid: report-worker}[0m
+[0;90m[16:37:33.912] deployment snchset4sjis5hkiyl1zaruk status=failed[0m
+ service:bse9xogegtwhj6biblp3y1tu-20261206T163725:1 Error response from daemon: authorization denied by plugin ratchet: [R-DEMO-01 rev 20] Memory limit is missing. An unlimited container can use all host RAM and get neighbouring apps OOM-killed. (incident DEMO-01) Fix: Set a memory limit for the app (for example in Coolify: Resource Limits > Maximum Memory Limit). Base it on the app's peak RSS plu
+[0;90m[16:37:34.658] billing-api /health: 200 running restarts=40 oom=false[0m
+
+[1;36m[16:37:34.661] STEP 9c  Same mistake through the Coolify UI (headless Chromium presses Redeploy)[0m
+clicking: Redeploy
+final url: http://nmm-coolify-vm:8000/project/j7ngr6aupm2m7nwuyeohoncl/environment/nney43ao6gln26vuimmznmdv/application/bse9xogegtwhj6biblp3y1tu/deployment/o34xbfn0hk3xlytekihqjthy
+denial shown in UI: authorization denied by plugin ratchet: [R-DEMO-01 rev 20] Memory limit is missing. An unlimited container can use all host RAM and get neighbouring apps OOM-killed. (incident DEMO-01) Fix: Set a memory limit for the app (for example in Coolify: Resource Limits > Maximum Memory Limit). Base it on th
+[0;90m[16:37:54.779] UI run wall time (login + click + wait): 20108 ms[0m
+[0;90m[16:37:55.265] UI deployment o34xbfn0hk3xlytekihqjthy status=failed[0m
+
+[1;36m[16:37:55.268] STEP 9d  Compliant deploys pass[0m
+docker run --memory 256m: created and ran
+[0;90m[16:37:56.790] Coolify API: limits_memory=512m on report-worker (still WORKERS=12 x 200 MB), deploy[0m
+{"uuid":"bse9xogegtwhj6biblp3y1tu"}
+[0;90m[16:38:44.134] deployment xhxokowhoupnqpztnz45zeaw status=finished[0m
+[0;90m[16:39:05.663] after 20 s: billing-api /health: 200 running restarts=40 oom=false[0m
+bse9xogegtwhj6biblp3y1tu-20261206T163758 420.1MiB / 512MiB
+2prwvjwctxduwldfkdrf6ciz-20261206T151625 466.2MiB / 3.823GiB
+/bse9xogegtwhj6biblp3y1tu-20261206T163758 Memory=536870912 OOMKilled=true
+
+[1;36m[16:39:08.129] STEP 9e  Grandfathered app: billing-api (no limit) redeploys, plugin only audits[0m
+[0;90m[16:39:55.841] billing-api redeploy status=finished[0m
+2026/12/06 16:39:18.404038 audit: would deny POST /v1.56/containers/create?name=2prwvjwctxduwldfkdrf6ciz-20261206T163909: [R-DEMO-01-audit rev 20] Memory limit is missing. An unlimited container can use all host RAM and get neighbouring apps OOM-killed. (incid
+
+[1;36m[16:39:56.196] STEP 9f  Simulated platform upgrade: a migration resets report-worker's limit to the default ('0')[0m
+UPDATE 1
+[0;90m[16:39:56.724] Coolify redeploys report-worker (API, as an upgrade would trigger)[0m
+[0;90m[16:40:07.203] deployment aae04ludcjzw2ae7zc2iblrq status=failed[0m
+ service:bse9xogegtwhj6biblp3y1tu-20261206T163957:1 Error response from daemon: authorization denied by plugin ratchet: [R-DEMO-01 rev 20] Memory limit is missing. An unlimited container can use all host RAM and get neighbouring apps OOM-killed. (incident DEMO-01) Fix: Set a memory limit for the app
+[0;90m[16:40:07.983] running report-worker keeps its 512m limit: 536870912[0m
+
+[1;36m[16:40:07.986] Plugin decisions in this stage (eval journal)[0m
+2026-12-06T16:37:25.160790+00:00 nmm-coolify ratchet-authz[16274]: 2026/12/06 16:37:25.160656 audit: would deny POST /v1.57/containers/create?name=nmm-hog-cli: [R-DEMO-01-audit rev 20] Memory limit is
+2026-12-06T16:37:25.160790+00:00 nmm-coolify ratchet-authz[16274]: 2026/12/06 16:37:25.160715 decision mode=eval allow=false POST /v1.57/containers/create?name=nmm-hog-cli took=664.576µs 
+2026-12-06T16:37:27.789252+00:00 nmm-coolify ratchet-authz[16274]: 2026/12/06 16:37:27.789076 audit: would deny POST /v1.57/containers/create?name=snchset4sjis5hkiyl1zaruk: [R-DEMO-01-audit rev 20] Me
+2026-12-06T16:37:33.307923+00:00 nmm-coolify ratchet-authz[16274]: 2026/12/06 16:37:33.307807 audit: would deny POST /v1.56/containers/create?name=bse9xogegtwhj6biblp3y1tu-20261206T163725: [R-DEMO-01-
+2026-12-06T16:37:33.307923+00:00 nmm-coolify ratchet-authz[16274]: 2026/12/06 16:37:33.307822 decision mode=eval allow=false POST /v1.56/containers/create?name=bse9xogegtwhj6biblp3y1tu-20261206T163725
+2026-12-06T16:37:44.107173+00:00 nmm-coolify ratchet-authz[16274]: 2026/12/06 16:37:44.107094 audit: would deny POST /v1.57/containers/create?name=o34xbfn0hk3xlytekihqjthy: [R-DEMO-01-audit rev 20] Me
+2026-12-06T16:37:49.760696+00:00 nmm-coolify ratchet-authz[16274]: 2026/12/06 16:37:49.760668 audit: would deny POST /v1.56/containers/create?name=bse9xogegtwhj6biblp3y1tu-20261206T163742: [R-DEMO-01-
+2026-12-06T16:37:49.760696+00:00 nmm-coolify ratchet-authz[16274]: 2026/12/06 16:37:49.760686 decision mode=eval allow=false POST /v1.56/containers/create?name=bse9xogegtwhj6biblp3y1tu-20261206T163742
+2026-12-06T16:38:00.874228+00:00 nmm-coolify ratchet-authz[16274]: 2026/12/06 16:38:00.873833 audit: would deny POST /v1.57/containers/create?name=xhxokowhoupnqpztnz45zeaw: [R-DEMO-01-audit rev 20] Me
+2026-12-06T16:39:12.229778+00:00 nmm-coolify ratchet-authz[16274]: 2026/12/06 16:39:12.229658 audit: would deny POST /v1.57/containers/create?name=szrh6zqwvhu9f2padytnedpx: [R-DEMO-01-audit rev 20] Me
+2026-12-06T16:39:18.404329+00:00 nmm-coolify ratchet-authz[16274]: 2026/12/06 16:39:18.404038 audit: would deny POST /v1.56/containers/create?name=2prwvjwctxduwldfkdrf6ciz-20261206T163909: [R-DEMO-01-
+2026-12-06T16:40:00.582812+00:00 nmm-coolify ratchet-authz[16274]: 2026/12/06 16:40:00.582743 audit: would deny POST /v1.57/containers/create?name=aae04ludcjzw2ae7zc2iblrq: [R-DEMO-01-audit rev 20] Me
+2026-12-06T16:40:07.231217+00:00 nmm-coolify ratchet-authz[16274]: 2026/12/06 16:40:07.231145 audit: would deny POST /v1.56/containers/create?name=bse9xogegtwhj6biblp3y1tu-20261206T163957: [R-DEMO-01-
+2026-12-06T16:40:07.231217+00:00 nmm-coolify ratchet-authz[16274]: 2026/12/06 16:40:07.231197 decision mode=eval allow=false POST /v1.56/containers/create?name=bse9xogegtwhj6biblp3y1tu-20261206T163957

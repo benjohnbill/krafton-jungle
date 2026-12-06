@@ -1,0 +1,1 @@
+docker run --memory 256m: created and ran

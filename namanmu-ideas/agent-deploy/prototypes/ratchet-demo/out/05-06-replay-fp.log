@@ -1,0 +1,13 @@
+== V  schema/type/actions: valid
+== C  replay on DEMO-01
+   firings: [('2026-12-06T16:30:38.590Z', 'bse9xogegtwhj6biblp3y1tu-20261206T163031')]
+   impact_at: 2026-12-06T16:30:42.546Z  causal: ['bse9xogegtwhj6biblp3y1tu-20261206T163031']
+   caught before impact: True  lead time (s): 3.6
+== FP live server (apps running now): {'LIVE-report-worker': True, 'LIVE-billing-api': True}
+   LIVE-report-worker           memory_bytes=0          platform=False  fires=True
+   LIVE-billing-api             memory_bytes=0          platform=False  fires=True
+== FP 14's synthetic healthy corpus: fires on 37/48 healthy deploy records
+== Scope adjustment
+   enforce: every container create (new apps, new deploys, docker run)
+   audit only (existing unlimited apps, grandfathered): ['LIVE-billing-api']
+   incident app stays enforced: bse9xogegtwhj6biblp3y1tu

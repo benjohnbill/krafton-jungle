@@ -1,0 +1,18 @@
+Docker 29.10.1 with BuildKit and Buildx detected on deployment server (localhost).
+Starting deployment of <REDACTED> to localhost.
+Some environment variable values are hidden in this log. To show values that are not locked, go to Environment Variables > Environment values in logs and select "Hide locked values only".
+Preparing container with helper image: docker.io/coollabsio/coolify-helper:1.0.19
+----------------------------------------
+Building docker image started.
+To check the current progress, click on Show Debug Logs.
+Building docker image completed.
+----------------------------------------
+Rolling update started.
+========================================
+Deployment failed: Rolling update failed (App\Exceptions\DeploymentException): Failed to start container: Command execution failed (exit code 1): docker exec aae04ludcjzw2ae7zc2iblrq bash -c ' docker compose --project-name bse9xogegtwhj6biblp3y1tu --project-directory /artifacts/aae04ludcjzw2ae7zc2iblrq -f /artifacts/aae04ludcjzw2ae7zc2iblrq/docker-compose.yaml up --build -d'
+Error: time="2026-12-06T16:40:07Z" level=warning msg="Found orphan containers (bse9xogegtwhj6biblp3y1tu-20261206T163758) for this project. If you removed or renamed this service in your compose file, you can run this command with the --remove-orphans flag to clean it up."
+ Container bse9xogegtwhj6biblp3y1tu-20261206T163957 Creating 
+ service:bse9xogegtwhj6biblp3y1tu-20261206T163957:1 Error response from daemon: authorization denied by plugin ratchet: [R-DEMO-01 rev 20] Memory limit is missing. An unlimited container can use all host RAM and get neighbouring apps OOM-killed. (incident DEMO-01) Fix: Set a memory limit for the app (for example in Coolify: Resource Limits > Maximum Memory Limit). Base it on the app's peak RSS plus some headroom, and keep it at or below half of host RAM. 
+Error response from daemon: authorization denied by plugin ratchet: [R-DEMO-01 rev 20] Memory limit is missing. An unlimited container can use all host RAM and get neighbouring apps OOM-killed. (incident DEMO-01) Fix: Set a memory limit for the app (for example in Coolify: Resource Limits > Maximum Memory Limit). Base it on the app's peak RSS plus some headroom, and keep it at or below half of host RAM.
+========================================
+Deployment failed. Removing the new version of your application.

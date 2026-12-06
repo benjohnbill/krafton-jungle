@@ -1,0 +1,26 @@
+
+[1;36m[15:38:18.951] STEP 1  Baseline: two apps on one 4 GB Coolify server[0m
+NAMES                                      STATUS
+bse9xogegtwhj6biblp3y1tu-20261206T153710   Up 58 seconds
+coolify-sentinel                           Up About a minute (healthy)
+2prwvjwctxduwldfkdrf6ciz-20261206T151625   Up 2 minutes
+coolify-proxy                              Up 33 minutes (healthy)
+coolify                                    Up 34 minutes (healthy)
+coolify-db                                 Up 34 minutes (healthy)
+coolify-redis                              Up 34 minutes (healthy)
+NAME                                       MEM USAGE / LIMIT
+bse9xogegtwhj6biblp3y1tu-20261206T153710   82.16MiB / 3.823GiB
+2prwvjwctxduwldfkdrf6ciz-20261206T151625   460.9MiB / 3.823GiB
+[0;90m[15:38:23.593] billing-api (neighbour B) /health: 200 running restarts=4 oom=false[0m
+[0;90m[15:38:23.624] app limits in Coolify (0 = unlimited, the Coolify default):[0m
+  report-worker: limits_memory=0
+  billing-api: limits_memory=0
+
+[1;36m[15:38:23.511] STEP 2  Incident: a deploy of report-worker arrives through Coolify MCP (tools/call, as Claude Code sends it)[0m
+[0;90m[15:38:27.399] mcp manage_env  {action:"bulk_update", uuid:report-worker, data:{WORKERS:6, WORKER_MB:400}}   (no memory limit set)[0m
+[{"key":"WORKERS"},{"key":"WORKER_MB"}]
+[0;90m[15:38:27.814] mcp deploy {uuid:report-worker}[0m
+[0;90m[15:38:28.181] deployment veouct64n5fcsnyolglrr7l8 queued at 2026-12-06T15:38:27.818Z[0m
+[0;90m[15:38:37.682] new container started: bse9xogegtwhj6biblp3y1tu-20261206T153828[0m
+
+[1;36m[15:38:37.944] Watching the server for 40 s (docker stats + neighbour health)[0m

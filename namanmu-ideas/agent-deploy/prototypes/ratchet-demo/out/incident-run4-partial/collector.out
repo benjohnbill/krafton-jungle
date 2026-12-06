@@ -1,0 +1,72 @@
+16:10:18.481  host avail  2270 MiB | report-worker(new)     0 MiB | billing-api health= 200 restarts=16
+16:10:19.470  host avail  2274 MiB | report-worker(new)     0 MiB | billing-api health= 200 restarts=16
+16:10:20.465  host avail  2267 MiB | report-worker(new)     0 MiB | billing-api health= 200 restarts=16
+16:10:21.541  host avail  2274 MiB | report-worker(new)     0 MiB | billing-api health= 200 restarts=16
+16:10:22.472  host avail  2264 MiB | report-worker(new)     0 MiB | billing-api health= 200 restarts=16
+16:10:23.565  host avail  2225 MiB | report-worker(new)     0 MiB | billing-api health= 200 restarts=16
+16:10:24.473  host avail  2189 MiB | report-worker(new)     0 MiB | billing-api health= 200 restarts=16
+16:10:25.472  host avail  2128 MiB | report-worker(new)     0 MiB | billing-api health= 200 restarts=16
+16:10:26.457  host avail  2106 MiB | report-worker(new)     0 MiB | billing-api health= 200 restarts=16
+16:10:27.478  host avail  2111 MiB | report-worker(new)     0 MiB | billing-api health= 200 restarts=16
+16:10:28.521  host avail  2116 MiB | report-worker(new)     0 MiB | billing-api health= 200 restarts=16
+16:10:29.462  host avail  2134 MiB | report-worker(new)     0 MiB | billing-api health= 200 restarts=16
+16:10:30.488  host avail  2107 MiB | report-worker(new)     0 MiB | billing-api health= 200 restarts=16
+16:10:31.521  host avail  1857 MiB | report-worker(new)   277 MiB | billing-api health= 200 restarts=16
+16:10:32.549  host avail   906 MiB | report-worker(new)  1239 MiB | billing-api health= 200 restarts=16
+16:10:33.702  host avail    45 MiB | report-worker(new)  2201 MiB | billing-api health= 200 restarts=16
+16:10:34.857  host avail   196 MiB | report-worker(new)  2443 MiB | billing-api health=DOWN restarts=17
+16:10:36.340  host avail   201 MiB | report-worker(new)  2441 MiB | billing-api health=DOWN restarts=18
+16:10:37.149  host avail   206 MiB | report-worker(new)  2440 MiB | billing-api health=DOWN restarts=-
+16:10:37.740  host avail   190 MiB | report-worker(new)  2440 MiB | billing-api health=DOWN restarts=19
+16:10:38.769  host avail   200 MiB | report-worker(new)  2441 MiB | billing-api health=DOWN restarts=-
+16:10:39.789  host avail    27 MiB | report-worker(new)  2440 MiB | billing-api health=DOWN restarts=20
+16:10:40.713  host avail   183 MiB | report-worker(new)  2441 MiB | billing-api health=DOWN restarts=-
+16:10:42.095  host avail   179 MiB | report-worker(new)  2441 MiB | billing-api health=DOWN restarts=21
+16:10:42.912  host avail   191 MiB | report-worker(new)  2441 MiB | billing-api health=DOWN restarts=-
+16:10:43.705  host avail   188 MiB | report-worker(new)  2441 MiB | billing-api health=DOWN restarts=-
+16:10:44.729  host avail   184 MiB | report-worker(new)  2441 MiB | billing-api health=DOWN restarts=-
+16:10:45.715  host avail   175 MiB | report-worker(new)  2441 MiB | billing-api health=DOWN restarts=-
+16:10:47.120  host avail   195 MiB | report-worker(new)  2441 MiB | billing-api health=DOWN restarts=-
+16:10:47.690  host avail   184 MiB | report-worker(new)  2441 MiB | billing-api health=DOWN restarts=-
+16:10:48.649  host avail   190 MiB | report-worker(new)  2441 MiB | billing-api health=DOWN restarts=-
+16:10:49.747  host avail   189 MiB | report-worker(new)  2441 MiB | billing-api health=DOWN restarts=-
+16:10:50.653  host avail   196 MiB | report-worker(new)  2441 MiB | billing-api health=DOWN restarts=-
+16:10:51.705  host avail   191 MiB | report-worker(new)  2441 MiB | billing-api health=DOWN restarts=-
+16:10:52.674  host avail   193 MiB | report-worker(new)  2441 MiB | billing-api health=DOWN restarts=-
+16:10:53.707  host avail    80 MiB | report-worker(new)  2441 MiB | billing-api health=DOWN restarts=23
+16:10:54.741  host avail   190 MiB | report-worker(new)  2440 MiB | billing-api health=DOWN restarts=-
+16:10:55.691  host avail   186 MiB | report-worker(new)  2440 MiB | billing-api health=DOWN restarts=-
+16:10:56.706  host avail   186 MiB | report-worker(new)  2440 MiB | billing-api health=DOWN restarts=-
+16:10:57.066  on-call: docker kill bse9xogegtwhj6biblp3y1tu-20261206T161021
+16:10:57.727  host avail  2596 MiB | report-worker(new)     0 MiB | billing-api health=DOWN restarts=-
+16:10:58.673  host avail  2600 MiB | report-worker(new)     0 MiB | billing-api health=DOWN restarts=-
+16:10:59.649  host avail  2632 MiB | report-worker(new)     0 MiB | billing-api health=DOWN restarts=-
+16:11:00.728  host avail  2575 MiB | report-worker(new)     0 MiB | billing-api health=DOWN restarts=-
+16:11:01.689  host avail  2539 MiB | report-worker(new)     0 MiB | billing-api health=DOWN restarts=-
+16:11:02.686  host avail  2600 MiB | report-worker(new)     0 MiB | billing-api health=DOWN restarts=-
+16:11:03.698  host avail  2613 MiB | report-worker(new)     0 MiB | billing-api health=DOWN restarts=-
+16:11:04.749  host avail  2635 MiB | report-worker(new)     0 MiB | billing-api health=DOWN restarts=-
+16:11:05.729  host avail  2606 MiB | report-worker(new)     0 MiB | billing-api health=DOWN restarts=-
+16:11:06.725  host avail  2609 MiB | report-worker(new)     0 MiB | billing-api health=DOWN restarts=-
+16:11:07.681  host avail  2245 MiB | report-worker(new)     0 MiB | billing-api health=DOWN restarts=24
+16:11:08.659  host avail  2304 MiB | report-worker(new)     0 MiB | billing-api health= 200 restarts=24
+16:11:09.711  host avail  2243 MiB | report-worker(new)     0 MiB | billing-api health= 200 restarts=24
+16:11:10.666  host avail  2236 MiB | report-worker(new)     0 MiB | billing-api health= 200 restarts=24
+16:11:11.692  host avail  2318 MiB | report-worker(new)     0 MiB | billing-api health= 200 restarts=24
+16:11:13.094  host avail  2315 MiB | report-worker(new)     0 MiB | billing-api health= 200 restarts=24
+16:11:13.730  host avail  2316 MiB | report-worker(new)     0 MiB | billing-api health= 200 restarts=24
+16:11:14.749  host avail  2322 MiB | report-worker(new)     0 MiB | billing-api health= 200 restarts=24
+16:11:15.740  host avail  2318 MiB | report-worker(new)     0 MiB | billing-api health= 200 restarts=24
+16:11:16.680  host avail  2329 MiB | report-worker(new)     0 MiB | billing-api health= 200 restarts=24
+16:11:17.680  host avail  2338 MiB | report-worker(new)     0 MiB | billing-api health= 200 restarts=24
+16:11:18.712  host avail  2333 MiB | report-worker(new)     0 MiB | billing-api health= 200 restarts=24
+16:11:19.701  host avail  2339 MiB | report-worker(new)     0 MiB | billing-api health= 200 restarts=24
+16:11:20.668  host avail  2334 MiB | report-worker(new)     0 MiB | billing-api health= 200 restarts=24
+16:11:21.703  host avail  2331 MiB | report-worker(new)     0 MiB | billing-api health= 200 restarts=24
+16:11:22.694  host avail  2334 MiB | report-worker(new)     0 MiB | billing-api health= 200 restarts=24
+16:11:23.655  host avail  2327 MiB | report-worker(new)     0 MiB | billing-api health= 200 restarts=24
+16:11:24.719  host avail  2340 MiB | report-worker(new)     0 MiB | billing-api health= 200 restarts=24
+16:11:25.671  host avail  2335 MiB | report-worker(new)     0 MiB | billing-api health= 200 restarts=24
+16:11:26.715  host avail  2337 MiB | report-worker(new)     0 MiB | billing-api health= 200 restarts=24
+16:11:27.796  host avail  2322 MiB | report-worker(new)     0 MiB | billing-api health= 200 restarts=24
+collector done: 2026-12-06T16:10:18.335Z .. 2026-12-06T16:11:28.624Z

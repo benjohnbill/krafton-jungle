@@ -1,0 +1,12 @@
+{
+ "incident_id": "DEMO-01",
+ "format": "cel",
+ "seconds": 8.6,
+ "prompt_sha256": "57f9b440a69d06c93096a3f184a19c8fe35d04e60b0c2462a82e755d3301e8ca",
+ "prompt_chars": 53173,
+ "response": {
+  "decision": "rule",
+  "rule_text": "apiVersion: ratchet/v0\nkind: Gate\nmetadata:\n  id: R-PROPOSED\n  title: Require a bounded memory limit on non-platform app containers\n  template: require-memory-limit\n  tags: [memory, oom, noisy-neighbour]\n  origin: {incident: DEMO-01, proposer: llm}\nspec:\n  mode: audit\n  match: \"!container.platform && !deploy.recreates_verified\"\n  validations:\n    - expression: \"container.memory_bytes > 0\"\n      message: \"Memory limit is missing. An unlimited container can use all host RAM and get neighbouring apps OOM-killed.\"\n    - expression: \"container.memory_bytes <= host.mem_total_bytes / 2\"\n      message: \"Memory limit is above 50% of host RAM.\"\n  fixHint: \"Set a memory limit for the app (for example in Coolify: Resource Limits > Maximum Memory Limit). Base it on the app's peak RSS plus some headroom, and keep it at or below half of host RAM.\"\n",
+  "rationale": "The new report-worker container was created with memory_bytes 0 (no limit) and grew to about 2.4 GiB of RSS. That used up host memory, and the kernel repeatedly OOM-killed the neighbour app billing-api, which then failed health probes. This gate checks the create request and would have refused that container before it started; with a limit of at most half of host RAM, it would have been OOM-killed inside its own limit instead of taking billing-api down. Rollbacks to a previously verified spec are exempt so fixing an incident is never blocked. The rule starts in audit mode because billing-api also runs without a memory limit today, so in enforce mode its next redeploy would be refused until it gets a limit."
+ }
+}

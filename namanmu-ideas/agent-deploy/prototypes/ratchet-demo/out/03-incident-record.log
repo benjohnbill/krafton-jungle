@@ -1,0 +1,16 @@
+{
+ "impact_at": "2026-12-06T16:30:42.546Z",
+ "causal": [
+  "bse9xogegtwhj6biblp3y1tu-20261206T163031"
+ ],
+ "creates": 1,
+ "samples": 70,
+ "events": 39,
+ "oom_victims": [
+  "2prwvjwctxduwldfkdrf6ciz-20261206T151625"
+ ],
+ "kernel_lines": 70,
+ "memory_bytes_of_incident_create": [
+  0
+ ]
+}

@@ -1,0 +1,1 @@
+{"data":{"ok":true,"message":"Deployment request queued.","application_uuid":"bse9xogegtwhj6biblp3y1tu","deployment_uuid":"2elzxindr0cldo0s00skrrrd","force":false,"pull_request_id":0,"next_tools":[{"tool":"get_deployment","args":{"uuid":"2elzxindr0cldo0s00skrrrd","include_log_summary":true},"hint":"Poll status / failure summary"}]}}

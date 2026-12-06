@@ -15,6 +15,18 @@ sources_checked: 2026-12-06
 - 2차(05–07): 1차 결론의 약점을 보고 방향을 운영 쪽으로 옮겼다.
 - 3차(08–10): 2차에서 "있으면 좋은 것"이던 Promotion(사고 → 규칙)을 중심에 두고 다시 확인했다.
 - 검증(11–15): 판정 기준을 먼저 커밋한 뒤 공개 자료와 실험으로 가설을 시험했다.
+- 포지셔닝(16): 슬로건 프레이밍을 원문 고통 언어와 경쟁 문구로 비교하고, 얇은 시제품으로 전체 흐름을 한 번 돌렸다.
+
+## Positioning and demo
+
+[16-positioning.md](16-positioning.md)의 요약이다.
+
+- **추천 프레이밍: Fix-to-rule.** "Fix it once. The server enforces it on every deploy." 부제는 기억 프레이밍("한 번 고친 것은 서버의 규칙이 된다. 누가, 어느 경로로 배포하든.")이다.
+- **근거:** 사람들의 실제 대안은 cron, 스크립트, watchdog이다(우회책 18건). 고통 문장 159개 중 사용자 자신을 탓하는 문장은 19%, 사고 글만 보면 5/112다. 경쟁 9곳 중 "사고 뒤"를 약속하는 곳이 없다. "학습한다"와 "에이전트를 안전하게"는 이미 쓰인다.
+- **지는 프레이밍:** "우리 제품은 실수를 반복하지 않는다"는 증명할 수 없다. "반복되는 실수로 힘들었죠"는 사용자를 탓하고 데이터와 어긋난다. "에이전트 배포가 안전하다"는 가장 붐비고, 유명한 에이전트 사고 대부분은 이 제품이 막지 못한다.
+- **데모 이야기:** 실수한 사람은 없고, 아무도 안 본 기본값(Coolify 메모리 상한 `'0'`)이 원인이다. 마지막 장면은 다른 경로의 같은 설정이 막히는 장면이다.
+- **시제품:** [prototypes/ratchet-demo/](prototypes/ratchet-demo/README.md)에서 사고 → 규칙 제안 → 재생 → 오탐 조정 → 승인 → 다른 경로 차단을 한 번 돌렸다. 강제까지 104 ms(VM 안), `docker run` 거부 68 ms, Coolify 경로는 빌드 뒤 7–9 s에 실패한다. 한계: MCP 호출은 curl이 보냈고, 강제한 규칙은 검증한 규칙의 일부("상한 > 0")다.
+- **팀원 이해도 시험지**는 16의 6절에 있다. 시험은 오라버니가 진행한다.
 
 ## Validation result
 
@@ -310,3 +322,5 @@ Coolify MCP의 `deploy` 도구가 배포 큐를 우회해 롤링 업데이트끼
 | [13-enforcement-spike.md](13-enforcement-spike.md) | H-method-enforce. Docker authorization plugin 실험, Coolify 경로 차단 |
 | [14-rule-proposal-test.md](14-rule-proposal-test.md) | H-method-llm. LLM 규칙 제안과 결정적 검증, YAML + CEL 대 Rego |
 | [15-validation-report.md](15-validation-report.md) | 검증 종합. 문턱 해석, 답하지 못하는 것, MVP 진입 체크리스트 |
+| [16-positioning.md](16-positioning.md) | 슬로건 프레이밍 비교, 고객 언어와 경쟁 문구, 데모 결과, 팀원 이해도 시험지 |
+| [prototypes/ratchet-demo/README.md](prototypes/ratchet-demo/README.md) | 버릴 코드 시제품. 전체 흐름 한 번 실행, 녹화, 재현 방법 |

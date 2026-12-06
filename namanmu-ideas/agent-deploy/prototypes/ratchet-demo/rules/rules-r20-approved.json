@@ -1,0 +1,38 @@
+{
+ "revision": 20,
+ "source": {
+  "proposal": "out/proposals/cel/DEMO-01.json",
+  "title": "Require a bounded memory limit on non-platform app containers",
+  "not_compiled": [
+   "container.memory_bytes <= host.mem_total_bytes / 2"
+  ],
+  "proposed_mode": "audit"
+ },
+ "rules": [
+  {
+   "check": "memory_limit_required",
+   "message": "Memory limit is missing. An unlimited container can use all host RAM and get neighbouring apps OOM-killed. (incident DEMO-01)",
+   "fix_hint": "Set a memory limit for the app (for example in Coolify: Resource Limits > Maximum Memory Limit). Base it on the app's peak RSS plus some headroom, and keep it at or below half of host RAM.",
+   "exempt_image_prefixes": [],
+   "exempt_name_prefixes": [],
+   "exempt_labels": [],
+   "id": "R-DEMO-01-audit",
+   "mode": "audit"
+  },
+  {
+   "check": "memory_limit_required",
+   "message": "Memory limit is missing. An unlimited container can use all host RAM and get neighbouring apps OOM-killed. (incident DEMO-01)",
+   "fix_hint": "Set a memory limit for the app (for example in Coolify: Resource Limits > Maximum Memory Limit). Base it on the app's peak RSS plus some headroom, and keep it at or below half of host RAM.",
+   "exempt_image_prefixes": [
+    "docker.io/coollabsio/coolify-helper:",
+    "coollabsio/coolify-helper:"
+   ],
+   "exempt_name_prefixes": [],
+   "exempt_labels": [
+    "coolify.applicationUuid=2prwvjwctxduwldfkdrf6ciz"
+   ],
+   "id": "R-DEMO-01",
+   "mode": "enforce"
+  }
+ ]
+}

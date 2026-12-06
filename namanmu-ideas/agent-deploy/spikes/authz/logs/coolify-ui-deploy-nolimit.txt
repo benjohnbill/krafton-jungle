@@ -1,0 +1,96 @@
+Love Coolify? Support our work.
+GitHub Sponsors
+No notifications enabled
+Open Notifications
+Coolify
+v4.7.10
+R
+Root Team
+/
+nmm
+/
+production
+/
+nmm-api-new
+Exited
+Links
+Deploy
+Search
+Ctrl+K
+Dashboard
+General
+Domains
+Environment Variables
+Persistent Storage
+Advanced
+Healthcheck
+Runtime Logs
+Deployment Logs
+Terminal
+Files
+Metrics
+Analytics
+Security
+Servers
+Preview Deployments
+Scheduled Tasks
+Webhooks
+Backups
+Resource Operations
+Maintenance Mode
+Resource Limits
+Rollback
+Tags
+Danger Zone
+N
+nmmadmin
+Deployment history
+Filter
+Sort
+Source
+Commit
+Duration
+Server
+Status
+Manual
+HEAD
+00m 08s
+localhost
+11s
+API
+HEAD
+00m 05s
+localhost
+3m
+Failed
+Ctrl+F
+View
+Export
+2026-Dec-06 08:22:04
+Docker 29.10.1 with BuildKit and Buildx detected on deployment server (localhost).
+2026-Dec-06 08:22:04
+Starting deployment of nginx:alpine to localhost.
+2026-Dec-06 08:22:05
+Preparing container with helper image: docker.io/coollabsio/coolify-helper:1.0.19
+2026-Dec-06 08:22:08
+----------------------------------------
+2026-Dec-06 08:22:08
+Rolling update started.
+2026-Dec-06 08:22:08
+Pulling latest images from the registry.
+2026-Dec-06 08:22:11
+========================================
+2026-Dec-06 08:22:11
+Deployment failed: Rolling update failed (App\Exceptions\DeploymentException): Failed to start container: Command execution failed (exit code 1): docker exec t7u7cnqxjbu9265bxquqxxpg bash -c ' docker compose --project-name 02bsjlcgnksb7wfntwmnn3xu --project-directory /artifacts/t7u7cnqxjbu9265bxquqxxpg up --build -d'
+2026-Dec-06 08:22:11
+Error:  Container 02bsjlcgnksb7wfntwmnn3xu-20261206T082203 Creating
+2026-Dec-06 08:22:11
+service:02bsjlcgnksb7wfntwmnn3xu-20261206T082203:1 Error response from daemon: authorization denied by plugin ratchet: [R-0012 rev 11] App containers must set a memory limit (incident: unlimited app starved its neighbours). Fix: docker run --memory 256m | compose: services.<svc>.mem_limit or deploy.resources.limits.memory | Coolify: Resource Limits > Maximum Memory Limit
+2026-Dec-06 08:22:11
+Error response from daemon: authorization denied by plugin ratchet: [R-0012 rev 11] App containers must set a memory limit (incident: unlimited app starved its neighbours). Fix: docker run --memory 256m | compose: services.<svc>.mem_limit or deploy.resources.limits.memory | Coolify: Resource Limits > Maximum Memory Limit
+2026-Dec-06 08:22:11
+========================================
+2026-Dec-06 08:22:11
+Deployment failed. Removing the new version of your application.
+2026-Dec-06 08:22:11
+Gracefully shutting down build container: t7u7cnqxjbu9265bxquqxxpg

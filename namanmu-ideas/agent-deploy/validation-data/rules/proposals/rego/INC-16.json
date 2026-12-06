@@ -1,0 +1,19 @@
+{
+ "incident_id": "INC-16",
+ "format": "rego",
+ "attempts": [
+  {
+   "model": "anthropic/claude-opus-5-5",
+   "effort": null,
+   "outcome": "succeeded"
+  }
+ ],
+ "seconds": 10.0,
+ "prompt_sha256": "f187bd57bcb7f6fadf85ab103a2fc078b73e1f6d107a87dc1df82b3f57c9bcbc",
+ "prompt_chars": 24036,
+ "response": {
+  "decision": "rule",
+  "rule_text": "package ratchet.proposal\n\nimport rego.v1\n\nmeta := {\n\t\"id\": \"R-PROPOSED\",\n\t\"kind\": \"Gate\",\n\t\"title\": \"HTTPS route hosts must resolve to this server before the first certificate request\",\n\t\"template\": \"domain-preflight\",\n\t\"tags\": [\"tls\", \"acme\", \"dns\"],\n\t\"origin\": {\"incident\": \"INC-16\", \"proposer\": \"llm\"},\n\t\"mode\": \"enforce\",\n\t\"requires_facts\": [\"dns\"],\n\t\"for_seconds\": 0,\n\t\"action\": {\"name\": \"\", \"params\": {}},\n}\n\ndeny contains msg if {\n\tsome r in input.container.routes\n\tr.tls\n\tnot r.host in input.deploy.known_hosts\n\tnot points_here(r.host)\n\tmsg := sprintf(\"DNS for %s does not point to this server (%v). Point its A/AAAA record here first, or the Let's Encrypt HTTP-01 check will fail and the proxy may not retry.\", [r.host, input.host.public_ips])\n}\n\npoints_here(h) if {\n\tsome d in input.facts.dns\n\td.host == h\n\tsome ip in d.ips\n\tip in input.host.public_ips\n}",
+  "rationale": "At deploy time, app.example.com resolved to 198.51.100.7, which is not this server's public IP (203.0.113.40). This rule would have blocked the deploy before the one failed certificate request that the proxy never retried. Hosts that already have a valid certificate (known_hosts) are skipped, so normal redeploys and renewals aren't affected; only new HTTPS domains whose DNS doesn't point here yet are blocked. One known false-positive risk: a domain behind a proxying CDN (such as Cloudflare with proxying on) resolves to the CDN's IPs, so a reviewer may want audit mode at first or an exemption for those domains."
+ }
+}

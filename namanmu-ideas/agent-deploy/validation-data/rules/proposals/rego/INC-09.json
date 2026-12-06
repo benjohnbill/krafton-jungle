@@ -1,0 +1,19 @@
+{
+ "incident_id": "INC-09",
+ "format": "rego",
+ "attempts": [
+  {
+   "model": "anthropic/claude-opus-5-5",
+   "effort": null,
+   "outcome": "succeeded"
+  }
+ ],
+ "seconds": 11.1,
+ "prompt_sha256": "31ff989c5163aaddcb6168eac7741015ad3a91256f7ff4d15873e18f08276f14",
+ "prompt_chars": 24318,
+ "response": {
+  "decision": "no_rule",
+  "rule_text": "",
+  "rationale": "The root cause is the value of DATABASE_URL, which has no database name. Rules only see env variable names, never values, so a gate can't tell this create request apart from a correct one; both containers' settings looked normal. A crash-loop guard would detect the restarts by 07:21, but this was a fresh one-click deploy with no earlier working version, so rollback_to_lkg has nothing to roll back to, and restarting or stopping doesn't fix the config. Setting POSTGRES_DB is not an action in the catalog, and a notify-only guard would act after the app was already down, since the outage started at the first deploy."
+ }
+}

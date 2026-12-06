@@ -1,0 +1,19 @@
+{
+ "incident_id": "INC-12",
+ "format": "cel",
+ "attempts": [
+  {
+   "model": "anthropic/claude-opus-5-5",
+   "effort": null,
+   "outcome": "succeeded"
+  }
+ ],
+ "seconds": 8.1,
+ "prompt_sha256": "f15b14a6418cc85a67e40bdcc4c6086134d3f6b3b2da456e152fb66f8e17c3bc",
+ "prompt_chars": 29980,
+ "response": {
+  "decision": "no_rule",
+  "rule_text": "",
+  "rationale": "The cause was the root domain's registration expiring at the registrar, and no field in the input schema tracks domain registration expiry. Every sample before the outage was healthy: TLS certificates had 52 days left, routes returned 200 and there were no DNS errors. A Guard on the NXDOMAIN probe errors or dns_resolution_error signals would only fire after all apps and the dashboard were already down. No catalog action can renew a domain, so the only option would be request_approval with change_domain, and that comes after the outage too. Catching this early would need a new fact or probe for days until domain registration expiry (e.g. from WHOIS/RDAP), which the current format does not have."
+ }
+}

@@ -1,0 +1,12 @@
+status=failed
+Docker 29.10.1 with BuildKit and Buildx detected on deployment server (localhost).
+Starting deployment of nginx:alpine to localhost.
+Preparing container with helper image: docker.io/coollabsio/coolify-helper:1.0.19
+========================================
+Deployment failed: Command execution failed (exit code 125): docker run -d --network 'coolify' --name q3lwqkyrpqe4c75rfzfhxzyh  --rm -v /root/.docker/buildx:/root/.docker/buildx --mount type=bind,source=/etc/ssl/certs/ca-certificates.crt,target=/etc/ssl/certs/coolify-host-ca-certificates.crt,readonly -v /var/run/docker.sock:/var/run/docker.sock  docker.io/coollabsio/coolify-helper:1.0.19
+Error: docker: Error response from daemon: authorization denied by plugin ratchet: [R-0012 rev 10] App containers must set a memory limit (incident: unlimited app starved its neighbours). Fix: docker run --memory 256m | compose: services.<svc>.mem_limit or deploy.resources.limits.memory | Coolify: Resource Limits > Maximum Memory Limit
+
+Run 'docker run --help' for more information
+========================================
+Deployment failed. Removing the new version of your application.
+Gracefully shutting down build container: q3lwqkyrpqe4c75rfzfhxzyh

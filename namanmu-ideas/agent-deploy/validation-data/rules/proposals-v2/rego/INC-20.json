@@ -1,0 +1,19 @@
+{
+ "incident_id": "INC-20",
+ "format": "rego",
+ "attempts": [
+  {
+   "model": "anthropic/claude-opus-5-5",
+   "effort": null,
+   "outcome": "succeeded"
+  }
+ ],
+ "seconds": 9.7,
+ "prompt_sha256": "387bb09a9d0095ee1392d02448fc3164157ce06710e135162b3367cf46cbab4a",
+ "prompt_chars": 27357,
+ "response": {
+  "decision": "rule",
+  "rule_text": "package ratchet.proposal\n\nimport rego.v1\n\nmeta := {\n\t\"id\": \"R-PROPOSED\",\n\t\"kind\": \"Guard\",\n\t\"title\": \"Restore last good proxy config when the proxy rejects a dynamic config file\",\n\t\"template\": \"proxy-config-guard\",\n\t\"tags\": [\"proxy\", \"traefik\", \"platform-self-defect\"],\n\t\"origin\": {\"incident\": \"INC-20\", \"proposer\": \"llm\"},\n\t\"mode\": \"enforce\",\n\t\"for_seconds\": 0,\n\t\"action\": {\"name\": \"restore_proxy_config\", \"params\": {\"container\": \"dokploy-traefik\"}},\n}\n\nfire if {\n\tinput.sample.probes.proxy.config_errors > 0\n}\n",
+  "rationale": "The proxy started rejecting the dynamic config file at 18:10 (config_errors 1, proxy_config_error signal), 20 minutes before the proxy was recreated at 18:30 and every route returned 404. This guard fires on the first sample with a rejected config and restores the last good config, so the recreated proxy would have loaded all 12 routers instead of none. Healthy operation always reports config_errors 0, so the rule should not fire on normal deploys. A Gate can't catch this, because gates can't read proxy health. Mode is set to enforce so the automatic action actually runs."
+ }
+}

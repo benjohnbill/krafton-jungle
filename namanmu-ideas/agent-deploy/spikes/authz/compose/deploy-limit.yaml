@@ -1,0 +1,8 @@
+name: nmmdeploylimit
+services:
+  web:
+    image: nginx:alpine
+    deploy:
+      resources:
+        limits:
+          memory: 128m

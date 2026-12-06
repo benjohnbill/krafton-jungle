@@ -1,0 +1,8 @@
+SIGHUP with typo plugin name at 08:08:00
+nmm-authz-a Exited (1) 10 seconds ago
+time="2026-12-06T08:08:00.044755105Z" level=info msg="Got signal to reload configuration" config-file=/etc/docker/daemon.json
+time="2026-12-06T08:08:00.045141057Z" level=warning msg="Unable to locate plugin: ratchett, retrying in 1s"
+time="2026-12-06T08:08:01.045740128Z" level=warning msg="Unable to locate plugin: ratchett, retrying in 2s"
+time="2026-12-06T08:08:03.046975968Z" level=warning msg="Unable to locate plugin: ratchett, retrying in 4s"
+time="2026-12-06T08:08:07.048066564Z" level=warning msg="Unable to locate plugin: ratchett, retrying in 8s"
+time="2026-12-06T08:08:15.049221579Z" level=fatal msg="Error validating authorization plugin" error="plugin \"ratchett\" not found"

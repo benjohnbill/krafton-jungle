@@ -1,0 +1,19 @@
+{
+ "incident_id": "INC-08",
+ "format": "cel",
+ "attempts": [
+  {
+   "model": "anthropic/claude-opus-5-5",
+   "effort": null,
+   "outcome": "succeeded"
+  }
+ ],
+ "seconds": 11.6,
+ "prompt_sha256": "7b50591d85427530d4fd2e8135f65b7d7f17eb9cac73096f206b65ba1700cbd6",
+ "prompt_chars": 31770,
+ "response": {
+  "decision": "no_rule",
+  "rule_text": "",
+  "rationale": "Every metric stayed flat until the outage began: app memory about 185 MiB, 45% of host memory free, low CPU and load, no OOM kills, no restarts and no signals. The first abnormal reading (504 timeouts at 15:00) was itself the outage users saw, so no Guard condition could fire before impact. A memory limit wouldn't have triggered, and a health check would only flag a hang at the same moment as the proxy timeouts. Since the root cause is unknown, no Gate or Baseline rule can be tied to this failure. A rule that restarts the app after sustained 504s would shorten the outage, but it can only react after users are already affected, so it doesn't meet the requirement."
+ }
+}

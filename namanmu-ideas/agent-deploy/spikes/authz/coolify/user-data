@@ -1,0 +1,10 @@
+#cloud-config
+# Throwaway VM. The SSH key is generated per run (README); the public key below is substituted by run-vm.sh from /cache/id_ed25519.pub.
+users:
+  - name: ubuntu
+    sudo: ALL=(ALL) NOPASSWD:ALL
+    shell: /bin/bash
+    ssh_authorized_keys:
+      - __PUBKEY__
+ssh_pwauth: false
+growpart: {mode: auto, devices: ['/']}

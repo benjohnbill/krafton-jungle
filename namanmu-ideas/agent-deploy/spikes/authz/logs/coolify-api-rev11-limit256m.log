@@ -1,0 +1,11 @@
+status=finished
+Docker 29.10.1 with BuildKit and Buildx detected on deployment server (localhost).
+Starting deployment of nginx:alpine to localhost.
+Preparing container with helper image: docker.io/coollabsio/coolify-helper:1.0.19
+----------------------------------------
+Rolling update started.
+Pulling latest images from the registry.
+New container started.
+Waiting 5 seconds for the proxy to send traffic to the new container.
+Removing old containers.
+Rolling update completed.

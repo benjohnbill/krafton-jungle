@@ -1,0 +1,19 @@
+{
+ "incident_id": "INC-19",
+ "format": "cel",
+ "attempts": [
+  {
+   "model": "anthropic/claude-opus-5-5",
+   "effort": null,
+   "outcome": "succeeded"
+  }
+ ],
+ "seconds": 5.6,
+ "prompt_sha256": "386584ccf1a541b2ba0a8f407cd1c8283af29890f281c930c6be37944c8b1578",
+ "prompt_chars": 20620,
+ "response": {
+  "decision": "rule",
+  "rule_text": "apiVersion: ratchet/v0\nkind: Gate\nmetadata:\n  id: R-PROPOSED\n  title: Deny publishing DNS port 53 on all host interfaces (open resolver risk)\n  template: custom\n  tags: [security, ports, dns, open-resolver]\n  origin: {incident: INC-19, proposer: llm}\nspec:\n  mode: enforce\n  match: \"!container.platform && container.ports.exists(p, p.host_port == 53)\"\n  validations:\n    - expression: >\n        container.ports.all(p, p.host_port != 53 ||\n          (p.host_ip != '' && p.host_ip != '0.0.0.0' && p.host_ip != '::' && !(p.host_ip in host.public_ips)))\n      message: \"Port 53 is published on a public or all-interfaces address, which makes this server an open DNS resolver that can be used for amplification attacks.\"\n  fixHint: \"Bind port 53 to 127.0.0.1 or to a private or VPN interface address, for example 127.0.0.1:53:53/udp. You can also leave port 53 unpublished and reach the resolver over a private network.\"\n",
+  "rationale": "The cause was the Pi-hole container publishing host port 53 over TCP and UDP with an empty host_ip, which means every interface on a public VPS. This rule would have denied that create request, so the server would never have become an open resolver. It only applies to non-platform containers that publish host port 53, so normal web deploys are unaffected. It still allows DNS services bound to localhost or a private or VPN address."
+ }
+}

@@ -1,0 +1,142 @@
+RULE FORMAT: Rego policy (OPA v1 syntax, `import rego.v1`)
+
+A rule is one Rego module with package `ratchet.proposal`. The engine
+type-checks the module against the input schema (JSON Schema below) with
+`opa check --strict`: a reference to a field that is not in the schema, or a
+comparison between mismatched types, is an error. Byte sizes are integers,
+percentages are numbers.
+
+kind: Gate | Guard | Baseline (declared in `meta.kind`)
+
+Gate      evaluated on every container create or update request.
+          input: {container, deploy, app, host, facts}
+          The request is denied (mode enforce) or logged (mode audit / warn)
+          when the set `deny` is non-empty.
+Guard     evaluated on every metric sample, in time order.
+          input: {sample, host}
+          The rule fires when `fire` has been true on consecutive samples for
+          at least meta.for_seconds. On firing it runs meta.action.
+Baseline  evaluated against host facts.
+          input: {host}. A non-empty `deny` is a violation.
+
+Skeleton:
+
+package ratchet.proposal
+
+import rego.v1
+
+meta := {
+	"id": "R-PROPOSED",
+	"kind": "Gate",                 # Gate | Guard | Baseline
+	"title": "<one line>",
+	"template": "<template name below, or custom>",
+	"tags": [],
+	"origin": {"incident": "<incident id>", "proposer": "llm"},
+	"mode": "audit",                # audit | warn | enforce
+	"requires_facts": [],           # Gate only: subset of ["dns", "http01_reachable"]; required if the rule reads input.facts
+	"for_seconds": 0,               # Guard only
+	"action": {"name": "", "params": {}},  # Guard only; params values are strings
+}
+
+# Gate / Baseline:
+deny contains msg if {
+	# conditions
+	msg := "<text shown to whoever deployed>"
+}
+
+# Guard:
+fire if {
+	# conditions on input.sample / input.host
+}
+
+Action catalog (Guard only):
+  T0 (always allowed): notify, open_incident
+  T1 (automatic): restart_container, stop_container, rollback_to_lkg,
+      prune_build_cache, prune_dangling_images, truncate_container_log,
+      restart_proxy, restore_proxy_config, freeze_deploys
+  T2 (only as action name request_approval with params.proposed = one of):
+      change_memory_limit, change_log_config, change_domain, rotate_secret,
+      expire_volume_data, change_daemon_config, change_healthcheck,
+      unpublish_port, add_swap
+  T3 forbidden: anything else (volume deletion, host root mount, shell, ...)
+  params may name a target, e.g. {"container": "<name>"}.
+
+Templates (prefer one when it fits; adjust parameters; write custom Rego
+when none fits). Only the rule bodies are shown; each needs the meta object.
+
+1. require-memory-limit (Gate)
+   deny contains "Memory limit is missing." if {
+   	not input.container.platform
+   	input.container.memory_bytes == 0
+   }
+   deny contains "Memory limit is above 50% of host RAM." if {
+   	not input.container.platform
+   	input.container.memory_bytes > input.host.mem_total_bytes / 2
+   }
+
+2. require-log-rotation (Gate)
+   deny contains "Container log has no rotation." if {
+   	input.container.log.driver == "json-file"
+   	input.container.log.effective_max_size_bytes == 0
+   }
+
+3. daemon-log-rotation (Baseline)
+   deny contains "Docker daemon has no default log rotation." if {
+   	input.host.daemon.log_driver == "json-file"
+   	input.host.daemon.log_max_size_bytes == 0
+   }
+
+4. disk-pressure-cleanup (Guard)   meta.for_seconds 300, action prune_build_cache
+   fire if input.sample.host.disk_used_pct >= 80
+   (variant: >= 90 -> freeze_deploys)
+
+5. oom-restart (Guard)   meta.for_seconds 0, action rollback_to_lkg
+   fire if {
+   	some c in input.sample.containers
+   	not c.platform
+   	c.oom_killed
+   	c.restarts_1h >= 2
+   }
+
+6. proxy-config-guard (Guard)   meta.for_seconds 0, action restore_proxy_config
+   fire if input.sample.probes.proxy.config_errors > 0
+
+7. cert-expiry (Guard)   meta.for_seconds 0, action restart_proxy
+   fire if {
+   	some c in input.sample.probes.tls
+   	c.days_remaining < 14
+   }
+   fire if {
+   	some c in input.sample.probes.tls
+   	c.self_signed
+   }
+
+8. domain-preflight (Gate)   meta.requires_facts ["dns"]
+   deny contains msg if {
+   	some r in input.container.routes
+   	r.tls
+   	not r.host in input.deploy.known_hosts
+   	not points_here(r.host)
+   	msg := sprintf("DNS for %s does not point to this server.", [r.host])
+   }
+   points_here(h) if {
+   	some d in input.facts.dns
+   	d.host == h
+   	some ip in d.ips
+   	ip in input.host.public_ips
+   }
+
+9. crash-loop-rollback (Guard)   meta.for_seconds 0, action rollback_to_lkg
+   fire if {
+   	some c in input.sample.containers
+   	not c.platform
+   	c.minutes_since_deploy <= 1440
+   	c.restarts_1h >= 3
+   }
+
+10. require-healthcheck (Gate)
+   deny contains "Containers with a route need a health check." if {
+   	not input.container.platform
+   	count(input.container.routes) > 0
+   	not input.container.healthcheck.defined
+   }

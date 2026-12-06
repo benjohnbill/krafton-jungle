@@ -1,0 +1,81 @@
+{"id": "P001", "incident_type": "proxy_routing", "recurrence": "no", "workaround": false, "notes": "업그레이드 후 Cloudflare tunnel 경유 전체 502", "repeat_in_post": "no"}
+{"id": "P002", "incident_type": "platform_self_defect", "recurrence": "no", "workaround": false, "notes": "겹친 rolling update가 서로의 컨테이너를 지움. 컨테이너 부재라 proxy_routing·crash_loop가 아님", "repeat_in_post": "no"}
+{"id": "P003", "incident_type": "config_env", "recurrence": "no", "workaround": false, "notes": "자동 업그레이드가 .env 값을 깨뜨려 대시보드 500", "repeat_in_post": "no"}
+{"id": "P004", "incident_type": "oom_runtime", "recurrence": "no", "workaround": false, "notes": "dockerd가 OOM kill. MemoryMax는 사고 전부터 있던 설정", "repeat_in_post": "no"}
+{"id": "P005", "incident_type": "platform_self_defect", "recurrence": "no", "workaround": false, "notes": "업그레이드 후 compose 파일 이미지 줄 누락", "repeat_in_post": "no"}
+{"id": "P006", "incident_type": "proxy_routing", "recurrence": "no", "workaround": false, "notes": "헬스체크가 영구 unhealthy라 프록시가 라우팅하지 않음. 7769는 외부 API timeout으로 빌드 실패", "repeat_in_post": "no"}
+{"id": "P007", "incident_type": "config_env", "recurrence": "no", "workaround": false, "notes": "템플릿의 PGDATA 경로 불일치로 재시작 때 데이터 유실", "repeat_in_post": "no"}
+{"id": "P008", "incident_type": "db_connection", "recurrence": "no", "workaround": false, "notes": "Redis 연결이 10분마다 끊김. 작성자 계정의 Upptime 자동 issue(miners-online/status)는 codebook 규칙상 보고가 아님. 모니터링 운영 근거", "repeat_in_post": "yes"}
+{"id": "P009", "incident_type": "crash_loop", "recurrence": "no", "workaround": false, "notes": "업데이트 후 coolify 컨테이너 Restarting(255)", "repeat_in_post": "no"}
+{"id": "P010", "incident_type": "platform_self_defect", "recurrence": "no", "workaround": true, "notes": "배포가 산발적으로 중간 실패. SSH_MUX_MAX_AGE를 .env에 넣어 빈도를 줄임", "repeat_in_post": "yes"}
+{"id": "P011", "incident_type": "proxy_routing", "recurrence": "no", "workaround": false, "notes": "배포 후 간헐 504. discussions/11257은 같은 발생의 재게시", "repeat_in_post": "yes"}
+{"id": "P012", "incident_type": "crash_loop", "recurrence": "no", "workaround": false, "notes": "Traefik 업그레이드 후 설정 파일 권한 문제로 크래시 루프. 884는 업그레이드 후 PDF 생성 timeout(performance)", "repeat_in_post": "no"}
+{"id": "P013", "incident_type": "proxy_routing", "recurrence": "no", "workaround": false, "notes": "두 번째 도메인 추가 후 라벨 손상으로 502", "repeat_in_post": "no"}
+{"id": "P014", "incident_type": "crash_loop", "recurrence": "no", "workaround": false, "notes": "Coolify 업그레이드 후 SeaweedFS 크래시 루프", "repeat_in_post": "no"}
+{"id": "P015", "incident_type": "platform_self_defect", "recurrence": "no", "workaround": false, "notes": "업그레이드 후 IPv6 파싱 오류로 여러 VPS에서 배포 실패. 538은 Home Assistant 업데이트 후 통합 고장", "repeat_in_post": "no"}
+{"id": "P016", "incident_type": "oom_runtime", "recurrence": "unknown", "workaround": false, "notes": "GitHub 검색이 이 작성자의 글을 하나도 돌려주지 않음(표본 글 포함). 이력 확인 불가로 처리", "repeat_in_post": "no"}
+{"id": "P017", "incident_type": "db_connection", "recurrence": "no", "workaround": false, "notes": "재부팅 후 postgres가 늦게 떠 Dokploy가 연결 거부. 11277은 재시작 후 헬스체크 timeout으로 unhealthy 고착(유사 패턴이나 유형은 다름 [INFERENCE])", "repeat_in_post": "no"}
+{"id": "P018", "incident_type": "platform_self_defect", "recurrence": "no", "workaround": false, "notes": "재부팅 후 Dokploy 핵심 컨테이너 사라짐", "repeat_in_post": "no"}
+{"id": "P019", "incident_type": "proxy_routing", "recurrence": "no", "workaround": false, "notes": "서버 재시작이나 Traefik reload 때마다 도메인이 안 됨", "repeat_in_post": "yes"}
+{"id": "P020", "incident_type": "cert_acme", "recurrence": "no", "workaround": false, "notes": "HTTP-01 불가로 갱신 실패 후 만료. 3069는 같은 발생의 후속 질문이라 제외. 3053·4040은 proxy_routing", "repeat_in_post": "no"}
+{"id": "P021", "incident_type": "platform_self_defect", "recurrence": "no", "workaround": false, "notes": "2FA 검증 504로 패널 로그인 불가", "repeat_in_post": "no"}
+{"id": "P022", "incident_type": "disk_full", "recurrence": "no", "workaround": false, "notes": "Swarm worker 노드 디스크 고갈", "repeat_in_post": "no"}
+{"id": "P023", "incident_type": "proxy_routing", "recurrence": "no", "workaround": false, "notes": "두 네트워크에 붙은 서비스로 Traefik이 낡은 IP로 라우팅, 502", "repeat_in_post": "no"}
+{"id": "P024", "incident_type": "proxy_routing", "recurrence": "no", "workaround": false, "notes": "업데이트 후 패널 bad gateway, 앱 404", "repeat_in_post": "no"}
+{"id": "P025", "incident_type": "crash_loop", "recurrence": "no", "workaround": false, "notes": "dockerd 크래시 후 dokploy-postgres 크래시 루프, 복구 뒤 UI가 설정 화면으로 강제", "repeat_in_post": "no"}
+{"id": "P026", "incident_type": "crash_loop", "recurrence": "no", "workaround": false, "notes": "기본 헬스체크 때문에 Dokploy 재시작 루프. 헬스체크 끄기는 일회성 조치", "repeat_in_post": "no"}
+{"id": "P027", "incident_type": "platform_self_defect", "recurrence": "no", "workaround": false, "notes": "템플릿 설치 중 서버 과부하로 Dokploy 패널 다운(502). 과부하 원인 미확정이라 oom 아님. 계정의 Upptime 자동 issue는 보고가 아님", "repeat_in_post": "no"}
+{"id": "P028", "incident_type": "proxy_routing", "recurrence": "no", "workaround": false, "notes": "패널 502. 2077은 패널 400 오류(platform_self_defect로 봄)", "repeat_in_post": "no"}
+{"id": "P029", "incident_type": "proxy_routing", "recurrence": "yes", "workaround": false, "notes": "재시작 후 첫 요청 504. 3053(업데이트 후 모든 앱 404)도 proxy_routing → 같은 유형 별도 발생", "repeat_in_post": "no"}
+{"id": "P030", "incident_type": "disk_full", "recurrence": "no", "workaround": false, "notes": "기능 요청이지만 디스크가 차서 스택 전체가 내려간 구체적 발생을 서술", "repeat_in_post": "no"}
+{"id": "P031", "incident_type": "crash_loop", "recurrence": "no", "workaround": false, "notes": "CapRover 업그레이드 후 Docker API 버전 불일치로 captain 재시작 루프. 호스트는 바뀌지 않았으므로 host_runtime_drift 아님. discussions/2342는 같은 발생 재게시", "repeat_in_post": "no"}
+{"id": "P032", "incident_type": "crash_loop", "recurrence": "no", "workaround": false, "notes": "captain·nginx·certbot 재시작 루프, 앱 간헐 502, captain 도메인 인증서 만료. 2077(재부팅 후 모든 앱 521)은 proxy_routing으로 봄. caprover#2252(delasource)는 스레드에서 정상 스캔으로 설명돼 codebook 경계 규칙으로 제외하고 순서상 다음 글로 대체", "repeat_in_post": "no"}
+{"id": "P033", "incident_type": "host_runtime_drift", "recurrence": "no", "workaround": false, "notes": "apt upgrade로 Docker가 올라가 API 버전 오류", "repeat_in_post": "no"}
+{"id": "P034", "incident_type": "config_env", "recurrence": "no", "workaround": false, "notes": "업데이트 후 저장해 둔 nginx 템플릿 변수가 맞지 않아 대시보드 500", "repeat_in_post": "no"}
+{"id": "P035", "incident_type": "crash_loop", "recurrence": "no", "workaround": false, "notes": "1.14.2 업그레이드 후 captain 크래시 루프", "repeat_in_post": "no"}
+{"id": "P036", "incident_type": "proxy_routing", "recurrence": "no", "workaround": false, "notes": "같은 스크립트로 새 서버를 띄웠는데 nginx upstream 연결 거부", "repeat_in_post": "no"}
+{"id": "P037", "incident_type": "cert_acme", "recurrence": "no", "workaround": false, "notes": "루트 도메인 만료 후 도메인 교체, SSL 경로 누락으로 nginx bootloop", "repeat_in_post": "no"}
+{"id": "P038", "incident_type": "platform_self_defect", "recurrence": "no", "workaround": false, "notes": "자가 업데이트 후 새 captain이 모든 daemon 호출 실패", "repeat_in_post": "no"}
+{"id": "P039", "incident_type": "crash_loop", "recurrence": "no", "workaround": false, "notes": "captain이 계속 재부팅되거나 안 뜸", "repeat_in_post": "no"}
+{"id": "P040", "incident_type": "crash_loop", "recurrence": "no", "workaround": false, "notes": "재시작 후 가끔 captain 무한 재시작. 161은 Postgres 18 업그레이드 실패(db_migration)", "repeat_in_post": "yes"}
+{"id": "P041", "incident_type": "platform_self_defect", "recurrence": "yes", "workaround": false, "notes": "업데이트 후 긴 비밀번호로 로그인 불가. 2466(업데이트 기능 고장)도 platform_self_defect", "repeat_in_post": "no"}
+{"id": "P042", "incident_type": "cert_acme", "recurrence": "no", "workaround": false, "notes": "certbot 문제로 몇 주째 앱 업데이트가 중단", "repeat_in_post": "no"}
+{"id": "P043", "incident_type": "platform_self_defect", "recurrence": "no", "workaround": false, "notes": "Ubuntu 22.04 업그레이드 후 Dockerfile 빌드 실패. 원인 미확정이라 host_runtime_drift 아님", "repeat_in_post": "no"}
+{"id": "P044", "incident_type": "proxy_routing", "recurrence": "no", "workaround": false, "notes": "빌드 방식을 바꾼 뒤 배포는 성공했지만 도메인에서 301만 돌아옴", "repeat_in_post": "no"}
+{"id": "P045", "incident_type": "host_runtime_drift", "recurrence": "no", "workaround": false, "notes": "유지보수자가 Docker --link 동작 변경을 원인으로 확인. ambassador 재시작 루프", "repeat_in_post": "no"}
+{"id": "P046", "incident_type": "proxy_routing", "recurrence": "no", "workaround": false, "notes": "간헐적으로 잘못된 포트 URL로 리다이렉트", "repeat_in_post": "no"}
+{"id": "P047", "incident_type": "proxy_routing", "recurrence": "no", "workaround": false, "notes": "업그레이드 후 nginx 사전 검증이 기존 설정을 거부", "repeat_in_post": "no"}
+{"id": "P048", "incident_type": "platform_self_defect", "recurrence": "no", "workaround": false, "notes": "0.38 마이그레이션이 파일 소유자를 root로 만들어 ps:rebuild 실패. chown은 일회성 조치", "repeat_in_post": "no"}
+{"id": "P049", "incident_type": "config_env", "recurrence": "no", "workaround": false, "notes": "무인 업그레이드 후 포트 설정 유실. 372는 Docker 29에서 postgres:expose 고장(host_runtime_drift)", "repeat_in_post": "no"}
+{"id": "P050", "incident_type": "config_env", "recurrence": "no", "workaround": false, "notes": "앱 이름 변경 후 포트 매핑 손상", "repeat_in_post": "no"}
+{"id": "P051", "incident_type": "crash_loop", "recurrence": "no", "workaround": false, "notes": "전에 돌던 앱을 새 서버에 배포하니 컨테이너 시작 불가", "repeat_in_post": "no"}
+{"id": "P052", "incident_type": "config_env", "recurrence": "yes", "workaround": false, "notes": "0.38.26 업그레이드가 설정을 되돌림. 8875(0.38.25 마이그레이션에서 설정 변수가 효력을 잃음)도 config_env, 별도 발생", "repeat_in_post": "no"}
+{"id": "P053", "incident_type": "platform_self_defect", "recurrence": "no", "workaround": false, "notes": "rebuild 실패 후 앱 이미지가 나중에 사라짐", "repeat_in_post": "no"}
+{"id": "P054", "incident_type": "crash_loop", "recurrence": "no", "workaround": false, "notes": "며칠 간격으로 앱 컨테이너가 사라지고 rebuild로 회복", "repeat_in_post": "yes"}
+{"id": "P055", "incident_type": "other", "recurrence": "no", "workaround": false, "notes": "집 라우터 다운. 원인 불명", "repeat_in_post": "no"}
+{"id": "P056", "incident_type": "other", "recurrence": "no", "workaround": false, "notes": "Minecraft 서버가 한 번 다운, 원인은 추정뿐. 계정은 여러 subreddit에 일반 질문을 대량 게시해 신뢰도 낮음 [INFERENCE]. 1ombsra도 other", "repeat_in_post": "no"}
+{"id": "P057", "incident_type": "crash_loop", "recurrence": "no", "workaround": true, "notes": "Pi-hole이 하룻밤 50회 이상 크래시. 3단 watchdog을 직접 만듦. 한 밤의 한 사고라 repeat_in_post는 no", "repeat_in_post": "no"}
+{"id": "P058", "incident_type": "cert_acme", "recurrence": "no", "workaround": false, "notes": "502의 확정 원인이 ACME 갱신 실패(Cloudflare Tunnel이 challenge 차단)", "repeat_in_post": "no"}
+{"id": "P059", "incident_type": "external_dependency", "recurrence": "no", "workaround": false, "notes": "IP가 바뀌고 DDNS가 갱신될 때마다 장애", "repeat_in_post": "yes"}
+{"id": "P060", "incident_type": "config_env", "recurrence": "no", "workaround": false, "notes": "ALLOWED_HOSTS 설정 누락이 원인으로 확인", "repeat_in_post": "no"}
+{"id": "P061", "incident_type": "other", "recurrence": "no", "workaround": false, "notes": "호스트 크래시, 원인 불명. 1hzknqm(무작위 재시작)도 other. other끼리는 같은 유형으로 세지 않음. 나머지 3건은 같은 발생의 cross-post", "repeat_in_post": "no"}
+{"id": "P062", "incident_type": "host_runtime_drift", "recurrence": "no", "workaround": false, "notes": "TrueNAS OS 업데이트 후 Portainer와 모든 컨테이너 고장", "repeat_in_post": "no"}
+{"id": "P063", "incident_type": "other", "recurrence": "no", "workaround": false, "notes": "몇 달마다 서버 크래시, 전원 재투입으로 회복. 1pt0vbh는 시스템 hang(performance)", "repeat_in_post": "yes"}
+{"id": "P064", "incident_type": "proxy_routing", "recurrence": "no", "workaround": false, "notes": "재부팅 후 반복되는 502. r/webhosting 글은 같은 발생", "repeat_in_post": "yes"}
+{"id": "P065", "incident_type": "other", "recurrence": "no", "workaround": false, "notes": "RasPi 크래시 후 Nextcloud 파일이 안 보임. r/NextCloud 글은 같은 발생", "repeat_in_post": "no"}
+{"id": "P066", "incident_type": "other", "recurrence": "no", "workaround": false, "notes": "스트리밍 중 호스트 크래시, 재부팅으로 회복. 1of7pxb는 crash_loop로 봄. 계정 신뢰도 낮음 [INFERENCE]", "repeat_in_post": "no"}
+{"id": "P067", "incident_type": "disk_full", "recurrence": "no", "workaround": false, "notes": "Docker 이미지 영역 100%. 1rax22s/1rax2kx(Alpine 설치 중 공간 부족)는 첫 설치라 사고 글 아님", "repeat_in_post": "no"}
+{"id": "P068", "incident_type": "other", "recurrence": "no", "workaround": false, "notes": "무전기 송신 때마다 서버 재시작(하드웨어·전자기 간섭)", "repeat_in_post": "yes"}
+{"id": "P069", "incident_type": "disk_full", "recurrence": "no", "workaround": true, "notes": "tmpfs /tmp가 차서 trivy 실패. TMPDIR drop-in과 MemoryHigh를 영구 설정. swap 알림을 이미 운영", "repeat_in_post": "no"}
+{"id": "P070", "incident_type": "other", "recurrence": "no", "workaround": false, "notes": "NUT 설정 변경 뒤 서버가 계속 재시작. 원인 미확정", "repeat_in_post": "yes"}
+{"id": "P071", "incident_type": "other", "recurrence": "no", "workaround": false, "notes": "정전으로 라우터 설정 초기화", "repeat_in_post": "no"}
+{"id": "P072", "incident_type": "disk_full", "recurrence": "no", "workaround": false, "notes": "LXC 루트 파일시스템이 가득 차 AdGuard 크래시 루프. 교훈은 '가끔 확인'뿐이라 workaround 아님. 나머지 글은 같은 발생의 cross-post", "repeat_in_post": "no"}
+{"id": "P073", "incident_type": "external_dependency", "recurrence": "no", "workaround": false, "notes": "DuckDNS 쪽 문제. 1nwq5o8(큰 파일 업로드 때 서버 크래시)은 other", "repeat_in_post": "no"}
+{"id": "P074", "incident_type": "config_env", "recurrence": "no", "workaround": false, "notes": "재부팅마다 OPNsense가 자동 시작되지 않음. 원인은 autostart 설정", "repeat_in_post": "yes"}
+{"id": "P075", "incident_type": "other", "recurrence": "no", "workaround": false, "notes": "드라이브 read-only, 하드웨어 고장", "repeat_in_post": "no"}
+{"id": "P076", "incident_type": "other", "recurrence": "no", "workaround": false, "notes": "정전 후 미니 PC 고장. 1q5vjy1(Pi-hole 오류, 이전에도 발생)과 1mywpae(ping 급증)는 다른 유형. 나머지 3건은 같은 발생의 cross-post", "repeat_in_post": "no"}
+{"id": "P077", "incident_type": "security", "recurrence": "no", "workaround": true, "notes": "Umami 컨테이너가 CVE로 침해돼 채굴. 이후 UFW 기본 거부를 영구 설정. 후속 HN 글 2건은 같은 발생의 가이드. 원문: https://blog.jakesaunders.dev/my-server-started-mining-monero-this-morning/", "repeat_in_post": "no"}
+{"id": "P078", "incident_type": "oom_runtime", "recurrence": "no", "workaround": true, "notes": "DDoS 중 fail2ban 규칙이 메모리를 다 써 kernel panic. 침해가 아니어서 security 대신 자원 고갈로 분류(경계 사례). XDP 방화벽 데몬을 직접 만듦. 원문: https://liuu.org/posts/ddos/", "repeat_in_post": "no"}
+{"id": "P079", "incident_type": "performance", "recurrence": "no", "workaround": true, "notes": "Coolify 자동 업데이트 후 빌드 1분→4.5분. cache mount로 부분 완화. 대상 유형 밖이라 W에는 넣지 않음. 원문: https://www.loopwerk.io/articles/2025/coolify-docker-layer-caching/", "repeat_in_post": "no"}
+{"id": "P080", "incident_type": "external_dependency", "recurrence": "no", "workaround": false, "notes": "클라우드 제공자가 악성코드 배포로 오인해 서버 정지", "repeat_in_post": "no"}
+{"id": "P081", "incident_type": "performance", "recurrence": "no", "workaround": true, "notes": "AI 스크레이퍼가 Forgejo 서버를 다운시킴. 이전에 줄었다가 4월에 돌아옴. 차단·rate limit을 직접 설정. 50561705는 다른 서버의 다운을 지나가며 언급(유형 불명). 원문: https://jade.ellis.link/blog/2025/05/18/actually-stopping-forgejo-ai-scraping", "repeat_in_post": "yes"}

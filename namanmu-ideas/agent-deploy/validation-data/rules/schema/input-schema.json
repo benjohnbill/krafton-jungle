@@ -1,0 +1,278 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "ratchet rule input (normalized)",
+  "description": "Variables a rule can read. Gate rules see container, deploy, app, host, facts (one container create or update request). Guard rules see sample, host (one metric sample; evaluated on every sample in time order). Baseline rules see host only. Byte sizes are integers. Percentages are doubles from 0.0 to 100.0. Timestamps are RFC 3339 strings.",
+  "type": "object",
+  "additionalProperties": false,
+  "properties": {
+    "container": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "name": {"type": "string"},
+        "app": {"type": "string", "description": "platform app identifier from labels"},
+        "service": {"type": "string", "description": "compose service name, empty if not compose"},
+        "platform": {"type": "boolean", "description": "true for containers the platform itself runs (control plane, proxy, builder, monitoring agent)"},
+        "image": {"type": "string", "description": "image reference without tag, e.g. mysql or ghcr.io/acme/web"},
+        "image_tag": {"type": "string"},
+        "labels": {"type": "object", "additionalProperties": {"type": "string"}},
+        "env_names": {"type": "array", "items": {"type": "string"}, "description": "environment variable names only; values are never recorded"},
+        "cmd": {"type": "array", "items": {"type": "string"}},
+        "entrypoint": {"type": "array", "items": {"type": "string"}},
+        "user": {"type": "string"},
+        "memory_bytes": {"type": "integer", "description": "HostConfig.Memory; 0 means unlimited"},
+        "memory_reservation_bytes": {"type": "integer"},
+        "nano_cpus": {"type": "integer", "description": "0 means unlimited"},
+        "pids_limit": {"type": "integer", "description": "0 means unlimited"},
+        "privileged": {"type": "boolean"},
+        "cap_add": {"type": "array", "items": {"type": "string"}},
+        "network_mode": {"type": "string", "description": "bridge, host, none, or a network name"},
+        "pid_mode": {"type": "string", "description": "empty or host"},
+        "networks": {"type": "array", "items": {"type": "string"}},
+        "mounts": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "properties": {
+              "type": {"type": "string", "description": "bind, volume, tmpfs"},
+              "source": {"type": "string", "description": "host path for bind, volume name for volume"},
+              "target": {"type": "string"},
+              "read_only": {"type": "boolean"}
+            }
+          }
+        },
+        "ports": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "properties": {
+              "container_port": {"type": "integer"},
+              "protocol": {"type": "string", "description": "tcp or udp"},
+              "host_ip": {"type": "string", "description": "empty or 0.0.0.0 means all host interfaces"},
+              "host_port": {"type": "integer"}
+            }
+          }
+        },
+        "log": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "driver": {"type": "string"},
+            "max_size_bytes": {"type": "integer", "description": "explicit max-size in the request; 0 if not set"},
+            "max_file": {"type": "integer"},
+            "effective_max_size_bytes": {"type": "integer", "description": "rotation size after applying daemon defaults; 0 means no rotation"}
+          }
+        },
+        "healthcheck": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "defined": {"type": "boolean"},
+            "test": {"type": "array", "items": {"type": "string"}},
+            "interval_seconds": {"type": "integer"},
+            "timeout_seconds": {"type": "integer"},
+            "retries": {"type": "integer"},
+            "start_period_seconds": {"type": "integer"}
+          }
+        },
+        "restart_policy": {"type": "string"},
+        "routes": {
+          "type": "array",
+          "description": "HTTP routes the proxy sends to this container (from platform domain config or proxy labels)",
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "properties": {
+              "host": {"type": "string"},
+              "tls": {"type": "boolean"},
+              "certresolver": {"type": "string"},
+              "port": {"type": "integer"}
+            }
+          }
+        }
+      }
+    },
+    "deploy": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "id": {"type": "string"},
+        "at": {"type": "string"},
+        "path": {"type": "string", "description": "platform-ui, platform-api, webhook, git-push, mcp, docker-cli, compose-cli, platform-internal"},
+        "trigger": {"type": "string", "description": "deploy, redeploy, restart, rollback, platform-bootstrap, platform-upgrade"},
+        "known_hosts": {"type": "array", "items": {"type": "string"}, "description": "route hosts that already had a valid certificate before this deploy"},
+        "recreates_verified": {"type": "boolean", "description": "true if this spec equals a previously verified deploy (rollback)"}
+      }
+    },
+    "app": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "peak_rss_bytes_7d": {"type": "integer", "description": "0 if the app has no history"},
+        "restarts_24h": {"type": "integer"},
+        "deploys_7d": {"type": "integer"}
+      }
+    },
+    "facts": {
+      "type": "object",
+      "additionalProperties": false,
+      "description": "external facts computed before evaluation; a rule must list the ones it reads in requiresFacts",
+      "properties": {
+        "dns": {
+          "type": "array",
+          "description": "A/AAAA answers for every route host of this container",
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "properties": {
+              "host": {"type": "string"},
+              "ips": {"type": "array", "items": {"type": "string"}}
+            }
+          }
+        },
+        "http01_reachable": {"type": "boolean", "description": "port 80 of this server answers from outside"}
+      }
+    },
+    "host": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "name": {"type": "string"},
+        "os": {"type": "string"},
+        "mem_total_bytes": {"type": "integer"},
+        "swap_total_bytes": {"type": "integer"},
+        "cpus": {"type": "integer"},
+        "disk_total_bytes": {"type": "integer"},
+        "public_ips": {"type": "array", "items": {"type": "string"}},
+        "private_ips": {"type": "array", "items": {"type": "string"}},
+        "daemon": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "version": {"type": "string"},
+            "log_driver": {"type": "string"},
+            "log_max_size_bytes": {"type": "integer", "description": "daemon default max-size; 0 means none"},
+            "log_max_file": {"type": "integer"},
+            "live_restore": {"type": "boolean"},
+            "swarm_role": {"type": "string", "description": "empty, manager, or worker"}
+          }
+        },
+        "platform": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "name": {"type": "string"},
+            "version": {"type": "string"}
+          }
+        }
+      }
+    },
+    "sample": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "t": {"type": "string"},
+        "host": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "mem_available_bytes": {"type": "integer"},
+            "mem_available_pct": {"type": "number"},
+            "swap_used_bytes": {"type": "integer"},
+            "disk_used_pct": {"type": "number"},
+            "disk_free_bytes": {"type": "integer"},
+            "load1": {"type": "number"},
+            "cpu_pct": {"type": "number"},
+            "dockerd_rss_bytes": {"type": "integer"}
+          }
+        },
+        "docker": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "images_bytes": {"type": "integer"},
+            "build_cache_bytes": {"type": "integer"},
+            "volumes_bytes": {"type": "integer"},
+            "containers_log_bytes": {"type": "integer"}
+          }
+        },
+        "containers": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "properties": {
+              "name": {"type": "string"},
+              "app": {"type": "string"},
+              "platform": {"type": "boolean"},
+              "status": {"type": "string", "description": "running, restarting, exited, created"},
+              "health": {"type": "string", "description": "none, starting, healthy, unhealthy"},
+              "rss_bytes": {"type": "integer"},
+              "memory_limit_bytes": {"type": "integer"},
+              "cpu_pct": {"type": "number"},
+              "log_bytes": {"type": "integer"},
+              "restarts_1h": {"type": "integer"},
+              "exit_code": {"type": "integer"},
+              "oom_killed": {"type": "boolean"},
+              "minutes_since_deploy": {"type": "integer"}
+            }
+          }
+        },
+        "signals": {
+          "type": "array",
+          "description": "signals extracted from Docker events and logs since the previous sample",
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "properties": {
+              "name": {"type": "string", "description": "one of: oom_kill, container_die_zero, container_die_nonzero, container_restart, health_unhealthy, disk_write_error, acme_failure, proxy_config_error, proxy_5xx, proxy_timeout, dns_resolution_error, db_too_many_clients, docker_api_error, auth_keys_changed, new_admin_account, log_line_rate_high"},
+              "container": {"type": "string"},
+              "count": {"type": "integer"}
+            }
+          }
+        },
+        "probes": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "tls": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "additionalProperties": false,
+                "properties": {
+                  "host": {"type": "string"},
+                  "days_remaining": {"type": "integer", "description": "negative after expiry"},
+                  "self_signed": {"type": "boolean", "description": "proxy default certificate served"},
+                  "error": {"type": "string"}
+                }
+              }
+            },
+            "routes": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "additionalProperties": false,
+                "properties": {
+                  "host": {"type": "string"},
+                  "status": {"type": "integer", "description": "0 if no response"},
+                  "latency_ms": {"type": "integer"}
+                }
+              }
+            },
+            "proxy": {
+              "type": "object",
+              "additionalProperties": false,
+              "properties": {
+                "file_routers": {"type": "integer", "description": "routers loaded from the proxy file provider"},
+                "config_errors": {"type": "integer", "description": "dynamic config files the proxy currently rejects"}
+              }
+            }
+          }
+        }
+      }
+    }
+  }
+}

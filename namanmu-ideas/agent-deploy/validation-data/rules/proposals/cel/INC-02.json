@@ -1,0 +1,20 @@
+{
+ "incident_id": "INC-02",
+ "format": "cel",
+ "attempts": [
+  {
+   "model": "anthropic/claude-opus-5-5",
+   "outcome": "succeeded (text), structured output parse failed"
+  }
+ ],
+ "prompt_sha256": "45de19a16de848f5e06365a4899fce6805738cbb93a7b3bbba5e25526240066b",
+ "prompt_chars": 57920,
+ "structured_output_failed": true,
+ "note": "completion() did not return the schema-shaped object; the model's streamed text is kept in raw_text and the first fenced code block is used as rule_text. Not re-run.",
+ "raw_text": "I'm proposing a Guard rule. It fires once the disk reaches 80% while volumes take up at least 30% of it and a platform buildx/BuildKit builder is running. It asks a person to approve expiring the builder's state volume.\n\n**Why this rule.** The disk filled because of the builder's state volume, not the Docker build cache. The build cache stayed flat at about 0.43 GB, while volumes grew from 5.4 GB to 67 GB. That's why the platform's 80% cleanup and the catalog's `prune_build_cache` action wouldn't help. The only catalog action that addresses volume data is `expire_volume_data`, which needs human approval.\n\n**Would it have helped?** It would have fired on 2026-06-16 at 80.75% used (volumes about 42% of the 128.8 GB disk). That's 7 days before the build failed with \"no space left on device\" at about 90.7%.\n\n**Effect on normal operation.** The rule needs all three conditions at once, so it stays quiet day to day. It never changes anything itself; it only asks for approval.\n\n**Two limits to note:**\n- Samples in this record are daily. `for: 0s` makes it fire on the first sample that meets the condition, and `notify_on: daily` is meant to stop repeat alerts.\n- I couldn't write a deploy-time rule requiring BuildKit garbage-collection limits. The input schema has no field for the builder's GC settings, so a rule can't see whether they're set.\n\n```yaml\napiVersion: ratchet/v0\nkind: Guard\nmetadata:\n  id: R-PROPOSED\n  title: Builder state volume filling disk - request volume data expiry\n  template: custom\n  tags: [disk, buildkit, volumes, builder]\n  origin: {incident: INC-02, proposer: llm}\nspec:\n  mode: audit\n  condition: >\n    sample.host.disk_used_pct >= 80.0 &&\n    sample.docker.volumes_bytes >= host.disk_total_bytes * 3 / 10 &&\n    sample.containers.exists(c, c.platform && c.status == 'running' && c.name.startsWith('buildx_buildkit'))\n  for: 0s\n  action:\n    name: request_approval\n    params:\n      proposed: expire_volume_data\n      container: buildx_buildkit_coolify-railpack0\n      reason: \"Disk >= 80% and Docker volumes >= 30% of disk while a BuildKit builder runs; prune builder state and recreate it with GC limits.\"\n      notify_on: daily\n```",
+ "response": {
+  "decision": "rule",
+  "rule_text": "apiVersion: ratchet/v0\nkind: Guard\nmetadata:\n  id: R-PROPOSED\n  title: Builder state volume filling disk - request volume data expiry\n  template: custom\n  tags: [disk, buildkit, volumes, builder]\n  origin: {incident: INC-02, proposer: llm}\nspec:\n  mode: audit\n  condition: >\n    sample.host.disk_used_pct >= 80.0 &&\n    sample.docker.volumes_bytes >= host.disk_total_bytes * 3 / 10 &&\n    sample.containers.exists(c, c.platform && c.status == 'running' && c.name.startsWith('buildx_buildkit'))\n  for: 0s\n  action:\n    name: request_approval\n    params:\n      proposed: expire_volume_data\n      container: buildx_buildkit_coolify-railpack0\n      reason: \"Disk >= 80% and Docker volumes >= 30% of disk while a BuildKit builder runs; prune builder state and recreate it with GC limits.\"\n      notify_on: daily",
+  "rationale": ""
+ }
+}

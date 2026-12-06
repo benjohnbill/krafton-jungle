@@ -1,0 +1,15 @@
+rev1 enforce, no limit	denied	0.029s	[R-0012 rev 1]
+rev2 audit, no limit	allowed	0.526s	
+rev3 enforce min=128MiB, 64m	denied	0.038s	[R-0012 rev 3]
+rev3 enforce min=128MiB, 256m	allowed	0.531s	
+rev4 invalid JSON, 64m (expect rev3 kept)	denied	0.025s	[R-0012 rev 3]
+rule file deleted, 64m (expect rev3 kept)	denied	0.027s	[R-0012 rev 3]
+rev5 enforce, no limit	denied	0.025s	[R-0012 rev 5]
+rev5 enforce, 64m	allowed	0.519s	
+dockerd pid before=36 after=36 (same => no restart)
+2026/12/06 07:45:42.057209 rules: loaded revision 1 (1 rules)
+2026/12/06 07:45:42.091400 rules: loaded revision 2 (1 rules)
+2026/12/06 07:45:42.644559 rules: loaded revision 3 (1 rules)
+2026/12/06 07:45:43.213750 rules: invalid file: unexpected end of JSON input (keeping revision 3)
+2026/12/06 07:45:43.245338 rules: stat: stat /etc/ratchet/rules.json: no such file or directory (keeping revision 3)
+2026/12/06 07:45:43.281019 rules: loaded revision 5 (1 rules)

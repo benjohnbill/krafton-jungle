@@ -1,0 +1,9 @@
+# nmm-authz-f: dockerd start with authorization-plugins=[ratchet] and no plugin process
+time="2026-12-06T07:44:48.285083878Z" level=info msg="Starting up"
+time="2026-12-06T07:44:48.621771718Z" level=info msg="Docker daemon" commit=54cd494 containerd-snapshotter=true storage-driver=overlayfs version=29.10.1
+time="2026-12-06T07:44:48.621948791Z" level=warning msg="Unable to locate plugin: ratchet, retrying in 1s"
+time="2026-12-06T07:44:49.623174534Z" level=warning msg="Unable to locate plugin: ratchet, retrying in 2s"
+time="2026-12-06T07:44:51.623833767Z" level=warning msg="Unable to locate plugin: ratchet, retrying in 4s"
+time="2026-12-06T07:44:55.624815995Z" level=warning msg="Unable to locate plugin: ratchet, retrying in 8s"
+time="2026-12-06T07:45:03.626306312Z" level=info msg="Daemon shutdown complete" error="failed to validate authorization plugin: plugin \"ratchet\" not found"
+failed to validate authorization plugin: plugin "ratchet" not found

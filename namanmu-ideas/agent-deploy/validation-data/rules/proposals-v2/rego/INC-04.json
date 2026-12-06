@@ -1,0 +1,19 @@
+{
+ "incident_id": "INC-04",
+ "format": "rego",
+ "attempts": [
+  {
+   "model": "anthropic/claude-opus-5-5",
+   "effort": null,
+   "outcome": "succeeded"
+  }
+ ],
+ "seconds": 7.6,
+ "prompt_sha256": "c89141a718c915abb5c8832234f7296434026fa79b579a03a946fe1b50cba60b",
+ "prompt_chars": 61364,
+ "response": {
+  "decision": "rule",
+  "rule_text": "package ratchet.proposal\n\nimport rego.v1\n\nmeta := {\n\t\"id\": \"R-PROPOSED\",\n\t\"kind\": \"Guard\",\n\t\"title\": \"Prune dangling images when disk passes 80% and images dominate usage\",\n\t\"template\": \"disk-pressure-cleanup\",\n\t\"tags\": [\"disk\", \"images\"],\n\t\"origin\": {\"incident\": \"INC-04\", \"proposer\": \"llm\"},\n\t\"mode\": \"audit\",\n\t\"for_seconds\": 300,\n\t\"action\": {\"name\": \"prune_dangling_images\", \"params\": {}},\n}\n\nfire if {\n\tinput.sample.host.disk_used_pct >= 80\n\tinput.sample.docker.images_bytes > input.sample.docker.build_cache_bytes\n}\n",
+  "rationale": "I'm proposing a Guard rule. On this server, disk use went up about 2.3% a day for three weeks, and almost all of the growth was Docker images: build cache stayed at 1.6 GB while images grew from 18 GB to 43 GB. Those are most likely the untagged images left behind by each git push, though the record doesn't show how many were dangling. The rule would have fired around 2024-04-13, eight days before the disk filled and both parallel pushes failed, and pruned dangling images. That should free space without touching tagged images, volumes or app config, unlike the manual `docker system prune -a` that came before the config loss. Normal operation stays below 80%, so the rule shouldn't fire on routine samples. It starts in audit mode so it can be checked before it's enforced."
+ }
+}

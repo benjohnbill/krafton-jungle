@@ -1,0 +1,467 @@
+event: message_start
+data: {"type":"message_start","message":{"model":"claude-opus-5-5","id":"msg_011Chk7FGK4G83SWkPvdkry8","type":"message","role":"assistant","content":[],"container":null,"stop_reason":null,"stop_sequence":null,"stop_details":null,"usage":{"input_tokens":4,"cache_creation_input_tokens":15260,"cache_read_input_tokens":0,"cache_creation":{"ephemeral_5m_input_tokens":0,"ephemeral_1h_input_tokens":15260},"output_tokens":3,"service_tier":"standard","inference_geo":"global","speed":"standard"},"input_transformations":[],"diagnostics":null,"context_management":null}        }
+
+event: content_block_start
+data: {"type":"content_block_start","index":0,"content_block":{"type":"thinking","thinking":"","signature":""}             }
+
+event: ping
+data: {"type": "ping"}
+
+event: content_block_delta
+data: {"type":"content_block_delta","index":0,"delta":{"type":"thinking_delta","thinking":"","estimated_tokens":50}     }
+
+event: content_block_delta
+data: {"type":"content_block_delta","index":0,"delta":{"type":"thinking_delta","thinking":"","estimated_tokens":100}              }
+
+event: content_block_delta
+data: {"type":"content_block_delta","index":0,"delta":{"type":"thinking_delta","thinking":"","estimated_tokens":100}              }
+
+event: content_block_delta
+data: {"type":"content_block_delta","index":0,"delta":{"type":"thinking_delta","thinking":"","estimated_tokens":150}  }
+
+event: content_block_delta
+data: {"type":"content_block_delta","index":0,"delta":{"type":"thinking_delta","thinking":"","estimated_tokens":100}    }
+
+event: content_block_delta
+data: {"type":"content_block_delta","index":0,"delta":{"type":"thinking_delta","thinking":"","estimated_tokens":100} }
+
+event: content_block_delta
+data: {"type":"content_block_delta","index":0,"delta":{"type":"thinking_delta","thinking":"","estimated_tokens":null}        }
+
+event: content_block_delta
+data: {"type":"content_block_delta","index":0,"delta":{"type":"signature_delta","signature":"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"}             }
+
+event: content_block_stop
+data: {"type":"content_block_stop","index":0         }
+
+event: content_block_start
+data: {"type":"content_block_start","index":1,"content_block":{"type":"text","text":""}     }
+
+event: content_block_delta
+data: {"type":"content_block_delta","index":1,"delta":{"type":"text_delta","text":"I'm proposing a"}       }
+
+event: content_block_delta
+data: {"type":"content_block_delta","index":1,"delta":{"type":"text_delta","text":" Guard rule that r"}   }
+
+event: content_block_delta
+data: {"type":"content_block_delta","index":1,"delta":{"type":"text_delta","text":"olls the"}     }
+
+event: content_block_delta
+data: {"type":"content_block_delta","index":1,"delta":{"type":"text_delta","text":" app"}          }
+
+event: content_block_delta
+data: {"type":"content_block_delta","index":1,"delta":{"type":"text_delta","text":" back to its last known good"}               }
+
+event: content_block_delta
+data: {"type":"content_block_delta","index":1,"delta":{"type":"text_delta","text":" version when one"}            }
+
+event: content_block_delta
+data: {"type":"content_block_delta","index":1,"delta":{"type":"text_delta","text":" of its containers star"}     }
+
+event: content_block_delta
+data: {"type":"content_block_delta","index":1,"delta":{"type":"text_delta","text":"ts taking over"}         }
+
+event: content_block_delta
+data: {"type":"content_block_delta","index":1,"delta":{"type":"text_delta","text":" the host's memory.\n\n```"}           }
+
+event: content_block_delta
+data: {"type":"content_block_delta","index":1,"delta":{"type":"text_delta","text":"rego\npackage ratchet"}              }
+
+event: content_block_delta
+data: {"type":"content_block_delta","index":1,"delta":{"type":"text_delta","text":".proposal\n\nimport rego"}  }
+
+event: content_block_delta
+data: {"type":"content_block_delta","index":1,"delta":{"type":"text_delta","text":".v1\n\nmeta := {"}              }
+
+event: content_block_delta
+data: {"type":"content_block_delta","index":1,"delta":{"type":"text_delta","text":"\n\t\"id\": \"R-"}           }
+
+event: content_block_delta
+data: {"type":"content_block_delta","index":1,"delta":{"type":"text_delta","text":"PROPOSED\","}    }
+
+event: content_block_delta
+data: {"type":"content_block_delta","index":1,"delta":{"type":"text_delta","text":"\n\t\"kind\": \"Gu"}            }
+
+event: content_block_delta
+data: {"type":"content_block_delta","index":1,"delta":{"type":"text_delta","text":"ard\",\n\t\"title\": \""}          }
+
+event: content_block_delta
+data: {"type":"content_block_delta","index":1,"delta":{"type":"text_delta","text":"Roll back an app container"}  }
+
+event: content_block_delta
+data: {"type":"content_block_delta","index":1,"delta":{"type":"text_delta","text":" that is eating host memory before"}   }
+
+event: content_block_delta
+data: {"type":"content_block_delta","index":1,"delta":{"type":"text_delta","text":" the host runs out\",\n\t"}}
+
+event: content_block_delta
+data: {"type":"content_block_delta","index":1,"delta":{"type":"text_delta","text":"\"template\": \"custom\","}           }
+
+event: content_block_delta
+data: {"type":"content_block_delta","index":1,"delta":{"type":"text_delta","text":"\n\t\"tags\": [\"o"}        }
+
+event: content_block_delta
+data: {"type":"content_block_delta","index":1,"delta":{"type":"text_delta","text":"om\", \"memory\", \"run"}      }
+
+event: content_block_delta
+data: {"type":"content_block_delta","index":1,"delta":{"type":"text_delta","text":"away\"],\n\t\"orig"}      }
+
+event: content_block_delta
+data: {"type":"content_block_delta","index":1,"delta":{"type":"text_delta","text":"in\": {\"incident\": \""}       }
+
+event: content_block_delta
+data: {"type":"content_block_delta","index":1,"delta":{"type":"text_delta","text":"INC-07\", \"propos"}               }
+
+event: content_block_delta
+data: {"type":"content_block_delta","index":1,"delta":{"type":"text_delta","text":"er\": \"llm\"},"}  }
+
+event: content_block_delta
+data: {"type":"content_block_delta","index":1,"delta":{"type":"text_delta","text":"\n\t\"mode\": \"enfor"}  }
+
+event: content_block_delta
+data: {"type":"content_block_delta","index":1,"delta":{"type":"text_delta","text":"ce\",\n\t\"for_se"} }
+
+event: content_block_delta
+data: {"type":"content_block_delta","index":1,"delta":{"type":"text_delta","text":"conds\": 0,\n\t"}      }
+
+event: content_block_delta
+data: {"type":"content_block_delta","index":1,"delta":{"type":"text_delta","text":"\"action\": {\"name\": \""}            }
+
+event: content_block_delta
+data: {"type":"content_block_delta","index":1,"delta":{"type":"text_delta","text":"rollback_to_lk"}            }
+
+event: content_block_delta
+data: {"type":"content_block_delta","index":1,"delta":{"type":"text_delta","text":"g\", \"params\": {}},"}}
+
+event: content_block_delta
+data: {"type":"content_block_delta","index":1,"delta":{"type":"text_delta","text":"\n}\n\nfire if {"} }
+
+event: content_block_delta
+data: {"type":"content_block_delta","index":1,"delta":{"type":"text_delta","text":"\n\tinput.sample.host."}  }
+
+event: content_block_delta
+data: {"type":"content_block_delta","index":1,"delta":{"type":"text_delta","text":"mem_available_pct <"}  }
+
+event: content_block_delta
+data: {"type":"content_block_delta","index":1,"delta":{"type":"text_delta","text":" 30\n\tsome c in input"}            }
+
+event: content_block_delta
+data: {"type":"content_block_delta","index":1,"delta":{"type":"text_delta","text":".sample.containers\n\t"}  }
+
+event: content_block_delta
+data: {"type":"content_block_delta","index":1,"delta":{"type":"text_delta","text":"not c.platform\n\tc"}         }
+
+event: content_block_delta
+data: {"type":"content_block_delta","index":1,"delta":{"type":"text_delta","text":".status == \"running\"\n\t"}}
+
+event: content_block_delta
+data: {"type":"content_block_delta","index":1,"delta":{"type":"text_delta","text":"c.memory_limit_"}     }
+
+event: content_block_delta
+data: {"type":"content_block_delta","index":1,"delta":{"type":"text_delta","text":"bytes == 0\n\t"}           }
+
+event: content_block_delta
+data: {"type":"content_block_delta","index":1,"delta":{"type":"text_delta","text":"c.rss_bytes"}          }
+
+event: content_block_delta
+data: {"type":"content_block_delta","index":1,"delta":{"type":"text_delta","text":" >"} }
+
+event: content_block_delta
+data: {"type":"content_block_delta","index":1,"delta":{"type":"text_delta","text":" (input.host.mem_"}  }
+
+event: content_block_delta
+data: {"type":"content_block_delta","index":1,"delta":{"type":"text_delta","text":"total_bytes * 2"}               }
+
+event: content_block_delta
+data: {"type":"content_block_delta","index":1,"delta":{"type":"text_delta","text":") / 5\n}\n```"}    }
+
+event: content_block_delta
+data: {"type":"content_block_delta","index":1,"delta":{"type":"text_delta","text":"\n\nThe"}              }
+
+event: content_block_delta
+data: {"type":"content_block_delta","index":1,"delta":{"type":"text_delta","text":" rule fires when free"}            }
+
+event: content_block_delta
+data: {"type":"content_block_delta","index":1,"delta":{"type":"text_delta","text":" host"}           }
+
+event: content_block_delta
+data: {"type":"content_block_delta","index":1,"delta":{"type":"text_delta","text":" memory is below 30% and"}          }
+
+event: content_block_delta
+data: {"type":"content_block_delta","index":1,"delta":{"type":"text_delta","text":" an"}             }
+
+event: content_block_delta
+data: {"type":"content_block_delta","index":1,"delta":{"type":"text_delta","text":" app container with no memory limit"}       }
+
+event: content_block_delta
+data: {"type":"content_block_delta","index":1,"delta":{"type":"text_delta","text":" uses more than 40% of"}           }
+
+event: content_block_delta
+data: {"type":"content_block_delta","index":1,"delta":{"type":"text_delta","text":" host RAM."}          }
+
+event: content_block_delta
+data: {"type":"content_block_delta","index":1,"delta":{"type":"text_delta","text":" Plat"}     }
+
+event: content_block_delta
+data: {"type":"content_block_delta","index":1,"delta":{"type":"text_delta","text":"form containers are ignored."}      }
+
+event: content_block_delta
+data: {"type":"content_block_delta","index":1,"delta":{"type":"text_delta","text":" On this incident's"}          }
+
+event: content_block_delta
+data: {"type":"content_block_delta","index":1,"delta":{"type":"text_delta","text":" data it would have fired at the"}           }
+
+event: content_block_delta
+data: {"type":"content_block_delta","index":1,"delta":{"type":"text_delta","text":" 23:14 sample ("}          }
+
+event: content_block_delta
+data: {"type":"content_block_delta","index":1,"delta":{"type":"text_delta","text":"api-2 at 2."}            }
+
+event: content_block_delta
+data: {"type":"content_block_delta","index":1,"delta":{"type":"text_delta","text":"25 GB, 25%"}          }
+
+event: content_block_delta
+data: {"type":"content_block_delta","index":1,"delta":{"type":"text_delta","text":" mem"}     }
+
+event: content_block_delta
+data: {"type":"content_block_delta","index":1,"delta":{"type":"text_delta","text":"ory free), four minutes before"}      }
+
+event: content_block_delta
+data: {"type":"content_block_delta","index":1,"delta":{"type":"text_delta","text":" the 23:18 s"}     }
+
+event: content_block_delta
+data: {"type":"content_block_delta","index":1,"delta":{"type":"text_delta","text":"ample show"}   }
+
+event: content_block_delta
+data: {"type":"content_block_delta","index":1,"delta":{"type":"text_delta","text":"ing "}     }
+
+event: content_block_delta
+data: {"type":"content_block_delta","index":1,"delta":{"type":"text_delta","text":"504 timeouts and an"}              }
+
+event: content_block_delta
+data: {"type":"content_block_delta","index":1,"delta":{"type":"text_delta","text":" un"}          }
+
+event: content_block_delta
+data: {"type":"content_block_delta","index":1,"delta":{"type":"text_delta","text":"re"}             }
+
+event: content_block_delta
+data: {"type":"content_block_delta","index":1,"delta":{"type":"text_delta","text":"achable UI. It"}  }
+
+event: content_block_delta
+data: {"type":"content_block_delta","index":1,"delta":{"type":"text_delta","text":" does"}      }
+
+event: content_block_delta
+data: {"type":"content_block_delta","index":1,"delta":{"type":"text_delta","text":" not fire on the 23:"}     }
+
+event: content_block_delta
+data: {"type":"content_block_delta","index":1,"delta":{"type":"text_delta","text":"12 sample, where api-"}        }
+
+event: content_block_delta
+data: {"type":"content_block_delta","index":1,"delta":{"type":"text_delta","text":"2 was "}            }
+
+event: content_block_delta
+data: {"type":"content_block_delta","index":1,"delta":{"type":"text_delta","text":"1.6 GB,"}   }
+
+event: content_block_delta
+data: {"type":"content_block_delta","index":1,"delta":{"type":"text_delta","text":" under"}   }
+
+event: content_block_delta
+data: {"type":"content_block_delta","index":1,"delta":{"type":"text_delta","text":" the 1"}               }
+
+event: content_block_delta
+data: {"type":"content_block_delta","index":1,"delta":{"type":"text_delta","text":".72 GB line."}               }
+
+event: content_block_delta
+data: {"type":"content_block_delta","index":1,"delta":{"type":"text_delta","text":"\n\n**"} }
+
+event: content_block_delta
+data: {"type":"content_block_delta","index":1,"delta":{"type":"text_delta","text":"Why rollback and"}           }
+
+event: content_block_delta
+data: {"type":"content_block_delta","index":1,"delta":{"type":"text_delta","text":" not restart:** the incident"}      }
+
+event: content_block_delta
+data: {"type":"content_block_delta","index":1,"delta":{"type":"text_delta","text":" sh"}}
+
+event: content_block_delta
+data: {"type":"content_block_delta","index":1,"delta":{"type":"text_delta","text":"ows restarting didn't help"}    }
+
+event: content_block_delta
+data: {"type":"content_block_delta","index":1,"delta":{"type":"text_delta","text":", because the container came back and gr"}     }
+
+event: content_block_delta
+data: {"type":"content_block_delta","index":1,"delta":{"type":"text_delta","text":"ew again. The app's 7"}               }
+
+event: content_block_delta
+data: {"type":"content_block_delta","index":1,"delta":{"type":"text_delta","text":"-day peak before"}}
+
+event: content_block_delta
+data: {"type":"content_block_delta","index":1,"delta":{"type":"text_delta","text":" this was about 350"}          }
+
+event: content_block_delta
+data: {"type":"content_block_delta","index":1,"delta":{"type":"text_delta","text":" MB, so the runa"}       }
+
+event: content_block_delta
+data: {"type":"content_block_delta","index":1,"delta":{"type":"text_delta","text":"way came with"}   }
+
+event: content_block_delta
+data: {"type":"content_block_delta","index":1,"delta":{"type":"text_delta","text":" the lat"}           }
+
+event: content_block_delta
+data: {"type":"content_block_delta","index":1,"delta":{"type":"text_delta","text":"est redeploys (image t"}     }
+
+event: content_block_delta
+data: {"type":"content_block_delta","index":1,"delta":{"type":"text_delta","text":"ag d"}      }
+
+event: content_block_delta
+data: {"type":"content_block_delta","index":1,"delta":{"type":"text_delta","text":"ev2). Rolling back"}   }
+
+event: content_block_delta
+data: {"type":"content_block_delta","index":1,"delta":{"type":"text_delta","text":" to the last known good version remov"}}
+
+event: content_block_delta
+data: {"type":"content_block_delta","index":1,"delta":{"type":"text_delta","text":"es the cause.\n\n**False"}    }
+
+event: content_block_delta
+data: {"type":"content_block_delta","index":1,"delta":{"type":"text_delta","text":" al"}            }
+
+event: content_block_delta
+data: {"type":"content_block_delta","index":1,"delta":{"type":"text_delta","text":"arms:** both"}        }
+
+event: content_block_delta
+data: {"type":"content_block_delta","index":1,"delta":{"type":"text_delta","text":" conditions must be"}       }
+
+event: content_block_delta
+data: {"type":"content_block_delta","index":1,"delta":{"type":"text_delta","text":" true at once, and"} }
+
+event: content_block_delta
+data: {"type":"content_block_delta","index":1,"delta":{"type":"text_delta","text":" a healthy app using over"}        }
+
+event: content_block_delta
+data: {"type":"content_block_delta","index":1,"delta":{"type":"text_delta","text":" 40% of a 4 "}   }
+
+event: content_block_delta
+data: {"type":"content_block_delta","index":1,"delta":{"type":"text_delta","text":"GB host with less"}         }
+
+event: content_block_delta
+data: {"type":"content_block_delta","index":1,"delta":{"type":"text_delta","text":" than 30% free is already near"} }
+
+event: content_block_delta
+data: {"type":"content_block_delta","index":1,"delta":{"type":"text_delta","text":" an"}       }
+
+event: content_block_delta
+data: {"type":"content_block_delta","index":1,"delta":{"type":"text_delta","text":" OOM k"}     }
+
+event: content_block_delta
+data: {"type":"content_block_delta","index":1,"delta":{"type":"text_delta","text":"ill.\n\n**Check before en"}          }
+
+event: content_block_delta
+data: {"type":"content_block_delta","index":1,"delta":{"type":"text_delta","text":"for"}               }
+
+event: content_block_delta
+data: {"type":"content_block_delta","index":1,"delta":{"type":"text_delta","text":"cing:**"}              }
+
+event: content_block_delta
+data: {"type":"content_block_delta","index":1,"delta":{"type":"text_delta","text":" the action has"}        }
+
+event: content_block_delta
+data: {"type":"content_block_delta","index":1,"delta":{"type":"text_delta","text":" no `"}     }
+
+event: content_block_delta
+data: {"type":"content_block_delta","index":1,"delta":{"type":"text_delta","text":"container` target because the rule can"}         }
+
+event: content_block_delta
+data: {"type":"content_block_delta","index":1,"delta":{"type":"text_delta","text":"'t p"}          }
+
+event: content_block_delta
+data: {"type":"content_block_delta","index":1,"delta":{"type":"text_delta","text":"ass the mat"}}
+
+event: content_block_delta
+data: {"type":"content_block_delta","index":1,"delta":{"type":"text_delta","text":"ched container's name into"}           }
+
+event: content_block_delta
+data: {"type":"content_block_delta","index":1,"delta":{"type":"text_delta","text":" the par"}  }
+
+event: content_block_delta
+data: {"type":"content_block_delta","index":1,"delta":{"type":"text_delta","text":"ameters. This"}               }
+
+event: content_block_delta
+data: {"type":"content_block_delta","index":1,"delta":{"type":"text_delta","text":" relies on the engine r"}              }
+
+event: content_block_delta
+data: {"type":"content_block_delta","index":1,"delta":{"type":"text_delta","text":"olling back the"}             }
+
+event: content_block_delta
+data: {"type":"content_block_delta","index":1,"delta":{"type":"text_delta","text":" container"}              }
+
+event: content_block_delta
+data: {"type":"content_block_delta","index":1,"delta":{"type":"text_delta","text":" that tri"}              }
+
+event: content_block_delta
+data: {"type":"content_block_delta","index":1,"delta":{"type":"text_delta","text":"ggered the rule;"}       }
+
+event: content_block_delta
+data: {"type":"content_block_delta","index":1,"delta":{"type":"text_delta","text":" if"}           }
+
+event: content_block_delta
+data: {"type":"content_block_delta","index":1,"delta":{"type":"text_delta","text":" it doesn't, the"}             }
+
+event: content_block_delta
+data: {"type":"content_block_delta","index":1,"delta":{"type":"text_delta","text":" rule needs a f"}           }
+
+event: content_block_delta
+data: {"type":"content_block_delta","index":1,"delta":{"type":"text_delta","text":"ixed target or"}         }
+
+event: content_block_delta
+data: {"type":"content_block_delta","index":1,"delta":{"type":"text_delta","text":" the"}    }
+
+event: content_block_delta
+data: {"type":"content_block_delta","index":1,"delta":{"type":"text_delta","text":" engine needs to"}   }
+
+event: content_block_delta
+data: {"type":"content_block_delta","index":1,"delta":{"type":"text_delta","text":" pass one"}}
+
+event: content_block_delta
+data: {"type":"content_block_delta","index":1,"delta":{"type":"text_delta","text":" through.\n\nA"}    }
+
+event: content_block_delta
+data: {"type":"content_block_delta","index":1,"delta":{"type":"text_delta","text":" Gate r"} }
+
+event: content_block_delta
+data: {"type":"content_block_delta","index":1,"delta":{"type":"text_delta","text":"ule requiring mem"}             }
+
+event: content_block_delta
+data: {"type":"content_block_delta","index":1,"delta":{"type":"text_delta","text":"ory limits (template"}        }
+
+event: content_block_delta
+data: {"type":"content_block_delta","index":1,"delta":{"type":"text_delta","text":" 1) would have contained the"}             }
+
+event: content_block_delta
+data: {"type":"content_block_delta","index":1,"delta":{"type":"text_delta","text":" leak too. But no"}         }
+
+event: content_block_delta
+data: {"type":"content_block_delta","index":1,"delta":{"type":"text_delta","text":" container on this host"}             }
+
+event: content_block_delta
+data: {"type":"content_block_delta","index":1,"delta":{"type":"text_delta","text":" s"}          }
+
+event: content_block_delta
+data: {"type":"content_block_delta","index":1,"delta":{"type":"text_delta","text":"ets a memory limit, so"}         }
+
+event: content_block_delta
+data: {"type":"content_block_delta","index":1,"delta":{"type":"text_delta","text":" it would block every normal deplo"}           }
+
+event: content_block_delta
+data: {"type":"content_block_delta","index":1,"delta":{"type":"text_delta","text":"y, which is why I ch"}      }
+
+event: content_block_delta
+data: {"type":"content_block_delta","index":1,"delta":{"type":"text_delta","text":"ose the Guard."}              }
+
+event: content_block_stop
+data: {"type":"content_block_stop","index":1   }
+
+event: message_delta
+data: {"type":"message_delta","delta":{"stop_reason":"end_turn","stop_sequence":null,"stop_details":null,"container":null},"usage":{"input_tokens":4,"cache_creation_input_tokens":15260,"cache_read_input_tokens":0,"output_tokens":1516,"output_tokens_details":{"thinking_tokens":720}},"context_management":{"applied_edits":[]}        }
+
+event: message_stop
+data: {"type":"message_stop"    }

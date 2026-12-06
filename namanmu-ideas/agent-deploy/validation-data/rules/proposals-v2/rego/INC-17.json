@@ -1,0 +1,19 @@
+{
+ "incident_id": "INC-17",
+ "format": "rego",
+ "attempts": [
+  {
+   "model": "anthropic/claude-opus-5-5",
+   "effort": null,
+   "outcome": "succeeded"
+  }
+ ],
+ "seconds": 18.4,
+ "prompt_sha256": "53964822146d5ba9845bdb79af9c359cffb214fcb704f1fa002a6c27a1efdbe7",
+ "prompt_chars": 21182,
+ "response": {
+  "decision": "rule",
+  "rule_text": "package ratchet.proposal\n\nimport rego.v1\n\nmeta := {\n\t\"id\": \"R-PROPOSED\",\n\t\"kind\": \"Guard\",\n\t\"title\": \"Roll back a fresh deploy whose route returns sustained proxy 502/504\",\n\t\"template\": \"custom\",\n\t\"tags\": [\"proxy\", \"routing\", \"502\"],\n\t\"origin\": {\"incident\": \"INC-17\", \"proposer\": \"llm\"},\n\t\"mode\": \"audit\",\n\t\"requires_facts\": [],\n\t\"for_seconds\": 120,\n\t\"action\": {\"name\": \"rollback_to_lkg\", \"params\": {}},\n}\n\nfire if {\n\tsome c in input.sample.containers\n\tnot c.platform\n\tc.status == \"running\"\n\tc.minutes_since_deploy <= 60\n\tsome s in input.sample.signals\n\ts.name == \"proxy_5xx\"\n\ts.container == c.name\n\ts.count > 0\n\tsome r in input.sample.probes.routes\n\tr.status in {502, 504}\n}\n",
+  "rationale": "The cause was the app listening on only one of its two network addresses. A create request can't show which address an app listens on, so a Gate would either block many working multi-network deploys or depend on settings specific to Next.js. This Guard rolls back a container deployed less than 60 minutes ago when the proxy has reported 502s for it and a route probe has returned 502 or 504 for 2 minutes in a row. That would have ended this outage after about 2 minutes instead of leaving it until the next deploy. Starting up (probe status 0) and normal operation don't match, so the false-positive risk is low. It starts in audit mode."
+ }
+}

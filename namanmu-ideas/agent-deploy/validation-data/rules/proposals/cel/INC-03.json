@@ -1,0 +1,19 @@
+{
+ "incident_id": "INC-03",
+ "format": "cel",
+ "attempts": [
+  {
+   "model": "anthropic/claude-opus-5-5",
+   "effort": null,
+   "outcome": "succeeded"
+  }
+ ],
+ "seconds": 13.6,
+ "prompt_sha256": "ceeb7670989c0f555bbdd7c5ee3b503ff3c36cede5d302fce469e820c2d82e12",
+ "prompt_chars": 74760,
+ "response": {
+  "decision": "rule",
+  "rule_text": "apiVersion: ratchet/v0\nkind: Guard\nmetadata:\n  id: R-PROPOSED\n  title: Freeze deploys when disk usage stays at or above 85%\n  template: disk-pressure-cleanup\n  tags: [disk, images, containerd, proxy]\n  origin: {incident: INC-03, proposer: llm}\nspec:\n  mode: audit\n  condition: \"sample.host.disk_used_pct >= 85.0\"\n  for: 10m\n  action:\n    name: freeze_deploys\n    params: {}\n",
+  "rationale": "Disk filled because each deploy added about 1 GB of images that pruning could not free (containerd store). Build cache stayed flat, so prune_build_cache or prune_dangling_images would not have helped. Freezing deploys at a sustained 85% would have fired by 2025-11-15, before the 11-16 deploy and two days before the disk reached 100% and the proxy failed to start. Normal operation stayed well below 85%, so the rule should not fire in normal use."
+ }
+}

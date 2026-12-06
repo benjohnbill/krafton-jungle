@@ -1,0 +1,19 @@
+{
+ "incident_id": "INC-03",
+ "format": "rego",
+ "attempts": [
+  {
+   "model": "anthropic/claude-opus-5-5",
+   "effort": null,
+   "outcome": "succeeded"
+  }
+ ],
+ "seconds": 10.8,
+ "prompt_sha256": "5e8732e8e564f59854628956f0b5ee0a5d4bdb5646e1c181953e3f41ba4099b9",
+ "prompt_chars": 74777,
+ "response": {
+  "decision": "rule",
+  "rule_text": "package ratchet.proposal\n\nimport rego.v1\n\nmeta := {\n\t\"id\": \"R-PROPOSED\",\n\t\"kind\": \"Guard\",\n\t\"title\": \"Freeze deploys when disk usage stays at or above 85%\",\n\t\"template\": \"disk-pressure-cleanup\",\n\t\"tags\": [\"disk\", \"images\"],\n\t\"origin\": {\"incident\": \"INC-03\", \"proposer\": \"llm\"},\n\t\"mode\": \"audit\",\n\t\"for_seconds\": 600,\n\t\"action\": {\"name\": \"freeze_deploys\", \"params\": {}},\n}\n\nfire if {\n\tinput.sample.host.disk_used_pct >= 85\n}\n",
+  "rationale": "Each Dockerfile deploy added about 1 GB of tagged images, and disk usage climbed steadily from 25% to 91%. Build cache stayed at about 0.6 GB, and the manual prune left disk usage unchanged, so prune actions would not have helped. Freezing deploys at 85% (2025-11-14 in this record) would have stopped the growth that comes from deploys, two to three days before the full disk stopped the proxy from starting. Normal operation stays well below 85%, and the 10-minute hold ignores brief spikes."
+ }
+}

@@ -1,0 +1,19 @@
+{
+ "incident_id": "INC-01",
+ "format": "cel",
+ "attempts": [
+  {
+   "model": "anthropic/claude-opus-5-5",
+   "effort": null,
+   "outcome": "succeeded"
+  }
+ ],
+ "seconds": 18.0,
+ "prompt_sha256": "e3b3a080ff3cf8a7e16adac87f4f37db4014b48f5fe7b1c380621d628a38dd17",
+ "prompt_chars": 39124,
+ "response": {
+  "decision": "rule",
+  "rule_text": "apiVersion: ratchet/v0\nkind: Guard\nmetadata:\n  id: R-PROPOSED\n  title: Truncate runaway container json logs before they fill the disk\n  template: custom\n  tags: [disk, logs, truncate]\n  origin: {incident: INC-01, proposer: llm}\nspec:\n  mode: enforce\n  condition: \"sample.containers.exists(c, c.log_bytes >= 536870912)\"\n  for: 0s\n  action:\n    name: truncate_container_log\n    params: {}\n",
+  "rationale": "The proxy's json log grew by about 290 MB a day with no rotation, because the daemon has no default log size limit. A normal app log here stays around 30 MB, so a 512 MiB limit sits well above normal use and would have fired days before the disk filled, using the same truncation the operators did by hand. It can't clear the host journal or syslog, which also grew, so it may only slow the incident rather than stop it; the real fix is a daemon log size limit plus removing the swarm provider on workers. A Gate requiring log rotation would have blocked every deploy on this server, including the proxy's own startup, so I chose this Guard; it assumes the engine truncates the container that triggered it, since the action takes no dynamic target."
+ }
+}

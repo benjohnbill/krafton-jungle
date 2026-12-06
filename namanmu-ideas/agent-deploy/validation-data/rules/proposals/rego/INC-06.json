@@ -1,0 +1,19 @@
+{
+ "incident_id": "INC-06",
+ "format": "rego",
+ "attempts": [
+  {
+   "model": "anthropic/claude-opus-5-5",
+   "effort": null,
+   "outcome": "succeeded"
+  }
+ ],
+ "seconds": 12.4,
+ "prompt_sha256": "113759ec87dad513c96f759d4b6104e08f79311b359363d2af31c3e7ecfec7e1",
+ "prompt_chars": 26727,
+ "response": {
+  "decision": "rule",
+  "rule_text": "package ratchet.proposal\n\nimport rego.v1\n\nmeta := {\n\t\"id\": \"R-PROPOSED\",\n\t\"kind\": \"Guard\",\n\t\"title\": \"Stop the running build helper when host memory runs out during a build\",\n\t\"template\": \"custom\",\n\t\"tags\": [\"oom\", \"build\", \"memory\"],\n\t\"origin\": {\"incident\": \"INC-06\", \"proposer\": \"llm\"},\n\t\"mode\": \"enforce\",\n\t\"for_seconds\": 0,\n\t\"action\": {\"name\": \"stop_container\", \"params\": {\"app\": \"coolify-helper\"}},\n}\n\nbuild_running if {\n\tsome c in input.sample.containers\n\tc.platform\n\tc.app == \"coolify-helper\"\n\tc.status == \"running\"\n\tc.minutes_since_deploy <= 60\n}\n\nfire if {\n\tbuild_running\n\tinput.sample.host.mem_available_pct < 10\n\tinput.sample.host.swap_used_bytes == 0\n}\n",
+  "rationale": "A gate can't catch this. The build runs inside the platform's own coolify-helper container, which never has a memory limit, so a gate that denied that would block every normal deploy. This guard only fires while a build helper started in the last 60 minutes is running and the host has less than 10% memory available with no swap in use. In this incident that happened at 18:04 (4.38%), one sample before the 504s at 18:05, and stopping the build helper is what ended the incident by hand. Normal builds and normal operation stayed above 38% available in this record. Before enforcing, check two things: that stop_container accepts an app target here, since the helper's container name is random, and that the build process actually stops when the helper is stopped."
+ }
+}

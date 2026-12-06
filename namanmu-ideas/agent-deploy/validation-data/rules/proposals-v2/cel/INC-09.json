@@ -1,0 +1,19 @@
+{
+ "incident_id": "INC-09",
+ "format": "cel",
+ "attempts": [
+  {
+   "model": "anthropic/claude-opus-5-5",
+   "effort": null,
+   "outcome": "succeeded"
+  }
+ ],
+ "seconds": 10.3,
+ "prompt_sha256": "21f81a1a8a6dab38d354cab3dbdddba73862c30727e8c4536ffb9a64696188aa",
+ "prompt_chars": 24366,
+ "response": {
+  "decision": "no_rule",
+  "rule_text": "",
+  "rationale": "The root cause is the value of DATABASE_URL, which is missing a database name. Rules only see environment variable names, not values, and the names in this deploy looked normal, so no Gate could have blocked it. A crash-loop Guard can't fix it either: this was the app's first deploy, so there is nothing to roll back to, a restart keeps the same bad setting, and notify/open_incident only reports the problem after the route was already returning 502s. The fix belongs in the one-click umami template, which should include the database name in the URL it builds."
+ }
+}

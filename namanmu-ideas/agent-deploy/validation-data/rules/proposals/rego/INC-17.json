@@ -1,0 +1,19 @@
+{
+ "incident_id": "INC-17",
+ "format": "rego",
+ "attempts": [
+  {
+   "model": "anthropic/claude-opus-5-5",
+   "effort": null,
+   "outcome": "succeeded"
+  }
+ ],
+ "seconds": 11.0,
+ "prompt_sha256": "111f0185c5167cfef96bf2b86924526b833d497797dca1ac8b9e159a0ff43148",
+ "prompt_chars": 21115,
+ "response": {
+  "decision": "rule",
+  "rule_text": "package ratchet.proposal\n\nimport rego.v1\n\nmeta := {\n\t\"id\": \"R-PROPOSED\",\n\t\"kind\": \"Gate\",\n\t\"title\": \"Routed containers on multiple networks must pin the proxy network\",\n\t\"template\": \"custom\",\n\t\"tags\": [\"proxy\", \"routing\", \"networks\"],\n\t\"origin\": {\"incident\": \"INC-17\", \"proposer\": \"llm\"},\n\t\"mode\": \"audit\",\n\t\"requires_facts\": [],\n\t\"for_seconds\": 0,\n\t\"action\": {\"name\": \"\", \"params\": {}},\n}\n\npinned_network := input.container.labels[\"traefik.docker.network\"]\n\ndeny contains msg if {\n\tnot input.container.platform\n\tcount(input.container.routes) > 0\n\tcount(input.container.networks) > 1\n\tnot pinned_network\n\tmsg := sprintf(\"Container %s has an HTTP route and is attached to %d networks (%v) but has no traefik.docker.network label. The proxy may dial an address the app does not listen on, which causes intermittent 502s. Set traefik.docker.network to the proxy network, or attach the container to one network only.\", [input.container.name, count(input.container.networks), input.container.networks])\n}\n\ndeny contains msg if {\n\tnot input.container.platform\n\tcount(input.container.routes) > 0\n\tcount(input.container.networks) > 1\n\tpinned_network\n\tnot pinned_network in input.container.networks\n\tmsg := sprintf(\"The traefik.docker.network label on %s is set to %s, which is not one of the container's networks %v.\", [input.container.name, pinned_network, input.container.networks])\n}",
+  "rationale": "The 502s happened because the routed container was attached to two networks (dokploy-network and myapp_default) without saying which one the proxy should use. On each deploy the proxy picked one of the two IPs, and sometimes it picked 10.0.1.12, which the app was not listening on. This rule checks every container create or update. It flags a routed container that is on more than one network and either has no traefik.docker.network label or has a label naming a network the container is not on. Had it been in place, it would have flagged the d-myapp-9 deploy before any 502s. Containers on a single network, or with a correct label, pass, so normal deploys are unaffected. The rule starts in audit mode so you can measure how many existing multi-network compose apps it flags before switching to enforce."
+ }
+}

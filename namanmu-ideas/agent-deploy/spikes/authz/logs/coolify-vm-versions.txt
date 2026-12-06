@@ -1,0 +1,4 @@
+client 29.10.1 server 29.10.1 api 1.57
+Docker Compose version v5.8.1
+Ubuntu 24.04.5 LTS
+6.8.0-147-generic

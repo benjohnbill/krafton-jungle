@@ -1,19 +1,33 @@
 ---
 scope: 나만무 아이디어 조사 — 에이전트 중심 셀프호스팅 배포 플랫폼
-role: 결론과 팀 회의용 결정 질문. 근거는 01–10 문서에 있다
+role: 결론과 팀 회의용 결정 질문. 근거는 01–15 문서에 있다
 updated: 2026-12-06
 sources_checked: 2026-12-06
 ---
 
 # agent-deploy: research summary
 
-조사 설계는 [00-design.md](00-design.md)에 있다. 이 문서는 결론만 모은다. 모든 사실 주장은 01–10 문서의 출처를 따른다. `[INFERENCE]`는 조사자의 추론이다.
+조사 설계는 [00-design.md](00-design.md)에 있다. 이 문서는 결론만 모은다. 모든 사실 주장은 01–15 문서의 출처를 따른다. `[INFERENCE]`는 조사자의 추론이다.
 
-조사는 세 차례 했다.
+조사는 세 차례, 검증은 한 차례 했다.
 
 - 1차(01–04): "에이전트가 배포하는 셀프호스팅 플랫폼"의 빈자리를 확인했다.
 - 2차(05–07): 1차 결론의 약점을 보고 방향을 운영 쪽으로 옮겼다.
 - 3차(08–10): 2차에서 "있으면 좋은 것"이던 Promotion(사고 → 규칙)을 중심에 두고 다시 확인했다.
+- 검증(11–15): 판정 기준을 먼저 커밋한 뒤 공개 자료와 실험으로 가설을 시험했다.
+
+## Validation result
+
+[15-validation-report.md](15-validation-report.md)의 요약이다.
+
+| Hypothesis | 판정 (11 기준) | 핵심 |
+|---|---|---|
+| H-problem | Hold | 우회책 18건, 관련 도구 7개로 "이미 시간을 쓴다"는 근거는 강하다. 같은 사고의 재발률은 공개 자료로 3.9%(엄격) – 21.1%(넓게)이고, 분모를 볼 수 없다 |
+| H-method-enforce | Pass | Docker authorization plugin이 Coolify UI, API, MCP를 포함한 6개 경로를 모두 막았다. 지연은 잡음 안이고 규칙 변경에 재시작이 필요 없다. Coolify helper 예외가 retag로 우회되는 문제가 남았다 |
+| H-method-llm | Hold | 형식 통과 100%, 재생 92–100%. 제안 규칙의 오탐률이 14–33%다. 오탐은 오탐 검사 단계에서 모두 드러났다 |
+| H-solution | 시험하지 않음 | 실제 사용자가 써야 한다. MVP 평가로 넘긴다 |
+
+11의 종합 규칙에 따르면 MVP 계획으로 넘어간다. 실험으로 정할 수 없는 선택(위협 모델, 대상 사용자, 인터뷰 여부, 시험 사용자)과 MVP 진입 체크리스트는 15에 있다.
 
 ## Verdict
 
@@ -291,3 +305,8 @@ Coolify MCP의 `deploy` 도구가 배포 큐를 우회해 롤링 업데이트끼
 | [08-incident-to-rule-landscape.md](08-incident-to-rule-landscape.md) | Q8. 사고를 강제 규칙으로 바꾸는 제품이 있는지 경쟁 확인 |
 | [09-shared-rule-sets.md](09-shared-rule-sets.md) | Q9. 공유 규칙 세트 선례, 신뢰와 보안, 지속 가능성 |
 | [10-ratchet-design.md](10-ratchet-design.md) | Q10. 규칙 형식, 승격 파이프라인, 5주 범위, 데모 루프 |
+| [11-validation-criteria.md](11-validation-criteria.md) | 검증 판정 기준. 데이터 수집 전에 커밋 |
+| [12-problem-evidence.md](12-problem-evidence.md) | H-problem. 공개 글 81건, 재발, 우회책, 도구, 분류 일치도 |
+| [13-enforcement-spike.md](13-enforcement-spike.md) | H-method-enforce. Docker authorization plugin 실험, Coolify 경로 차단 |
+| [14-rule-proposal-test.md](14-rule-proposal-test.md) | H-method-llm. LLM 규칙 제안과 결정적 검증, YAML + CEL 대 Rego |
+| [15-validation-report.md](15-validation-report.md) | 검증 종합. 문턱 해석, 답하지 못하는 것, MVP 진입 체크리스트 |

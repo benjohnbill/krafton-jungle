@@ -1,0 +1,19 @@
+{
+ "incident_id": "INC-06",
+ "format": "cel",
+ "attempts": [
+  {
+   "model": "anthropic/claude-opus-5-5",
+   "effort": null,
+   "outcome": "succeeded"
+  }
+ ],
+ "seconds": 17.0,
+ "prompt_sha256": "1f6208de53742197dae940663c0e1ff259f5513998703db58edea6155fa20bab",
+ "prompt_chars": 26710,
+ "response": {
+  "decision": "rule",
+  "rule_text": "apiVersion: ratchet/v0\nkind: Guard\nmetadata:\n  id: R-PROPOSED\n  title: Stop a runaway build when host memory is nearly exhausted\n  template: custom\n  tags: [oom, build, memory, coolify-helper]\n  origin: {incident: INC-06, proposer: llm}\nspec:\n  mode: enforce\n  condition: >\n    sample.host.mem_available_pct < 10.0 &&\n    sample.host.dockerd_rss_bytes > 2147483648 &&\n    sample.containers.exists(c, c.platform && c.app == 'coolify-helper' && c.status == 'running')\n  for: 0s\n  action:\n    name: stop_container\n    params: {app: \"coolify-helper\"}\n",
+  "rationale": "The build ran inside the Docker daemon's BuildKit, not in a container a Gate can limit: the daemon's memory grew from 0.3 GB to 3.9 GB while the helper container stayed at about 60 MB. A Gate on memory limits would never have triggered. This Guard fires when free memory is under 10%, the daemon is using more than 2 GB, and the build helper container is running. In the incident that happened at 18:04, one minute before the dashboard returned 504, and stopping the helper should cancel the build. Normal operation had more than 50% memory free and the daemon at about 0.3 GB, and the helper only runs during builds. Before enforcing, confirm that stop_container can target the helper by app (its name changes every build) and that stopping it actually ends the build."
+ }
+}

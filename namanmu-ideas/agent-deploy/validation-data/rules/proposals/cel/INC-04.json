@@ -1,0 +1,19 @@
+{
+ "incident_id": "INC-04",
+ "format": "cel",
+ "attempts": [
+  {
+   "model": "anthropic/claude-opus-5-5",
+   "effort": null,
+   "outcome": "succeeded"
+  }
+ ],
+ "seconds": 11.2,
+ "prompt_sha256": "caa202b73367b0742cedbc24fbe19471f0552fec10001b41c2c068f5cc1948ee",
+ "prompt_chars": 61155,
+ "response": {
+  "decision": "rule",
+  "rule_text": "apiVersion: ratchet/v0\nkind: Guard\nmetadata:\n  id: R-PROPOSED\n  title: Prune dangling images when disk passes 80% and images dominate usage\n  template: disk-pressure-cleanup\n  tags: [disk, images, dokku]\n  origin: {incident: INC-04, proposer: llm}\nspec:\n  mode: audit\n  condition: \"sample.host.disk_used_pct >= 80.0 && sample.docker.images_bytes > sample.docker.build_cache_bytes\"\n  for: 5m\n  action:\n    name: prune_dangling_images\n    params: {}\n",
+  "rationale": "Each push added about 1.15 GiB of images (18 GiB to 43 GiB) while build cache stayed flat at 1.5 GiB, so pruning build cache would free too little and pruning dangling images is the right fix. This rule would have fired around 2024-04-13/14 at 81–84% disk, about a week before the parallel pushes failed, which assumes old Dokku builds are left untagged. Unlike the manual `docker system prune -a` that came before the config loss, this prune never touches volumes or images in use. Normal operation stays below 80%, so the rule shouldn't fire then."
+ }
+}

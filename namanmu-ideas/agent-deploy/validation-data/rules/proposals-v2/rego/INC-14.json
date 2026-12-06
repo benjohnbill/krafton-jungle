@@ -1,0 +1,19 @@
+{
+ "incident_id": "INC-14",
+ "format": "rego",
+ "attempts": [
+  {
+   "model": "anthropic/claude-opus-5-5",
+   "effort": null,
+   "outcome": "succeeded"
+  }
+ ],
+ "seconds": 12.2,
+ "prompt_sha256": "9c45b4ba99b8758ee90ad983c5c28181ab5330d1c7941815bdb2cf818d3acc65",
+ "prompt_chars": 24449,
+ "response": {
+  "decision": "no_rule",
+  "rule_text": "",
+  "rationale": "The cause was an apt upgrade outside the platform that moved Docker to 29.0.2. That version no longer accepts the API version (1.43) that the CapRover 1.14.0 container uses. Gate rules never ran because no deploy happened. A Baseline or Guard rule could only see the problem after dockerd had restarted and the platform container was already crash-looping. None of the automatic actions can fix it: restarting, rolling back an unchanged platform spec, or freezing deploys don't help. The only real fix (change_daemon_config or a Docker downgrade) needs approval and comes after users are affected. Prevention belongs outside this rule format: hold the docker-ce packages at their current version, or upgrade CapRover before Docker."
+ }
+}

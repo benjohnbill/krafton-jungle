@@ -1,0 +1,19 @@
+{
+ "incident_id": "INC-17",
+ "format": "cel",
+ "attempts": [
+  {
+   "model": "anthropic/claude-opus-5-5",
+   "effort": null,
+   "outcome": "succeeded"
+  }
+ ],
+ "seconds": 15.4,
+ "prompt_sha256": "6ecb8c4800ebef084618558d1d5dadf4695252e1f66379b57f69edc5ec93ff63",
+ "prompt_chars": 21165,
+ "response": {
+  "decision": "rule",
+  "rule_text": "apiVersion: ratchet/v0\nkind: Guard\nmetadata:\n  id: R-PROPOSED\n  title: Roll back a fresh deploy whose route returns sustained proxy 502s while the container runs\n  template: custom\n  tags: [proxy, 502, routing, networks, rollback]\n  origin: {incident: INC-17, proposer: llm}\nspec:\n  mode: audit\n  condition: >\n    sample.signals.exists(s, s.name == 'proxy_5xx' && s.count >= 10 &&\n      sample.containers.exists(c, c.name == s.container && !c.platform &&\n        c.status == 'running' && c.restarts_1h == 0 && c.minutes_since_deploy <= 30)) &&\n    sample.probes.routes.exists(r, r.status == 502)\n  for: 2m\n  action:\n    name: rollback_to_lkg\n    params: {}\n",
+  "rationale": "The app was listening on one network address while the proxy dialed the other, and the deploy request has no field that reveals the listening address. That rules out a Gate that blocks only bad deploys: two networks plus a route is normal here, so blocking on it would also stop healthy deploys. This Guard fires after 2 minutes of steady proxy 5xx errors and failing route probes on a running, non-restarting, non-platform container deployed in the last 30 minutes. Those conditions point to a routing or address mismatch rather than a crash, and the Guard rolls back to the last known-good version. That cuts the outage from 'until the next deploy' to a few minutes. The lasting fix is setting HOSTNAME=0.0.0.0 for the Next.js app."
+ }
+}

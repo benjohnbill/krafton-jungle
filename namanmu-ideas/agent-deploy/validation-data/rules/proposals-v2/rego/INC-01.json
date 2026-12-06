@@ -1,0 +1,19 @@
+{
+ "incident_id": "INC-01",
+ "format": "rego",
+ "attempts": [
+  {
+   "model": "anthropic/claude-opus-5-5",
+   "effort": null,
+   "outcome": "succeeded"
+  }
+ ],
+ "seconds": 16.9,
+ "prompt_sha256": "242312efe5afb3009cec136b7a559c7085ad0065b131537334353eef7dc50aeb",
+ "prompt_chars": 39165,
+ "response": {
+  "decision": "rule",
+  "rule_text": "package ratchet.proposal\n\nimport rego.v1\n\nmeta := {\n\t\"id\": \"R-PROPOSED\",\n\t\"kind\": \"Guard\",\n\t\"title\": \"Sustained high log line rate from one container (log flood)\",\n\t\"template\": \"custom\",\n\t\"tags\": [\"disk\", \"logs\", \"proxy\"],\n\t\"origin\": {\"incident\": \"INC-01\", \"proposer\": \"llm\"},\n\t\"mode\": \"warn\",\n\t\"for_seconds\": 3600,\n\t\"action\": {\"name\": \"open_incident\", \"params\": {\"reason\": \"container log flood; check repeating error and log rotation\"}},\n}\n\nfire if {\n\tsome s in input.sample.signals\n\ts.name == \"log_line_rate_high\"\n\ts.count >= 1000\n}\n",
+  "rationale": "The root cause was the proxy repeating the same swarm provider error about once a second for days, filling both its log (no rotation) and the host journal. Disk usage went from 70% to 99%. In the incident samples this signal shows up from the first sample, so a rule that fires once it persists for an hour would have opened an incident on day 1 while disk was under 72%, long before the no-space failure. Truncating the container log would only have recovered part of the space, and the real fix (removing the swarm provider) needs a human, so the action is open_incident. Normal services do not raise log_line_rate_high on every sample, so false alarms should be rare."
+ }
+}

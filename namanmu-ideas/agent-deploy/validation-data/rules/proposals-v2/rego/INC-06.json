@@ -1,0 +1,19 @@
+{
+ "incident_id": "INC-06",
+ "format": "rego",
+ "attempts": [
+  {
+   "model": "anthropic/claude-opus-5-5",
+   "effort": null,
+   "outcome": "succeeded"
+  }
+ ],
+ "seconds": 18.1,
+ "prompt_sha256": "113759ec87dad513c96f759d4b6104e08f79311b359363d2af31c3e7ecfec7e1",
+ "prompt_chars": 26727,
+ "response": {
+  "decision": "rule",
+  "rule_text": "package ratchet.proposal\n\nimport rego.v1\n\nmeta := {\n\t\"id\": \"R-PROPOSED\",\n\t\"kind\": \"Guard\",\n\t\"title\": \"Stop the running build helper when host memory is nearly exhausted during a build\",\n\t\"template\": \"custom\",\n\t\"tags\": [\"oom\", \"build\", \"memory\"],\n\t\"origin\": {\"incident\": \"INC-06\", \"proposer\": \"llm\"},\n\t\"mode\": \"enforce\",\n\t\"requires_facts\": [],\n\t\"for_seconds\": 0,\n\t\"action\": {\"name\": \"stop_container\", \"params\": {\"app\": \"coolify-helper\"}},\n}\n\nbuild_running if {\n\tsome c in input.sample.containers\n\tc.platform\n\tc.app == \"coolify-helper\"\n\tc.status == \"running\"\n}\n\nfire if {\n\tbuild_running\n\tinput.sample.host.mem_available_pct < 10\n}",
+  "rationale": "The build's memory was not inside the helper container (about 60 MB); it ran under the Docker daemon, which grew to about 4 GB. A memory limit on the helper would not have helped, so I propose a Guard rule instead. It fires when available memory drops below 10% while a coolify-helper build container is running. In this incident that was 4.38% at 18:04, one sample before the 504s at 18:05. It stops the helper to cancel the build, which should end the pressure the same way killing the build process did; that stopping the helper also cancels the build is unconfirmed. The helper only runs during builds and normal operation stayed well above 10% free, so it should not fire otherwise; before enforcing, check that stop_container accepts an app target and consider audit mode first."
+ }
+}

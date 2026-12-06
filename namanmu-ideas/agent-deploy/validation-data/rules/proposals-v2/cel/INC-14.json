@@ -1,0 +1,19 @@
+{
+ "incident_id": "INC-14",
+ "format": "cel",
+ "attempts": [
+  {
+   "model": "anthropic/claude-opus-5-5",
+   "effort": null,
+   "outcome": "succeeded"
+  }
+ ],
+ "seconds": 13.5,
+ "prompt_sha256": "a46e3fef78651a92105d947debe6796a2f309598544664ab7546a5a4e23538be",
+ "prompt_chars": 24432,
+ "response": {
+  "decision": "no_rule",
+  "rule_text": "",
+  "rationale": "The cause was a host apt upgrade that installed Docker 29.0.2. That happens outside the platform's deploy path, so no Gate rule is ever checked, and a Baseline rule on host.daemon.version could only flag the new version after it is installed and the CapRover container is already failing. A Guard on docker_api_error from the platform container could fire, but no catalog action fixes it: restart_container and rollback_to_lkg reuse the same image, which still uses API version 1.43, and freeze_deploys doesn't help. The real fix is to install the older Docker again or upgrade CapRover (neither is in the catalog), and change_daemon_config needs human approval, so it would also come after impact. Prevention belongs on the host: hold the docker-ce package (apt-mark hold) or upgrade CapRover before upgrading Docker."
+ }
+}

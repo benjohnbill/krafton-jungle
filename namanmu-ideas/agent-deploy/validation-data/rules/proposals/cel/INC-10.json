@@ -1,0 +1,19 @@
+{
+ "incident_id": "INC-10",
+ "format": "cel",
+ "attempts": [
+  {
+   "model": "anthropic/claude-opus-5-5",
+   "effort": null,
+   "outcome": "succeeded"
+  }
+ ],
+ "seconds": 6.9,
+ "prompt_sha256": "a641331c6c1d4ef1f263c313d3a09235e1e9b061251408d366319b038c3f6977",
+ "prompt_chars": 24581,
+ "response": {
+  "decision": "no_rule",
+  "rule_text": "",
+  "rationale": "The root cause is that the platform upgrade changed how env var values are escaped, and the input schema only exposes env var names, never values. The good deploy (d-drupal-30) and the bad redeploy (d-drupal-31) have identical container specs, so no gate can tell them apart without blocking normal redeploys. A guard on route probes returning 4xx would fire only after users were already affected. Its best action, rollback_to_lkg, would recreate the same spec on the same upgraded platform and most likely double the backslash again. Preventing this needs a platform-side check that env values survive an upgrade unchanged (for example, a hash of each value), which this format can't express."
+ }
+}

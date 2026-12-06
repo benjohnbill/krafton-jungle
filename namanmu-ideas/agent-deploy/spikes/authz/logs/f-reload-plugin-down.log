@@ -1,0 +1,8 @@
+sh: you need to specify whom to kill
+ 9890 {supervise.sh} /bin/sh /spike/scripts/supervise.sh eval /spike/bin/ratchet-authz -mode eval -sock /run/ratchet/eval.sock
+ 9891 /spike/bin/ratchet-authz -mode eval -sock /run/ratchet/eval.sock
+SIGHUP at 07:44:29.080616479
+dockerd-alive
+nmm-authz-a Up 8 minutes
+time="2026-12-06T07:44:29.083278164Z" level=info msg="Got signal to reload configuration" config-file=/etc/docker/daemon.json
+time="2026-12-06T07:44:29.096680053Z" level=info msg="Reloaded configuration" config="{\"authorization-plugins\":[\"ratchet\"],\"pidfile\":\"/var/run/docker.pid\",\"data-root\":\"/var/lib/docker\",\"exec-root\":\"/var/run/docker\",\"extensions\":{},\"group\":\"docker\",\"proxies\":{},\"max-concurrent-downloads\":3,\"max-concurrent-uploads\":5,\"max-download-attempts\":5,\"shutdown-timeout\":15,\"h

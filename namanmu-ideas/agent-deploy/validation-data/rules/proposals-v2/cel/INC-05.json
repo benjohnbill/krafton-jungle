@@ -1,0 +1,19 @@
+{
+ "incident_id": "INC-05",
+ "format": "cel",
+ "attempts": [
+  {
+   "model": "anthropic/claude-opus-5-5",
+   "effort": null,
+   "outcome": "succeeded"
+  }
+ ],
+ "seconds": 11.6,
+ "prompt_sha256": "f12e8a0ba7550d6e278d11bb34bad350b39ed4af40cf64abe8df50a3f7919445",
+ "prompt_chars": 42597,
+ "response": {
+  "decision": "rule",
+  "rule_text": "apiVersion: ratchet/v0\nkind: Guard\nmetadata:\n  id: R-PROPOSED\n  title: Disk pressure driven by volume data requests approval to expire volume data\n  template: custom\n  tags: [disk, volumes, database, binlog]\n  origin: {incident: INC-05, proposer: llm}\nspec:\n  mode: audit\n  condition: \"sample.host.disk_used_pct >= 80.0 && sample.docker.volumes_bytes >= host.disk_total_bytes / 2\"\n  for: 15m\n  action:\n    name: request_approval\n    params:\n      proposed: expire_volume_data\n      reason: \"Disk at or above 80% with most usage in Docker volumes (e.g. DB binlogs); expire old data before writes fail.\"\n",
+  "rationale": "The disk filled because MySQL binlogs grew inside a volume. Build cache was 0 bytes, so the disk-pressure template's prune_build_cache or freeze_deploys would not have freed any space. This guard only fires when the disk is at least 80% full and Docker volumes take up at least half the disk, so it won't fire on hosts that are filling for other reasons. With the daily samples in this record, it would have fired around June 4–5, four to five days before MySQL hit errno 28 on June 9. Its action asks a human to approve expiring volume data, the approved version of the manual binlog purge that fixed this incident. It ships in audit mode, so its exact behavior once enforced should be confirmed during review."
+ }
+}

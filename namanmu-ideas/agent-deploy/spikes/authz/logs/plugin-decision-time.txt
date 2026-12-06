@@ -1,0 +1,2 @@
+single: plugin-side decision time for gated requests, n=1176: p50=0.104ms p95=0.197ms max=0.801ms
+front(+eval): plugin-side decision time for gated requests, n=250: p50=0.572ms p95=0.999ms max=2.097ms

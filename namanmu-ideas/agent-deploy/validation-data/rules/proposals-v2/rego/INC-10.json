@@ -1,0 +1,19 @@
+{
+ "incident_id": "INC-10",
+ "format": "rego",
+ "attempts": [
+  {
+   "model": "anthropic/claude-opus-5-5",
+   "effort": null,
+   "outcome": "succeeded"
+  }
+ ],
+ "seconds": 11.6,
+ "prompt_sha256": "217400d03966c711014048495fd5817d89d13b1c7d5b87b91ca7f10bacfd13d9",
+ "prompt_chars": 24730,
+ "response": {
+  "decision": "no_rule",
+  "rule_text": "",
+  "rationale": "The root cause is a platform-upgrade escaping bug that doubled a backslash in an env var value. Gate input only exposes env var names, never values, and the failing request (d-drupal-31) matches the earlier working one (d-drupal-30) in every visible field, so no Gate could tell them apart. The only observable symptom is the route probe changing from 200 to 400 at 13:02, which is the user-visible impact itself, so a Guard could only react afterwards. Its available fixes (rollback_to_lkg, restart) would go through the same 4.5.3 platform and would likely double the backslash again. The fix needs to be outside this rule system, for example checking after an upgrade that env values reach the container unchanged, or making the deploy log show the values it actually passed."
+ }
+}

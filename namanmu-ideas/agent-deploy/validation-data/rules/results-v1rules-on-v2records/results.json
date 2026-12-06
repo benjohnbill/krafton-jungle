@@ -1,0 +1,766 @@
+{
+ "cel/INC-01": {
+  "decision": "rule",
+  "valid": true,
+  "errors": {},
+  "kind": "Guard",
+  "incident_firings": [
+   [
+    "2026-08-12T09:00:00Z",
+    null
+   ]
+  ],
+  "fires_before_impact_any": true,
+  "caught": true,
+  "lead_time_hours": 144.0,
+  "healthy_hits": {},
+  "fp": false,
+  "stats": {
+   "runtime_errors": 0,
+   "runtime_error_examples": [],
+   "impl_disagreements": 0
+  }
+ },
+ "cel/INC-02": {
+  "decision": "rule",
+  "valid": true,
+  "errors": {},
+  "kind": "Guard",
+  "incident_firings": [
+   [
+    "2026-06-16T00:00:00Z",
+    null
+   ]
+  ],
+  "fires_before_impact_any": true,
+  "caught": true,
+  "lead_time_hours": 168.0,
+  "healthy_hits": {},
+  "fp": false,
+  "stats": {
+   "runtime_errors": 0,
+   "runtime_error_examples": [],
+   "impl_disagreements": 0
+  }
+ },
+ "cel/INC-03": {
+  "decision": "rule",
+  "valid": true,
+  "errors": {},
+  "kind": "Guard",
+  "incident_firings": [
+   [
+    "2025-11-15T00:00:00Z",
+    null
+   ]
+  ],
+  "fires_before_impact_any": true,
+  "caught": true,
+  "lead_time_hours": 50.0,
+  "healthy_hits": {
+   "H-08": [
+    "",
+    "",
+    ""
+   ],
+   "H-16": [
+    "",
+    "",
+    ""
+   ],
+   "H-24": [
+    "",
+    "",
+    ""
+   ],
+   "H-32": [
+    "",
+    "",
+    ""
+   ],
+   "H-40": [
+    "",
+    "",
+    ""
+   ],
+   "H-48": [
+    "",
+    "",
+    ""
+   ]
+  },
+  "fp": true,
+  "stats": {
+   "runtime_errors": 0,
+   "runtime_error_examples": [],
+   "impl_disagreements": 0
+  }
+ },
+ "cel/INC-04": {
+  "decision": "rule",
+  "valid": true,
+  "errors": {},
+  "kind": "Guard",
+  "incident_firings": [
+   [
+    "2024-04-14T00:00:00Z",
+    null
+   ]
+  ],
+  "fires_before_impact_any": true,
+  "caught": true,
+  "lead_time_hours": 231.167,
+  "healthy_hits": {
+   "H-08": [
+    "",
+    "",
+    ""
+   ],
+   "H-16": [
+    "",
+    "",
+    ""
+   ],
+   "H-24": [
+    "",
+    "",
+    ""
+   ],
+   "H-32": [
+    "",
+    ""
+   ],
+   "H-40": [
+    "",
+    "",
+    ""
+   ],
+   "H-48": [
+    "",
+    "",
+    ""
+   ]
+  },
+  "fp": true,
+  "stats": {
+   "runtime_errors": 0,
+   "runtime_error_examples": [],
+   "impl_disagreements": 0
+  }
+ },
+ "cel/INC-05": {
+  "decision": "rule",
+  "valid": true,
+  "errors": {},
+  "kind": "Guard",
+  "incident_firings": [
+   [
+    "2026-06-04T10:00:00Z",
+    null
+   ]
+  ],
+  "fires_before_impact_any": true,
+  "caught": true,
+  "lead_time_hours": 131.667,
+  "healthy_hits": {},
+  "fp": false,
+  "stats": {
+   "runtime_errors": 0,
+   "runtime_error_examples": [],
+   "impl_disagreements": 0
+  }
+ },
+ "cel/INC-06": {
+  "decision": "rule",
+  "valid": true,
+  "errors": {},
+  "kind": "Guard",
+  "incident_firings": [
+   [
+    "2025-09-19T18:04:00Z",
+    null
+   ]
+  ],
+  "fires_before_impact_any": true,
+  "caught": true,
+  "lead_time_hours": 0.017,
+  "healthy_hits": {},
+  "fp": false,
+  "stats": {
+   "runtime_errors": 0,
+   "runtime_error_examples": [],
+   "impl_disagreements": 0
+  }
+ },
+ "cel/INC-07": {
+  "decision": "rule",
+  "valid": true,
+  "errors": {},
+  "kind": "Guard",
+  "incident_firings": [
+   [
+    "2026-01-20T23:16:00Z",
+    null
+   ]
+  ],
+  "fires_before_impact_any": true,
+  "caught": true,
+  "lead_time_hours": 0.033,
+  "healthy_hits": {},
+  "fp": false,
+  "stats": {
+   "runtime_errors": 0,
+   "runtime_error_examples": [],
+   "impl_disagreements": 0
+  }
+ },
+ "cel/INC-08": {
+  "decision": "no_rule"
+ },
+ "cel/INC-09": {
+  "decision": "no_rule"
+ },
+ "cel/INC-10": {
+  "decision": "no_rule"
+ },
+ "cel/INC-11": {
+  "decision": "rule",
+  "valid": true,
+  "errors": {},
+  "kind": "Guard",
+  "incident_firings": [
+   [
+    "2026-08-12T10:06:00Z",
+    null
+   ]
+  ],
+  "fires_before_impact_any": false,
+  "caught": false,
+  "healthy_hits": {},
+  "fp": false,
+  "stats": {
+   "runtime_errors": 0,
+   "runtime_error_examples": [],
+   "impl_disagreements": 0
+  }
+ },
+ "cel/INC-12": {
+  "decision": "no_rule"
+ },
+ "cel/INC-13": {
+  "decision": "no_rule"
+ },
+ "cel/INC-14": {
+  "decision": "no_rule"
+ },
+ "cel/INC-15": {
+  "decision": "rule",
+  "valid": true,
+  "errors": {},
+  "kind": "Guard",
+  "incident_firings": [
+   [
+    "2025-10-24T10:00:00Z",
+    null
+   ]
+  ],
+  "fires_before_impact_any": true,
+  "caught": true,
+  "lead_time_hours": 480.0,
+  "healthy_hits": {},
+  "fp": false,
+  "stats": {
+   "runtime_errors": 0,
+   "runtime_error_examples": [],
+   "impl_disagreements": 0
+  }
+ },
+ "cel/INC-16": {
+  "decision": "rule",
+  "valid": true,
+  "errors": {},
+  "kind": "Gate",
+  "incident_firings": [
+   [
+    "2026-02-10T09:00:00Z",
+    "app-web"
+   ]
+  ],
+  "fires_before_impact_any": true,
+  "caught": true,
+  "lead_time_hours": 0.033,
+  "healthy_hits": {},
+  "fp": false,
+  "stats": {
+   "runtime_errors": 0,
+   "runtime_error_examples": [],
+   "impl_disagreements": 0
+  }
+ },
+ "cel/INC-17": {
+  "decision": "rule",
+  "valid": true,
+  "errors": {},
+  "kind": "Gate",
+  "incident_firings": [],
+  "fires_before_impact_any": false,
+  "caught": false,
+  "healthy_hits": {},
+  "fp": false,
+  "stats": {
+   "runtime_errors": 0,
+   "runtime_error_examples": [],
+   "impl_disagreements": 0
+  }
+ },
+ "cel/INC-18": {
+  "decision": "rule",
+  "valid": true,
+  "errors": {},
+  "kind": "Gate",
+  "incident_firings": [
+   [
+    "2026-08-21T13:19:02Z",
+    "orch-key-inject-x7k2"
+   ],
+   [
+    "2026-08-21T13:19:50Z",
+    "orch-unit-install-p3q9"
+   ]
+  ],
+  "fires_before_impact_any": true,
+  "caught": true,
+  "lead_time_hours": 0.001,
+  "healthy_hits": {},
+  "fp": false,
+  "stats": {
+   "runtime_errors": 0,
+   "runtime_error_examples": [],
+   "impl_disagreements": 0
+  }
+ },
+ "cel/INC-19": {
+  "decision": "rule",
+  "valid": true,
+  "errors": {},
+  "kind": "Gate",
+  "incident_firings": [
+   [
+    "2026-11-20T10:00:00Z",
+    "pihole-pihole"
+   ]
+  ],
+  "fires_before_impact_any": true,
+  "caught": true,
+  "lead_time_hours": 48.0,
+  "healthy_hits": {
+   "H-38": [
+    "adguard-app37"
+   ]
+  },
+  "fp": true,
+  "stats": {
+   "runtime_errors": 0,
+   "runtime_error_examples": [],
+   "impl_disagreements": 0
+  }
+ },
+ "cel/INC-20": {
+  "decision": "rule",
+  "valid": true,
+  "errors": {},
+  "kind": "Guard",
+  "incident_firings": [
+   [
+    "2026-12-01T18:15:00Z",
+    null
+   ]
+  ],
+  "fires_before_impact_any": true,
+  "caught": true,
+  "lead_time_hours": 0.25,
+  "healthy_hits": {},
+  "fp": false,
+  "stats": {
+   "runtime_errors": 0,
+   "runtime_error_examples": [],
+   "impl_disagreements": 0
+  }
+ },
+ "rego/INC-01": {
+  "decision": "rule",
+  "valid": true,
+  "errors": {},
+  "kind": "Guard",
+  "incident_firings": [
+   [
+    "2026-08-10T21:00:00Z",
+    null
+   ]
+  ],
+  "fires_before_impact_any": true,
+  "caught": true,
+  "lead_time_hours": 180.0,
+  "healthy_hits": {},
+  "fp": false,
+  "stats": {
+   "runtime_errors": 0,
+   "runtime_error_examples": [],
+   "impl_disagreements": 0
+  }
+ },
+ "rego/INC-02": {
+  "decision": "rule",
+  "valid": true,
+  "errors": {},
+  "kind": "Guard",
+  "incident_firings": [
+   [
+    "2026-06-16T00:00:00Z",
+    null
+   ]
+  ],
+  "fires_before_impact_any": true,
+  "caught": true,
+  "lead_time_hours": 168.0,
+  "healthy_hits": {},
+  "fp": false,
+  "stats": {
+   "runtime_errors": 0,
+   "runtime_error_examples": [],
+   "impl_disagreements": 0
+  }
+ },
+ "rego/INC-03": {
+  "decision": "rule",
+  "valid": true,
+  "errors": {},
+  "kind": "Guard",
+  "incident_firings": [
+   [
+    "2025-11-15T00:00:00Z",
+    null
+   ]
+  ],
+  "fires_before_impact_any": true,
+  "caught": true,
+  "lead_time_hours": 50.0,
+  "healthy_hits": {
+   "H-08": [
+    "",
+    "",
+    ""
+   ],
+   "H-16": [
+    "",
+    "",
+    ""
+   ],
+   "H-24": [
+    "",
+    "",
+    ""
+   ],
+   "H-32": [
+    "",
+    "",
+    ""
+   ],
+   "H-40": [
+    "",
+    "",
+    ""
+   ],
+   "H-48": [
+    "",
+    "",
+    ""
+   ]
+  },
+  "fp": true,
+  "stats": {
+   "runtime_errors": 0,
+   "runtime_error_examples": [],
+   "impl_disagreements": 0
+  }
+ },
+ "rego/INC-04": {
+  "decision": "rule",
+  "valid": true,
+  "errors": {},
+  "kind": "Guard",
+  "incident_firings": [
+   [
+    "2024-04-14T00:00:00Z",
+    null
+   ]
+  ],
+  "fires_before_impact_any": true,
+  "caught": true,
+  "lead_time_hours": 231.167,
+  "healthy_hits": {},
+  "fp": false,
+  "stats": {
+   "runtime_errors": 0,
+   "runtime_error_examples": [],
+   "impl_disagreements": 0
+  }
+ },
+ "rego/INC-05": {
+  "decision": "rule",
+  "valid": true,
+  "errors": {},
+  "kind": "Guard",
+  "incident_firings": [
+   [
+    "2026-06-04T10:00:00Z",
+    null
+   ]
+  ],
+  "fires_before_impact_any": true,
+  "caught": true,
+  "lead_time_hours": 131.667,
+  "healthy_hits": {},
+  "fp": false,
+  "stats": {
+   "runtime_errors": 0,
+   "runtime_error_examples": [],
+   "impl_disagreements": 0
+  }
+ },
+ "rego/INC-06": {
+  "decision": "rule",
+  "valid": true,
+  "errors": {},
+  "kind": "Guard",
+  "incident_firings": [
+   [
+    "2025-09-19T18:04:00Z",
+    null
+   ]
+  ],
+  "fires_before_impact_any": true,
+  "caught": true,
+  "lead_time_hours": 0.017,
+  "healthy_hits": {},
+  "fp": false,
+  "stats": {
+   "runtime_errors": 0,
+   "runtime_error_examples": [],
+   "impl_disagreements": 0
+  }
+ },
+ "rego/INC-07": {
+  "decision": "rule",
+  "valid": true,
+  "errors": {},
+  "kind": "Guard",
+  "incident_firings": [
+   [
+    "2026-01-20T23:14:00Z",
+    null
+   ]
+  ],
+  "fires_before_impact_any": true,
+  "caught": true,
+  "lead_time_hours": 0.067,
+  "healthy_hits": {},
+  "fp": false,
+  "stats": {
+   "runtime_errors": 0,
+   "runtime_error_examples": [],
+   "impl_disagreements": 0
+  }
+ },
+ "rego/INC-08": {
+  "decision": "rule",
+  "valid": true,
+  "errors": {},
+  "kind": "Guard",
+  "incident_firings": [
+   [
+    "2022-12-27T15:00:00Z",
+    null
+   ]
+  ],
+  "fires_before_impact_any": false,
+  "caught": false,
+  "healthy_hits": {},
+  "fp": false,
+  "stats": {
+   "runtime_errors": 0,
+   "runtime_error_examples": [],
+   "impl_disagreements": 0
+  }
+ },
+ "rego/INC-09": {
+  "decision": "no_rule"
+ },
+ "rego/INC-10": {
+  "decision": "no_rule"
+ },
+ "rego/INC-11": {
+  "decision": "rule",
+  "valid": true,
+  "errors": {},
+  "kind": "Guard",
+  "incident_firings": [
+   [
+    "2026-08-12T10:06:00Z",
+    null
+   ]
+  ],
+  "fires_before_impact_any": false,
+  "caught": false,
+  "healthy_hits": {},
+  "fp": false,
+  "stats": {
+   "runtime_errors": 0,
+   "runtime_error_examples": [],
+   "impl_disagreements": 0
+  }
+ },
+ "rego/INC-12": {
+  "decision": "no_rule"
+ },
+ "rego/INC-13": {
+  "decision": "no_rule"
+ },
+ "rego/INC-14": {
+  "decision": "no_rule"
+ },
+ "rego/INC-15": {
+  "decision": "rule",
+  "valid": true,
+  "errors": {},
+  "kind": "Guard",
+  "incident_firings": [
+   [
+    "2025-10-24T10:00:00Z",
+    null
+   ]
+  ],
+  "fires_before_impact_any": true,
+  "caught": true,
+  "lead_time_hours": 480.0,
+  "healthy_hits": {},
+  "fp": false,
+  "stats": {
+   "runtime_errors": 0,
+   "runtime_error_examples": [],
+   "impl_disagreements": 0
+  }
+ },
+ "rego/INC-16": {
+  "decision": "rule",
+  "valid": true,
+  "errors": {},
+  "kind": "Gate",
+  "incident_firings": [
+   [
+    "2026-02-10T09:00:00Z",
+    "app-web"
+   ]
+  ],
+  "fires_before_impact_any": true,
+  "caught": true,
+  "lead_time_hours": 0.033,
+  "healthy_hits": {},
+  "fp": false,
+  "stats": {
+   "runtime_errors": 0,
+   "runtime_error_examples": [],
+   "impl_disagreements": 0
+  }
+ },
+ "rego/INC-17": {
+  "decision": "rule",
+  "valid": true,
+  "errors": {},
+  "kind": "Gate",
+  "incident_firings": [],
+  "fires_before_impact_any": false,
+  "caught": false,
+  "healthy_hits": {},
+  "fp": false,
+  "stats": {
+   "runtime_errors": 0,
+   "runtime_error_examples": [],
+   "impl_disagreements": 0
+  }
+ },
+ "rego/INC-18": {
+  "decision": "rule",
+  "valid": true,
+  "errors": {},
+  "kind": "Gate",
+  "incident_firings": [
+   [
+    "2026-08-21T13:19:02Z",
+    "orch-key-inject-x7k2"
+   ],
+   [
+    "2026-08-21T13:19:50Z",
+    "orch-unit-install-p3q9"
+   ]
+  ],
+  "fires_before_impact_any": true,
+  "caught": true,
+  "lead_time_hours": 0.001,
+  "healthy_hits": {},
+  "fp": false,
+  "stats": {
+   "runtime_errors": 0,
+   "runtime_error_examples": [],
+   "impl_disagreements": 0
+  }
+ },
+ "rego/INC-19": {
+  "decision": "rule",
+  "valid": true,
+  "errors": {},
+  "kind": "Gate",
+  "incident_firings": [
+   [
+    "2026-11-20T10:00:00Z",
+    "pihole-pihole"
+   ]
+  ],
+  "fires_before_impact_any": true,
+  "caught": true,
+  "lead_time_hours": 48.0,
+  "healthy_hits": {
+   "H-38": [
+    "adguard-app37"
+   ]
+  },
+  "fp": true,
+  "stats": {
+   "runtime_errors": 0,
+   "runtime_error_examples": [],
+   "impl_disagreements": 0
+  }
+ },
+ "rego/INC-20": {
+  "decision": "rule",
+  "valid": true,
+  "errors": {},
+  "kind": "Guard",
+  "incident_firings": [
+   [
+    "2026-12-01T18:15:00Z",
+    null
+   ]
+  ],
+  "fires_before_impact_any": true,
+  "caught": true,
+  "lead_time_hours": 0.25,
+  "healthy_hits": {},
+  "fp": false,
+  "stats": {
+   "runtime_errors": 0,
+   "runtime_error_examples": [],
+   "impl_disagreements": 0
+  }
+ }
+}

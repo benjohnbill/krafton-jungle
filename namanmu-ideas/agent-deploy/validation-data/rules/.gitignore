@@ -1,0 +1,3 @@
+# 38 MB of generated records. build_records.py rebuilds them with a fixed seed.
+records/
+records-v2/

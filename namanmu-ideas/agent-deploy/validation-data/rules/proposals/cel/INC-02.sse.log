@@ -1,0 +1,476 @@
+event: message_start
+data: {"type":"message_start","message":{"model":"claude-opus-5-5","id":"msg_011Chk7CzoMWgniTVvus4Q1m","type":"message","role":"assistant","content":[],"container":null,"stop_reason":null,"stop_sequence":null,"stop_details":null,"usage":{"input_tokens":4,"cache_creation_input_tokens":27890,"cache_read_input_tokens":0,"cache_creation":{"ephemeral_5m_input_tokens":0,"ephemeral_1h_input_tokens":27890},"output_tokens":3,"service_tier":"standard","inference_geo":"global","speed":"standard"},"input_transformations":[],"diagnostics":null,"context_management":null}        }
+
+event: content_block_start
+data: {"type":"content_block_start","index":0,"content_block":{"type":"thinking","thinking":"","signature":""}   }
+
+event: ping
+data: {"type": "ping"}
+
+event: content_block_delta
+data: {"type":"content_block_delta","index":0,"delta":{"type":"thinking_delta","thinking":"","estimated_tokens":50}      }
+
+event: content_block_delta
+data: {"type":"content_block_delta","index":0,"delta":{"type":"thinking_delta","thinking":"","estimated_tokens":100}               }
+
+event: content_block_delta
+data: {"type":"content_block_delta","index":0,"delta":{"type":"thinking_delta","thinking":"","estimated_tokens":100} }
+
+event: content_block_delta
+data: {"type":"content_block_delta","index":0,"delta":{"type":"thinking_delta","thinking":"","estimated_tokens":100}      }
+
+event: content_block_delta
+data: {"type":"content_block_delta","index":0,"delta":{"type":"thinking_delta","thinking":"","estimated_tokens":150}        }
+
+event: content_block_delta
+data: {"type":"content_block_delta","index":0,"delta":{"type":"thinking_delta","thinking":"","estimated_tokens":100}    }
+
+event: content_block_delta
+data: {"type":"content_block_delta","index":0,"delta":{"type":"thinking_delta","thinking":"","estimated_tokens":null}            }
+
+event: content_block_delta
+data: {"type":"content_block_delta","index":0,"delta":{"type":"signature_delta","signature":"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"}  }
+
+event: content_block_stop
+data: {"type":"content_block_stop","index":0             }
+
+event: content_block_start
+data: {"type":"content_block_start","index":1,"content_block":{"type":"text","text":""}     }
+
+event: content_block_delta
+data: {"type":"content_block_delta","index":1,"delta":{"type":"text_delta","text":"I'm propos"}        }
+
+event: content_block_delta
+data: {"type":"content_block_delta","index":1,"delta":{"type":"text_delta","text":"ing a"}           }
+
+event: content_block_delta
+data: {"type":"content_block_delta","index":1,"delta":{"type":"text_delta","text":" Guard rule. It fires"}             }
+
+event: content_block_delta
+data: {"type":"content_block_delta","index":1,"delta":{"type":"text_delta","text":" once"}         }
+
+event: content_block_delta
+data: {"type":"content_block_delta","index":1,"delta":{"type":"text_delta","text":" the disk reaches 80"}           }
+
+event: content_block_delta
+data: {"type":"content_block_delta","index":1,"delta":{"type":"text_delta","text":"% while"} }
+
+event: content_block_delta
+data: {"type":"content_block_delta","index":1,"delta":{"type":"text_delta","text":" vol"}    }
+
+event: content_block_delta
+data: {"type":"content_block_delta","index":1,"delta":{"type":"text_delta","text":"umes take"}   }
+
+event: content_block_delta
+data: {"type":"content_block_delta","index":1,"delta":{"type":"text_delta","text":" up at"}}
+
+event: content_block_delta
+data: {"type":"content_block_delta","index":1,"delta":{"type":"text_delta","text":" least 30% of it"}}
+
+event: content_block_delta
+data: {"type":"content_block_delta","index":1,"delta":{"type":"text_delta","text":" and a plat"} }
+
+event: content_block_delta
+data: {"type":"content_block_delta","index":1,"delta":{"type":"text_delta","text":"form buildx"}         }
+
+event: content_block_delta
+data: {"type":"content_block_delta","index":1,"delta":{"type":"text_delta","text":"/"}  }
+
+event: content_block_delta
+data: {"type":"content_block_delta","index":1,"delta":{"type":"text_delta","text":"BuildKit builder is"}         }
+
+event: content_block_delta
+data: {"type":"content_block_delta","index":1,"delta":{"type":"text_delta","text":" running. It asks a"} }
+
+event: content_block_delta
+data: {"type":"content_block_delta","index":1,"delta":{"type":"text_delta","text":" person"}             }
+
+event: content_block_delta
+data: {"type":"content_block_delta","index":1,"delta":{"type":"text_delta","text":" to approve expiring the buil"}   }
+
+event: content_block_delta
+data: {"type":"content_block_delta","index":1,"delta":{"type":"text_delta","text":"der's state volume.\n\n**"}        }
+
+event: content_block_delta
+data: {"type":"content_block_delta","index":1,"delta":{"type":"text_delta","text":"Why this rule."}               }
+
+event: content_block_delta
+data: {"type":"content_block_delta","index":1,"delta":{"type":"text_delta","text":"** The disk fil"} }
+
+event: content_block_delta
+data: {"type":"content_block_delta","index":1,"delta":{"type":"text_delta","text":"led because of the builder's state"}        }
+
+event: content_block_delta
+data: {"type":"content_block_delta","index":1,"delta":{"type":"text_delta","text":" volume, not the Docker"}  }
+
+event: content_block_delta
+data: {"type":"content_block_delta","index":1,"delta":{"type":"text_delta","text":" build cache. The build"}            }
+
+event: content_block_delta
+data: {"type":"content_block_delta","index":1,"delta":{"type":"text_delta","text":" cache stayed flat at"}    }
+
+event: content_block_delta
+data: {"type":"content_block_delta","index":1,"delta":{"type":"text_delta","text":" about 0.43"}          }
+
+event: content_block_delta
+data: {"type":"content_block_delta","index":1,"delta":{"type":"text_delta","text":" GB,"}        }
+
+event: content_block_delta
+data: {"type":"content_block_delta","index":1,"delta":{"type":"text_delta","text":" while vol"}       }
+
+event: content_block_delta
+data: {"type":"content_block_delta","index":1,"delta":{"type":"text_delta","text":"umes grew from "} }
+
+event: content_block_delta
+data: {"type":"content_block_delta","index":1,"delta":{"type":"text_delta","text":"5.4 GB to "}   }
+
+event: content_block_delta
+data: {"type":"content_block_delta","index":1,"delta":{"type":"text_delta","text":"67 "}          }
+
+event: content_block_delta
+data: {"type":"content_block_delta","index":1,"delta":{"type":"text_delta","text":"GB. That's"}            }
+
+event: content_block_delta
+data: {"type":"content_block_delta","index":1,"delta":{"type":"text_delta","text":" why the plat"}  }
+
+event: content_block_delta
+data: {"type":"content_block_delta","index":1,"delta":{"type":"text_delta","text":"form's "}             }
+
+event: content_block_delta
+data: {"type":"content_block_delta","index":1,"delta":{"type":"text_delta","text":"80% cleanup and"}       }
+
+event: content_block_delta
+data: {"type":"content_block_delta","index":1,"delta":{"type":"text_delta","text":" the cat"}}
+
+event: content_block_delta
+data: {"type":"content_block_delta","index":1,"delta":{"type":"text_delta","text":"alog's `prune_build"}      }
+
+event: content_block_delta
+data: {"type":"content_block_delta","index":1,"delta":{"type":"text_delta","text":"_cache` action w"} }
+
+event: content_block_delta
+data: {"type":"content_block_delta","index":1,"delta":{"type":"text_delta","text":"ouldn't help"}              }
+
+event: content_block_delta
+data: {"type":"content_block_delta","index":1,"delta":{"type":"text_delta","text":". The"}   }
+
+event: content_block_delta
+data: {"type":"content_block_delta","index":1,"delta":{"type":"text_delta","text":" only catalog action that add"}            }
+
+event: content_block_delta
+data: {"type":"content_block_delta","index":1,"delta":{"type":"text_delta","text":"resses vol"}               }
+
+event: content_block_delta
+data: {"type":"content_block_delta","index":1,"delta":{"type":"text_delta","text":"ume data is `expire_vol"}         }
+
+event: content_block_delta
+data: {"type":"content_block_delta","index":1,"delta":{"type":"text_delta","text":"ume_data`, which needs"}    }
+
+event: content_block_delta
+data: {"type":"content_block_delta","index":1,"delta":{"type":"text_delta","text":" human approval."}           }
+
+event: content_block_delta
+data: {"type":"content_block_delta","index":1,"delta":{"type":"text_delta","text":"\n\n**"}      }
+
+event: content_block_delta
+data: {"type":"content_block_delta","index":1,"delta":{"type":"text_delta","text":"Would it have hel"}   }
+
+event: content_block_delta
+data: {"type":"content_block_delta","index":1,"delta":{"type":"text_delta","text":"ped?"}  }
+
+event: content_block_delta
+data: {"type":"content_block_delta","index":1,"delta":{"type":"text_delta","text":"** It would have fired on "}     }
+
+event: content_block_delta
+data: {"type":"content_block_delta","index":1,"delta":{"type":"text_delta","text":"2026-06-16 at"}               }
+
+event: content_block_delta
+data: {"type":"content_block_delta","index":1,"delta":{"type":"text_delta","text":" 80.75% used (vol"}      }
+
+event: content_block_delta
+data: {"type":"content_block_delta","index":1,"delta":{"type":"text_delta","text":"umes about 42"}           }
+
+event: content_block_delta
+data: {"type":"content_block_delta","index":1,"delta":{"type":"text_delta","text":"% of the "}       }
+
+event: content_block_delta
+data: {"type":"content_block_delta","index":1,"delta":{"type":"text_delta","text":"128.8 GB disk"}             }
+
+event: content_block_delta
+data: {"type":"content_block_delta","index":1,"delta":{"type":"text_delta","text":"). That's "}   }
+
+event: content_block_delta
+data: {"type":"content_block_delta","index":1,"delta":{"type":"text_delta","text":"7 days before the build failed"}               }
+
+event: content_block_delta
+data: {"type":"content_block_delta","index":1,"delta":{"type":"text_delta","text":" with \"no space left on device\""}    }
+
+event: content_block_delta
+data: {"type":"content_block_delta","index":1,"delta":{"type":"text_delta","text":" at about"}          }
+
+event: content_block_delta
+data: {"type":"content_block_delta","index":1,"delta":{"type":"text_delta","text":" 90.7%.\n\n**"}  }
+
+event: content_block_delta
+data: {"type":"content_block_delta","index":1,"delta":{"type":"text_delta","text":"Eff"}         }
+
+event: content_block_delta
+data: {"type":"content_block_delta","index":1,"delta":{"type":"text_delta","text":"ect on normal operation.**"}      }
+
+event: content_block_delta
+data: {"type":"content_block_delta","index":1,"delta":{"type":"text_delta","text":" The rule needs all"}    }
+
+event: content_block_delta
+data: {"type":"content_block_delta","index":1,"delta":{"type":"text_delta","text":" three conditions at once,"}}
+
+event: content_block_delta
+data: {"type":"content_block_delta","index":1,"delta":{"type":"text_delta","text":" so it st"}  }
+
+event: content_block_delta
+data: {"type":"content_block_delta","index":1,"delta":{"type":"text_delta","text":"ays quiet day"}               }
+
+event: content_block_delta
+data: {"type":"content_block_delta","index":1,"delta":{"type":"text_delta","text":" to day. It never changes an"}            }
+
+event: content_block_delta
+data: {"type":"content_block_delta","index":1,"delta":{"type":"text_delta","text":"ything itself;"}     }
+
+event: content_block_delta
+data: {"type":"content_block_delta","index":1,"delta":{"type":"text_delta","text":" it only asks for approval."}            }
+
+event: content_block_delta
+data: {"type":"content_block_delta","index":1,"delta":{"type":"text_delta","text":"\n\n**Two limits to note"}    }
+
+event: content_block_delta
+data: {"type":"content_block_delta","index":1,"delta":{"type":"text_delta","text":":**\n- Samples in"}               }
+
+event: content_block_delta
+data: {"type":"content_block_delta","index":1,"delta":{"type":"text_delta","text":" this record are"}         }
+
+event: content_block_delta
+data: {"type":"content_block_delta","index":1,"delta":{"type":"text_delta","text":" daily. `for: 0"}           }
+
+event: content_block_delta
+data: {"type":"content_block_delta","index":1,"delta":{"type":"text_delta","text":"s` mak"}             }
+
+event: content_block_delta
+data: {"type":"content_block_delta","index":1,"delta":{"type":"text_delta","text":"es it fire on the first s"}   }
+
+event: content_block_delta
+data: {"type":"content_block_delta","index":1,"delta":{"type":"text_delta","text":"ample that meets the condition,"}              }
+
+event: content_block_delta
+data: {"type":"content_block_delta","index":1,"delta":{"type":"text_delta","text":" and `not"}   }
+
+event: content_block_delta
+data: {"type":"content_block_delta","index":1,"delta":{"type":"text_delta","text":"ify_"}              }
+
+event: content_block_delta
+data: {"type":"content_block_delta","index":1,"delta":{"type":"text_delta","text":"on"}       }
+
+event: content_block_delta
+data: {"type":"content_block_delta","index":1,"delta":{"type":"text_delta","text":":"}  }
+
+event: content_block_delta
+data: {"type":"content_block_delta","index":1,"delta":{"type":"text_delta","text":" da"}       }
+
+event: content_block_delta
+data: {"type":"content_block_delta","index":1,"delta":{"type":"text_delta","text":"ily` is me"}            }
+
+event: content_block_delta
+data: {"type":"content_block_delta","index":1,"delta":{"type":"text_delta","text":"ant to stop repeat al"}           }
+
+event: content_block_delta
+data: {"type":"content_block_delta","index":1,"delta":{"type":"text_delta","text":"erts.\n- I"}           }
+
+event: content_block_delta
+data: {"type":"content_block_delta","index":1,"delta":{"type":"text_delta","text":" couldn't write a de"}  }
+
+event: content_block_delta
+data: {"type":"content_block_delta","index":1,"delta":{"type":"text_delta","text":"ploy-time r"}      }
+
+event: content_block_delta
+data: {"type":"content_block_delta","index":1,"delta":{"type":"text_delta","text":"ule requ"} }
+
+event: content_block_delta
+data: {"type":"content_block_delta","index":1,"delta":{"type":"text_delta","text":"iring BuildKit gar"}               }
+
+event: content_block_delta
+data: {"type":"content_block_delta","index":1,"delta":{"type":"text_delta","text":"bage-collection limits."}         }
+
+event: content_block_delta
+data: {"type":"content_block_delta","index":1,"delta":{"type":"text_delta","text":" The input schema has"}          }
+
+event: content_block_delta
+data: {"type":"content_block_delta","index":1,"delta":{"type":"text_delta","text":" no field for the builder's G"}              }
+
+event: content_block_delta
+data: {"type":"content_block_delta","index":1,"delta":{"type":"text_delta","text":"C sett"} }
+
+event: content_block_delta
+data: {"type":"content_block_delta","index":1,"delta":{"type":"text_delta","text":"ings, so"}           }
+
+event: content_block_delta
+data: {"type":"content_block_delta","index":1,"delta":{"type":"text_delta","text":" a rule can"}              }
+
+event: content_block_delta
+data: {"type":"content_block_delta","index":1,"delta":{"type":"text_delta","text":"'t see wh"}  }
+
+event: content_block_delta
+data: {"type":"content_block_delta","index":1,"delta":{"type":"text_delta","text":"ether they're set.\n\n```y"}  }
+
+event: content_block_delta
+data: {"type":"content_block_delta","index":1,"delta":{"type":"text_delta","text":"aml\napiVersion"} }
+
+event: content_block_delta
+data: {"type":"content_block_delta","index":1,"delta":{"type":"text_delta","text":": ratchet/v0"} }
+
+event: content_block_delta
+data: {"type":"content_block_delta","index":1,"delta":{"type":"text_delta","text":"\nkind: Guard"}     }
+
+event: content_block_delta
+data: {"type":"content_block_delta","index":1,"delta":{"type":"text_delta","text":"\nmetadata:\n  id:"} }
+
+event: content_block_delta
+data: {"type":"content_block_delta","index":1,"delta":{"type":"text_delta","text":" R-PROPOSED"}             }
+
+event: content_block_delta
+data: {"type":"content_block_delta","index":1,"delta":{"type":"text_delta","text":"\n  title: Builder state"}      }
+
+event: content_block_delta
+data: {"type":"content_block_delta","index":1,"delta":{"type":"text_delta","text":" volume fil"} }
+
+event: content_block_delta
+data: {"type":"content_block_delta","index":1,"delta":{"type":"text_delta","text":"ling disk -"}          }
+
+event: content_block_delta
+data: {"type":"content_block_delta","index":1,"delta":{"type":"text_delta","text":" request volume data expiry"}               }
+
+event: content_block_delta
+data: {"type":"content_block_delta","index":1,"delta":{"type":"text_delta","text":"\n  template: custom\n  t"}              }
+
+event: content_block_delta
+data: {"type":"content_block_delta","index":1,"delta":{"type":"text_delta","text":"ags: [disk, build"}        }
+
+event: content_block_delta
+data: {"type":"content_block_delta","index":1,"delta":{"type":"text_delta","text":"kit, vol"}      }
+
+event: content_block_delta
+data: {"type":"content_block_delta","index":1,"delta":{"type":"text_delta","text":"umes, builder]\n  "}           }
+
+event: content_block_delta
+data: {"type":"content_block_delta","index":1,"delta":{"type":"text_delta","text":"origin: {incident: IN"}}
+
+event: content_block_delta
+data: {"type":"content_block_delta","index":1,"delta":{"type":"text_delta","text":"C-02, proposer:"}           }
+
+event: content_block_delta
+data: {"type":"content_block_delta","index":1,"delta":{"type":"text_delta","text":" llm}\nspec:"}           }
+
+event: content_block_delta
+data: {"type":"content_block_delta","index":1,"delta":{"type":"text_delta","text":"\n  mode: audit\n  "} }
+
+event: content_block_delta
+data: {"type":"content_block_delta","index":1,"delta":{"type":"text_delta","text":"condition: >\n    sample"}    }
+
+event: content_block_delta
+data: {"type":"content_block_delta","index":1,"delta":{"type":"text_delta","text":".host.disk_used_"}   }
+
+event: content_block_delta
+data: {"type":"content_block_delta","index":1,"delta":{"type":"text_delta","text":"pct >= 80.0"}  }
+
+event: content_block_delta
+data: {"type":"content_block_delta","index":1,"delta":{"type":"text_delta","text":" &&\n    sample."}}
+
+event: content_block_delta
+data: {"type":"content_block_delta","index":1,"delta":{"type":"text_delta","text":"docker.volumes_b"}    }
+
+event: content_block_delta
+data: {"type":"content_block_delta","index":1,"delta":{"type":"text_delta","text":"ytes >= host.disk"}         }
+
+event: content_block_delta
+data: {"type":"content_block_delta","index":1,"delta":{"type":"text_delta","text":"_total_bytes *"}       }
+
+event: content_block_delta
+data: {"type":"content_block_delta","index":1,"delta":{"type":"text_delta","text":" 3 / 10 &"}               }
+
+event: content_block_delta
+data: {"type":"content_block_delta","index":1,"delta":{"type":"text_delta","text":"&\n    sample.containers"} }
+
+event: content_block_delta
+data: {"type":"content_block_delta","index":1,"delta":{"type":"text_delta","text":".exists(c, c."}  }
+
+event: content_block_delta
+data: {"type":"content_block_delta","index":1,"delta":{"type":"text_delta","text":"platform && c.status == "}             }
+
+event: content_block_delta
+data: {"type":"content_block_delta","index":1,"delta":{"type":"text_delta","text":"'running' && c.name."}   }
+
+event: content_block_delta
+data: {"type":"content_block_delta","index":1,"delta":{"type":"text_delta","text":"startsWith('buildx"}           }
+
+event: content_block_delta
+data: {"type":"content_block_delta","index":1,"delta":{"type":"text_delta","text":"_buildkit'"}  }
+
+event: content_block_delta
+data: {"type":"content_block_delta","index":1,"delta":{"type":"text_delta","text":"))\n  for: 0s"}            }
+
+event: content_block_delta
+data: {"type":"content_block_delta","index":1,"delta":{"type":"text_delta","text":"\n  action:\n    name:"}              }
+
+event: content_block_delta
+data: {"type":"content_block_delta","index":1,"delta":{"type":"text_delta","text":" request_approval\n    params:"}      }
+
+event: content_block_delta
+data: {"type":"content_block_delta","index":1,"delta":{"type":"text_delta","text":"\n      proposed: expire"}               }
+
+event: content_block_delta
+data: {"type":"content_block_delta","index":1,"delta":{"type":"text_delta","text":"_volume_data\n      container"}    }
+
+event: content_block_delta
+data: {"type":"content_block_delta","index":1,"delta":{"type":"text_delta","text":": buildx_buildk"}            }
+
+event: content_block_delta
+data: {"type":"content_block_delta","index":1,"delta":{"type":"text_delta","text":"it_coolify-railp"}}
+
+event: content_block_delta
+data: {"type":"content_block_delta","index":1,"delta":{"type":"text_delta","text":"ack0\n      reason: \""}        }
+
+event: content_block_delta
+data: {"type":"content_block_delta","index":1,"delta":{"type":"text_delta","text":"Disk >="} }
+
+event: content_block_delta
+data: {"type":"content_block_delta","index":1,"delta":{"type":"text_delta","text":" 80% and"}}
+
+event: content_block_delta
+data: {"type":"content_block_delta","index":1,"delta":{"type":"text_delta","text":" Docker volumes >"}             }
+
+event: content_block_delta
+data: {"type":"content_block_delta","index":1,"delta":{"type":"text_delta","text":"= 30% of disk while"}  }
+
+event: content_block_delta
+data: {"type":"content_block_delta","index":1,"delta":{"type":"text_delta","text":" a B"}    }
+
+event: content_block_delta
+data: {"type":"content_block_delta","index":1,"delta":{"type":"text_delta","text":"uildKit builder run"}              }
+
+event: content_block_delta
+data: {"type":"content_block_delta","index":1,"delta":{"type":"text_delta","text":"s; prune buil"}      }
+
+event: content_block_delta
+data: {"type":"content_block_delta","index":1,"delta":{"type":"text_delta","text":"der state and recreate it with"}          }
+
+event: content_block_delta
+data: {"type":"content_block_delta","index":1,"delta":{"type":"text_delta","text":" GC limits.\"\n      not"}       }
+
+event: content_block_delta
+data: {"type":"content_block_delta","index":1,"delta":{"type":"text_delta","text":"ify_on: daily\n```"}     }
+
+event: content_block_stop
+data: {"type":"content_block_stop","index":1   }
+
+event: message_delta
+data: {"type":"message_delta","delta":{"stop_reason":"end_turn","stop_sequence":null,"stop_details":null,"container":null},"usage":{"input_tokens":4,"cache_creation_input_tokens":27890,"cache_read_input_tokens":0,"output_tokens":1494,"output_tokens_details":{"thinking_tokens":651}},"context_management":{"applied_edits":[]}      }
+
+event: message_stop
+data: {"type":"message_stop"     }

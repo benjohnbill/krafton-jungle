@@ -1,0 +1,19 @@
+{
+ "incident_id": "INC-12",
+ "format": "rego",
+ "attempts": [
+  {
+   "model": "anthropic/claude-opus-5-5",
+   "effort": null,
+   "outcome": "succeeded"
+  }
+ ],
+ "seconds": 7.7,
+ "prompt_sha256": "0ac5f929d31f57143b925525260e414112ba0ceb17d00ec30d0e27f79bcea2f5",
+ "prompt_chars": 29997,
+ "response": {
+  "decision": "no_rule",
+  "rule_text": "",
+  "rationale": "The root domain's registration expired at the registrar. None of the rule inputs show when a domain registration expires: TLS days_remaining stayed at 52 and every probe was healthy until NXDOMAIN appeared, which is when users lost access. A Guard on dns_resolution_error or NXDOMAIN probe errors could only fire after impact, and no catalog action can renew a domain or reach the registrar. No deploys happened during the incident, so a Gate would not help either. Preventing this needs a new domain-registration expiry probe (for example, days remaining from WHOIS/RDAP), not a rule."
+ }
+}

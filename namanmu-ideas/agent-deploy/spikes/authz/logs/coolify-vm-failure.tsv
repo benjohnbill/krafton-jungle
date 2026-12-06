@@ -1,0 +1,22 @@
+# A. front SIGKILL (systemd Restart=always, RestartSec=200ms)
+Failed to kill unit ratchet-authz-front.service: Failed to send signal SIGKILL to auxiliary processes: Invalid argument
+ps	rc=0	1.15s	efce8655e7b6
+create-nolimit	rc=1	0.05s	Error response from daemon: authorization denied by plugin ratchet: [R-0012 rev 13] App containers must set a memory lim
+# B. front SIGSTOP (watchdog -> systemctl kill -> restart)
+ps	rc=0	4.10s	efce8655e7b6
+logs	rc=0	0.06s	1:C 06 Dec 2026 08:14:50.478 # WARNING Memory overcommit must be enabled! Without it, a background save or replication m
+# C. eval SIGSTOP (front times out eval after 1.5s; gated requests denied, others pass)
+ps	rc=0	0.11s	efce8655e7b6
+create-limit	rc=1	1.57s	Error response from daemon: authorization denied by plugin ratchet: ratchet: evaluator unavailable, create/update denied
+# D. dockerd restart with the plugin configured (systemd ordering)
+restart	rc=0	12.90s	
+ps-after-restart	rc=0	0.16s	efce8655e7b6
+create-nolimit	rc=1	0.04s	Error response from daemon: authorization denied by plugin ratchet: [R-0012 rev 13] App containers must set a memory lim
+Dec 06 08:23:11 nmm-coolify systemctl[27564]: Failed to kill unit ratchet-authz-front.service: Failed to send signal SIGKILL to auxiliary processes: Invalid argument
+e0k5z6xsiwsld3rzfgvenb55-20261206T081859	Up 16 seconds
+coolify-proxy-error-pages	Up 16 seconds
+coolify-proxy	Up 16 seconds (healthy)
+coolify-sentinel	Up 16 seconds (healthy)
+coolify	Up 16 seconds (health: starting)
+coolify-db	Up 16 seconds (healthy)
+coolify-redis	Up 16 seconds (healthy)

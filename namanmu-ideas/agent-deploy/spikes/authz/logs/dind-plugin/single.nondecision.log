@@ -1,0 +1,8 @@
+2026/12/06 07:35:43.626692 rules: loaded revision 1 (1 rules)
+2026/12/06 07:35:43.627058 ratchet-authz mode=single listening on /run/docker/plugins/ratchet.sock
+2026/12/06 07:37:40.374677 rules: loaded revision 1 (1 rules)
+2026/12/06 07:37:40.375081 ratchet-authz mode=single listening on /run/docker/plugins/ratchet.sock
+2026/12/06 07:42:35.081373 rules: loaded revision 1 (1 rules)
+2026/12/06 07:42:35.081696 ratchet-authz mode=single listening on /run/docker/plugins/ratchet.sock
+2026/12/06 07:59:39.119580 rules: loaded revision 5 (1 rules)
+2026/12/06 07:59:39.120413 ratchet-authz mode=single listening on /run/docker/plugins/ratchet.sock

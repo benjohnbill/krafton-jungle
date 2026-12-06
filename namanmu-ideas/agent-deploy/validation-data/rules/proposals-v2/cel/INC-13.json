@@ -1,0 +1,19 @@
+{
+ "incident_id": "INC-13",
+ "format": "cel",
+ "attempts": [
+  {
+   "model": "anthropic/claude-opus-5-5",
+   "effort": null,
+   "outcome": "succeeded"
+  }
+ ],
+ "seconds": 7.4,
+ "prompt_sha256": "d2c032dbd939692cbd364fc31a99a6881534d5547bd647e6042934c3eb18b423",
+ "prompt_chars": 21183,
+ "response": {
+  "decision": "no_rule",
+  "rule_text": "",
+  "rationale": "The cause was a DNS change made outside the platform (the domain was moved behind a CDN), not a deploy, so no Gate would ever have run; the record has no container creates. Every metric sample looks normal: route probes return 200, there are no signals or proxy config errors, and resources are steady, so no Guard condition could tell this apart from normal operation. The websocket upgrade failure and the DNS mismatch appear only in log lines, which are not among the signals the platform extracts, and DNS answers are only available to Gate rules. Catching this would need a new input, such as a websocket-upgrade probe or a 'DNS answer changed' signal available to Guard rules."
+ }
+}

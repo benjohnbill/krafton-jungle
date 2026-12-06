@@ -1,0 +1,19 @@
+{
+ "incident_id": "INC-02",
+ "format": "rego",
+ "attempts": [
+  {
+   "model": "anthropic/claude-opus-5-5",
+   "effort": null,
+   "outcome": "succeeded"
+  }
+ ],
+ "seconds": 12.3,
+ "prompt_sha256": "633a9c6393b777ece29ce0e5b3206541fbd574347920725dadfeb18cc25a72ab",
+ "prompt_chars": 57937,
+ "response": {
+  "decision": "rule",
+  "rule_text": "package ratchet.proposal\n\nimport rego.v1\n\nmeta := {\n\t\"id\": \"R-PROPOSED\",\n\t\"kind\": \"Guard\",\n\t\"title\": \"Disk pressure not explained by build cache: open incident before disk fills\",\n\t\"template\": \"custom\",\n\t\"tags\": [\"disk\", \"builder\", \"volumes\"],\n\t\"origin\": {\"incident\": \"INC-02\", \"proposer\": \"llm\"},\n\t\"mode\": \"audit\",\n\t\"for_seconds\": 0,\n\t\"action\": {\"name\": \"open_incident\", \"params\": {\"reason\": \"disk >= 80% while build cache is small; growth is in volumes/builder state, which prune_build_cache will not reclaim\"}},\n}\n\nfire if {\n\tinput.sample.host.disk_used_pct >= 80\n\tinput.sample.docker.build_cache_bytes * 20 < input.host.disk_total_bytes\n\tinput.sample.docker.volumes_bytes * 4 > input.host.disk_total_bytes\n}\n",
+  "rationale": "I'm proposing a Guard rule (in audit mode) that opens an incident when disk use reaches 80%, Docker's build cache is under 5% of the disk, and volumes take up more than 25% of it. In this incident the space went into the Railpack builder's state volume. Docker's build cache stayed around 0.4 GB, which is why the platform's threshold cleanup and prune_build_cache couldn't free anything. With this rule, an incident would have opened on 2026-06-16 at 80.75% (about 54.7 GB in volumes, roughly 42% of the disk), a week before builds failed with \"no space left on device\". The fix still needs a person to prune and recreate the builder with GC limits, because no automatic action in the catalog can reclaim volume data. Disk use has to be at or above 80% and the space has to be in volumes rather than build cache, so normal deploys and normal operation won't trigger it."
+ }
+}

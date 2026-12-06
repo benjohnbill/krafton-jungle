@@ -1,0 +1,19 @@
+{
+ "incident_id": "INC-03",
+ "format": "rego",
+ "attempts": [
+  {
+   "model": "anthropic/claude-opus-5-5",
+   "effort": null,
+   "outcome": "succeeded"
+  }
+ ],
+ "seconds": 13.5,
+ "prompt_sha256": "ede27cba1dbbce5c27c980b950a9148412345822dba1bac201027af4107fb5c4",
+ "prompt_chars": 75185,
+ "response": {
+  "decision": "rule",
+  "rule_text": "package ratchet.proposal\n\nimport rego.v1\n\nmeta := {\n\t\"id\": \"R-PROPOSED\",\n\t\"kind\": \"Guard\",\n\t\"title\": \"Open an incident when host disk usage stays at or above 85%\",\n\t\"template\": \"disk-pressure-cleanup\",\n\t\"tags\": [\"disk\", \"images\", \"containerd\"],\n\t\"origin\": {\"incident\": \"INC-03\", \"proposer\": \"llm\"},\n\t\"mode\": \"audit\",\n\t\"requires_facts\": [],\n\t\"for_seconds\": 300,\n\t\"action\": {\"name\": \"open_incident\", \"params\": {\"reason\": \"host disk usage >= 85%; image store growing, automatic prune may not reclaim it\"}},\n}\n\nfire if {\n\tinput.sample.host.disk_used_pct >= 85\n}\n",
+  "rationale": "Disk use rose 2% a day as the image store grew, reaching 91% before the proxy failed to start on a full disk. Build cache stayed flat and image pruning freed nothing, so the automatic prune actions would not have helped; only a person running a full prune fixed it. This Guard would have opened an incident on 2025-11-15 at 87%, two days before the outage, leaving time for a human cleanup. A sustained 85% disk level is not normal operation, so false alarms should be rare."
+ }
+}

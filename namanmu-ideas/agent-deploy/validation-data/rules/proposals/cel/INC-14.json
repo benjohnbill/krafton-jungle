@@ -1,0 +1,19 @@
+{
+ "incident_id": "INC-14",
+ "format": "cel",
+ "attempts": [
+  {
+   "model": "anthropic/claude-opus-5-5",
+   "effort": null,
+   "outcome": "succeeded"
+  }
+ ],
+ "seconds": 10.6,
+ "prompt_sha256": "a46e3fef78651a92105d947debe6796a2f309598544664ab7546a5a4e23538be",
+ "prompt_chars": 24432,
+ "response": {
+  "decision": "no_rule",
+  "rule_text": "",
+  "rationale": "The trigger was an apt upgrade on the host that moved Docker to 29.0.2, outside the platform, so no Gate rule runs. A Baseline check on host.daemon.version would only flag the drift after dockerd had restarted, at the same moment CapRover began failing, and it cannot prevent or undo the upgrade. A Guard rule on docker_api_error restart loops would fire only after the outage started, and no catalog action can downgrade or pin the daemon; restarting or rolling back the container would not help. The real fix is holding the docker packages at the OS level (apt-mark hold or apt pinning) until the platform supports the newer Docker API, which this format cannot express."
+ }
+}

@@ -1,0 +1,9 @@
+# one compliant service, one not: does compose leave a half-deployed stack?
+name: nmmmixed
+services:
+  db:
+    image: nginx:alpine
+    mem_limit: 128m
+  web:
+    image: nginx:alpine
+    depends_on: [db]

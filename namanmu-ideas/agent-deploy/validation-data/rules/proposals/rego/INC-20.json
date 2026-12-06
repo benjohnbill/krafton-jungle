@@ -1,0 +1,19 @@
+{
+ "incident_id": "INC-20",
+ "format": "rego",
+ "attempts": [
+  {
+   "model": "anthropic/claude-opus-5-5",
+   "effort": null,
+   "outcome": "succeeded"
+  }
+ ],
+ "seconds": 8.0,
+ "prompt_sha256": "387bb09a9d0095ee1392d02448fc3164157ce06710e135162b3367cf46cbab4a",
+ "prompt_chars": 27357,
+ "response": {
+  "decision": "rule",
+  "rule_text": "package ratchet.proposal\n\nimport rego.v1\n\nmeta := {\n\t\"id\": \"R-PROPOSED\",\n\t\"kind\": \"Guard\",\n\t\"title\": \"Restore last good proxy dynamic config when the proxy rejects a config file\",\n\t\"template\": \"proxy-config-guard\",\n\t\"tags\": [\"proxy\", \"traefik\", \"platform-self-defect\"],\n\t\"origin\": {\"incident\": \"INC-20\", \"proposer\": \"llm\"},\n\t\"mode\": \"audit\",\n\t\"requires_facts\": [],\n\t\"for_seconds\": 300,\n\t\"action\": {\"name\": \"restore_proxy_config\", \"params\": {\"container\": \"dokploy-traefik\"}},\n}\n\nfire if {\n\tinput.sample.probes.proxy.config_errors > 0\n}\n",
+  "rationale": "The proxy started rejecting the dynamic config file at 18:10 (config_errors=1) and kept running on its in-memory copy. Apps only went down at 18:30, when the proxy was recreated and loaded 0 routers. With a 300s hold, this rule fires at 18:15 and restores the last good config file, so the recreate at 18:30 would have loaded all 12 routers instead of none. In normal operation config_errors stays at 0, and the 5-minute hold ignores brief errors caused by half-written files."
+ }
+}

@@ -1,0 +1,19 @@
+{
+ "incident_id": "INC-16",
+ "format": "rego",
+ "attempts": [
+  {
+   "model": "anthropic/claude-opus-5-5",
+   "effort": null,
+   "outcome": "succeeded"
+  }
+ ],
+ "seconds": 8.1,
+ "prompt_sha256": "7bc8cf71da2c7b9c365959600d57eb98f198a75f4ec140b6f2a8765ffb0c41af",
+ "prompt_chars": 24060,
+ "response": {
+  "decision": "rule",
+  "rule_text": "package ratchet.proposal\n\nimport rego.v1\n\nmeta := {\n\t\"id\": \"R-PROPOSED\",\n\t\"kind\": \"Gate\",\n\t\"title\": \"New TLS route hosts must resolve to this server before deploy\",\n\t\"template\": \"domain-preflight\",\n\t\"tags\": [\"tls\", \"acme\", \"dns\"],\n\t\"origin\": {\"incident\": \"INC-16\", \"proposer\": \"llm\"},\n\t\"mode\": \"enforce\",\n\t\"requires_facts\": [\"dns\"],\n\t\"for_seconds\": 0,\n\t\"action\": {\"name\": \"\", \"params\": {}},\n}\n\ndeny contains msg if {\n\tsome r in input.container.routes\n\tr.tls\n\tnot r.host in input.deploy.known_hosts\n\tnot points_here(r.host)\n\tmsg := sprintf(\"DNS for %s does not point to this server (%v). Fix the A/AAAA record before enabling HTTPS, or the ACME challenge will fail and may not be retried.\", [r.host, input.host.public_ips])\n}\n\npoints_here(h) if {\n\tsome d in input.facts.dns\n\td.host == h\n\tsome ip in d.ips\n\tip in input.host.public_ips\n}\n",
+  "rationale": "This rule is the domain-preflight template. The incident started when an HTTPS route for app.example.com was deployed while its DNS answer was 198.51.100.7, not this server's public IP 203.0.113.40. That made the one-time ACME HTTP-01 challenge fail, and the proxy never retried it. With this rule, the deploy at 09:00 would have been refused with a clear DNS message, so the challenge would never have been tried before DNS was fixed. Hosts that already have a valid certificate (deploy.known_hosts) and routes without TLS are skipped, so normal redeploys aren't affected. I chose this over a guard that restarts the proxy whenever it serves a self-signed certificate: that guard would keep restarting the proxy while DNS was still wrong and could run into Let's Encrypt rate limits."
+ }
+}

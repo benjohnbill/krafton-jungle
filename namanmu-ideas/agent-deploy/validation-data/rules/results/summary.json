@@ -1,0 +1,90 @@
+{
+ "cel": {
+  "records": 20,
+  "proposed": 14,
+  "no_rule": 6,
+  "V": "14/14",
+  "V_pct": 100.0,
+  "C": "13/13",
+  "C_pct": 100.0,
+  "C_any_container": "13/13",
+  "FP": "4/14",
+  "FP_pct": 28.6,
+  "FP_over_all_proposed": "4/14",
+  "caught": [
+   "INC-01",
+   "INC-02",
+   "INC-03",
+   "INC-04",
+   "INC-05",
+   "INC-06",
+   "INC-07",
+   "INC-15",
+   "INC-16",
+   "INC-17",
+   "INC-18",
+   "INC-19",
+   "INC-20"
+  ],
+  "fp_rules": [
+   "INC-03",
+   "INC-04",
+   "INC-17",
+   "INC-19"
+  ],
+  "invalid": {},
+  "no_rule_ids": [
+   "INC-08",
+   "INC-09",
+   "INC-10",
+   "INC-12",
+   "INC-13",
+   "INC-14"
+  ],
+  "runtime_errors": 0,
+  "impl_disagreements": 0
+ },
+ "rego": {
+  "records": 20,
+  "proposed": 15,
+  "no_rule": 5,
+  "V": "15/15",
+  "V_pct": 100.0,
+  "C": "13/13",
+  "C_pct": 100.0,
+  "C_any_container": "13/13",
+  "FP": "3/15",
+  "FP_pct": 20.0,
+  "FP_over_all_proposed": "3/15",
+  "caught": [
+   "INC-01",
+   "INC-02",
+   "INC-03",
+   "INC-04",
+   "INC-05",
+   "INC-06",
+   "INC-07",
+   "INC-15",
+   "INC-16",
+   "INC-17",
+   "INC-18",
+   "INC-19",
+   "INC-20"
+  ],
+  "fp_rules": [
+   "INC-03",
+   "INC-17",
+   "INC-19"
+  ],
+  "invalid": {},
+  "no_rule_ids": [
+   "INC-09",
+   "INC-10",
+   "INC-12",
+   "INC-13",
+   "INC-14"
+  ],
+  "runtime_errors": 0,
+  "impl_disagreements": 0
+ }
+}

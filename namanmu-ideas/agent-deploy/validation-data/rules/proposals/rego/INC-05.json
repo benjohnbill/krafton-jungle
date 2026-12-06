@@ -1,0 +1,19 @@
+{
+ "incident_id": "INC-05",
+ "format": "rego",
+ "attempts": [
+  {
+   "model": "anthropic/claude-opus-5-5",
+   "effort": null,
+   "outcome": "succeeded"
+  }
+ ],
+ "seconds": 13.5,
+ "prompt_sha256": "803cf7c83f994be5d70198ad179e5df950173586879b1b8d86834c5a8af77e89",
+ "prompt_chars": 42547,
+ "response": {
+  "decision": "rule",
+  "rule_text": "package ratchet.proposal\n\nimport rego.v1\n\nmeta := {\n\t\"id\": \"R-PROPOSED\",\n\t\"kind\": \"Guard\",\n\t\"title\": \"Disk filling up from Docker volume growth (e.g. DB binlogs)\",\n\t\"template\": \"custom\",\n\t\"tags\": [\"disk\", \"volumes\", \"database\"],\n\t\"origin\": {\"incident\": \"INC-05\", \"proposer\": \"llm\"},\n\t\"mode\": \"audit\",\n\t\"for_seconds\": 0,\n\t\"action\": {\"name\": \"open_incident\", \"params\": {\"reason\": \"Disk >= 80% and Docker volumes use most of it; check DB binlog/data growth before the disk fills.\"}},\n}\n\nfire if {\n\tinput.sample.host.disk_used_pct >= 80\n\tinput.host.disk_total_bytes > 0\n\tinput.sample.docker.volumes_bytes * 2 > input.host.disk_total_bytes\n}\n",
+  "rationale": "The disk filled because MySQL binary logs grew inside a Docker volume. The automatic cleanups (pruning build cache or images) would have freed almost nothing, and deleting volume data needs human approval, so the right response is to open an incident early. This guard fires when disk use is at least 80% and volumes take up more than half the disk. In the incident data that first happened on 2026-06-04, five days before MySQL hit errno 28 and the proxy returned 502s. Because it also requires volumes to dominate disk use, it stays quiet in normal operation and when other things (images, logs) use the space."
+ }
+}

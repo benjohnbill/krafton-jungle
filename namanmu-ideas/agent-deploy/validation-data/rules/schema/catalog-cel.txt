@@ -1,0 +1,122 @@
+RULE FORMAT: YAML envelope + CEL expressions (ratchet/v0)
+
+A rule is one YAML document. Expressions are CEL. The engine type-checks every
+expression against the input schema (JSON Schema below): byte sizes are int,
+percentages are double (write 80.0, not 80), lists and maps follow the schema.
+An expression must return bool. Any field not in the schema is a type error.
+
+kind: Gate | Guard | Baseline
+
+Gate      evaluated on every container create or update request.
+          Variables: container, deploy, app, host, facts.
+          If `match` is true and any validation expression is false, the
+          request is denied (mode enforce) or logged (mode audit / warn).
+Guard     evaluated on every metric sample, in time order.
+          Variables: sample, host.
+          Fires when `condition` has been true on consecutive samples for at
+          least `for` (e.g. 0s, 5m, 1h). On firing it runs one catalog action.
+Baseline  evaluated against host facts (daemon config etc.).
+          Variables: host. A false validation is a violation.
+
+Envelope:
+
+apiVersion: ratchet/v0
+kind: Gate                         # Gate | Guard | Baseline
+metadata:
+  id: R-PROPOSED
+  title: <one line>
+  template: <template name below, or custom>
+  tags: [<words>]
+  origin: {incident: <incident id>, proposer: llm}
+spec:
+  mode: audit                      # audit | warn | enforce
+  # Gate only:
+  requiresFacts: []                # subset of [dns, http01_reachable]; required if the rule reads facts.*
+  match: <CEL bool>
+  validations:                     # all must be true to allow
+    - expression: <CEL bool>
+      message: <text shown to whoever deployed>
+  fixHint: <text>                  # optional
+  # Guard only:
+  condition: <CEL bool>
+  for: 5m
+  action:
+    name: <catalog action>
+    params: {}                     # string values only
+  # Baseline only:
+  validations: [...]               # over host
+
+Action catalog (Guard only):
+  T0 (always allowed): notify, open_incident
+  T1 (automatic): restart_container, stop_container, rollback_to_lkg,
+      prune_build_cache, prune_dangling_images, truncate_container_log,
+      restart_proxy, restore_proxy_config, freeze_deploys
+  T2 (only as action name request_approval with params.proposed = one of):
+      change_memory_limit, change_log_config, change_domain, rotate_secret,
+      expire_volume_data, change_daemon_config, change_healthcheck,
+      unpublish_port, add_swap
+  T3 forbidden: anything else (volume deletion, host root mount, shell, ...)
+  params may name a target, e.g. {container: "<name>"}.
+
+Templates (prefer one when it fits; adjust parameters; write a custom CEL
+rule when none fits):
+
+1. require-memory-limit (Gate)
+   match: "!container.platform"
+   validations:
+     - expression: "container.memory_bytes > 0"
+       message: "Memory limit is missing."
+     - expression: "container.memory_bytes <= host.mem_total_bytes / 2"
+       message: "Memory limit is above 50% of host RAM."
+
+2. require-log-rotation (Gate)
+   match: "container.log.driver == 'json-file'"
+   validations:
+     - expression: "container.log.effective_max_size_bytes > 0"
+       message: "Container log has no rotation."
+
+3. daemon-log-rotation (Baseline)
+   validations:
+     - expression: "host.daemon.log_driver != 'json-file' || host.daemon.log_max_size_bytes > 0"
+       message: "Docker daemon has no default log rotation."
+
+4. disk-pressure-cleanup (Guard)
+   condition: "sample.host.disk_used_pct >= 80.0"
+   for: 5m
+   action: {name: prune_build_cache}
+   (variant: >= 90.0 -> freeze_deploys)
+
+5. oom-restart (Guard)
+   condition: "sample.containers.exists(c, !c.platform && c.oom_killed && c.restarts_1h >= 2)"
+   for: 0s
+   action: {name: rollback_to_lkg}
+
+6. proxy-config-guard (Guard)
+   condition: "sample.probes.proxy.config_errors > 0"
+   for: 0s
+   action: {name: restore_proxy_config}
+
+7. cert-expiry (Guard)
+   condition: "sample.probes.tls.exists(c, c.days_remaining < 14 || c.self_signed)"
+   for: 0s
+   action: {name: restart_proxy}
+
+8. domain-preflight (Gate)
+   requiresFacts: [dns]
+   match: "container.routes.exists(r, r.tls && !(r.host in deploy.known_hosts))"
+   validations:
+     - expression: >
+         container.routes.all(r, !r.tls || r.host in deploy.known_hosts ||
+           facts.dns.exists(d, d.host == r.host && d.ips.exists(ip, ip in host.public_ips)))
+       message: "DNS for the new domain does not point to this server."
+
+9. crash-loop-rollback (Guard)
+   condition: "sample.containers.exists(c, !c.platform && c.minutes_since_deploy <= 1440 && c.restarts_1h >= 3)"
+   for: 0s
+   action: {name: rollback_to_lkg}
+
+10. require-healthcheck (Gate)
+   match: "!container.platform && size(container.routes) > 0"
+   validations:
+     - expression: "container.healthcheck.defined"
+       message: "Containers with a route need a health check."

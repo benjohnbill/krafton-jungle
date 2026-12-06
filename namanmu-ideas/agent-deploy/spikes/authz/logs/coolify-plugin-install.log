@@ -1,0 +1,21 @@
+Created symlink /etc/systemd/system/multi-user.target.wants/ratchet-authz-eval.service → /etc/systemd/system/ratchet-authz-eval.service.
+Created symlink /etc/systemd/system/multi-user.target.wants/ratchet-authz-front.service → /etc/systemd/system/ratchet-authz-front.service.
+Created symlink /etc/systemd/system/multi-user.target.wants/ratchet-authz-watchdog.service → /etc/systemd/system/ratchet-authz-watchdog.service.
+dockerd MainPID before=7674 after=7674
+{
+  "default-address-pools": [
+    {
+      "base": "10.0.0.0/8",
+      "size": 24
+    }
+  ],
+  "log-driver": "json-file",
+  "log-opts": {
+    "max-file": "3",
+    "max-size": "10m"
+  },
+  "authorization-plugins": [
+    "ratchet"
+  ]
+}
+docker: Error response from daemon: authorization denied by plugin ratchet: [R-0012 rev 10] App containers must set a memory limit (incident: unlimited app starved its neighbours). Fix: docker run --memory 256m | compose: services.<svc>.mem_limit or deploy.resources.limits.memory | Coolify: Resource Limits > Maximum Memory Limit

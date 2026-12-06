@@ -1,0 +1,19 @@
+{
+ "incident_id": "INC-13",
+ "format": "rego",
+ "attempts": [
+  {
+   "model": "anthropic/claude-opus-5-5",
+   "effort": null,
+   "outcome": "succeeded"
+  }
+ ],
+ "seconds": 7.3,
+ "prompt_sha256": "529f78f2731aedfb79d871efe5c7e464e7bd34e5a6aa1e6afc2bb94144d18510",
+ "prompt_chars": 21200,
+ "response": {
+  "decision": "no_rule",
+  "rule_text": "",
+  "rationale": "The cause was a DNS change outside the platform: the user put the domain behind a CDN, which broke websocket upgrades to the panel. No deploy request was made, so no Gate rule (including the DNS preflight) would have run. Every metric sample is the same throughout: routes return 200, there are no signals, no proxy config errors and no TLS probe results. Guard rules can't see DNS answers, and no signal covers a failed websocket upgrade, so any rule here would either never fire or fire on normal operation."
+ }
+}

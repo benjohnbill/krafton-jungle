@@ -1,0 +1,19 @@
+{
+ "incident_id": "INC-14",
+ "format": "rego",
+ "attempts": [
+  {
+   "model": "anthropic/claude-opus-5-5",
+   "effort": null,
+   "outcome": "succeeded"
+  }
+ ],
+ "seconds": 10.9,
+ "prompt_sha256": "9c45b4ba99b8758ee90ad983c5c28181ab5330d1c7941815bdb2cf818d3acc65",
+ "prompt_chars": 24449,
+ "response": {
+  "decision": "no_rule",
+  "rule_text": "",
+  "rationale": "The trigger was an out-of-band apt upgrade of docker-ce on the host, not a container create/update, so no Gate can intercept it, and a Baseline on host.daemon.version only observes the new version after the upgrade, when the CapRover client (API 1.43) is already broken. A Guard on platform-container docker_api_error/restarts could only notify or open an incident; restart_container, rollback_to_lkg, or other T1 actions would recreate the same too-old client and cannot downgrade the daemon or upgrade CapRover. Real prevention (pinning docker-ce with apt-mark hold, or upgrading CapRover first) is outside this rule format and action catalog."
+ }
+}

@@ -1,0 +1,19 @@
+{
+ "incident_id": "INC-16",
+ "format": "cel",
+ "attempts": [
+  {
+   "model": "anthropic/claude-opus-5-5",
+   "effort": null,
+   "outcome": "succeeded"
+  }
+ ],
+ "seconds": 8.7,
+ "prompt_sha256": "02ef4739772031d6c3ba83590bdddeff3ee5d61094563ed0087828b65e727f44",
+ "prompt_chars": 24019,
+ "response": {
+  "decision": "rule",
+  "rule_text": "apiVersion: ratchet/v0\nkind: Gate\nmetadata:\n  id: R-PROPOSED\n  title: New HTTPS domains must resolve to this server before deploy\n  template: domain-preflight\n  tags: [tls, acme, dns, domain]\n  origin: {incident: INC-16, proposer: llm}\nspec:\n  mode: enforce\n  requiresFacts: [dns]\n  match: \"container.routes.exists(r, r.tls && !(r.host in deploy.known_hosts))\"\n  validations:\n    - expression: >\n        container.routes.all(r, !r.tls || r.host in deploy.known_hosts ||\n          facts.dns.exists(d, d.host == r.host && d.ips.exists(ip, ip in host.public_ips)))\n      message: \"DNS for the new HTTPS domain does not point to this server, so the certificate request would fail and might not be retried.\"\n  fixHint: \"Point the domain's A/AAAA record to this server's public IP, wait for DNS to update, then deploy again.\"\n",
+  "rationale": "The root cause was a new HTTPS domain whose DNS still pointed to another server (198.51.100.7, not this server's 203.0.113.40). The certificate request failed once and the proxy never tried again. This gate denies a deploy only when a new HTTPS domain doesn't resolve to this server, so it would have stopped the 09:00 deploy. Normal deploys and redeploys of domains that already have a certificate pass. One known false positive: a domain behind a DNS proxy such as Cloudflare doesn't resolve to this server's IP, so it would be blocked too and might need an exception during review."
+ }
+}

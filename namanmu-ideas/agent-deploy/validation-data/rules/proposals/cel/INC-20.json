@@ -1,0 +1,19 @@
+{
+ "incident_id": "INC-20",
+ "format": "cel",
+ "attempts": [
+  {
+   "model": "anthropic/claude-opus-5-5",
+   "effort": null,
+   "outcome": "succeeded"
+  }
+ ],
+ "seconds": 8.2,
+ "prompt_sha256": "bcf06afd456764f65961f06bc90a4f7db3641770e27c1b6e323173e7fe711e97",
+ "prompt_chars": 27340,
+ "response": {
+  "decision": "rule",
+  "rule_text": "apiVersion: ratchet/v0\nkind: Guard\nmetadata:\n  id: R-PROPOSED\n  title: Restore last good proxy dynamic config when the proxy rejects a config file\n  template: proxy-config-guard\n  tags: [proxy, traefik, config, platform-upgrade]\n  origin: {incident: INC-20, proposer: llm}\nspec:\n  mode: enforce\n  condition: \"sample.probes.proxy.config_errors > 0\"\n  for: 5m\n  action:\n    name: restore_proxy_config\n    params: {container: \"dokploy-traefik\"}\n",
+  "rationale": "The proxy started rejecting the dynamic config file (config_errors = 1) at 18:10. Apps only broke at 18:30, when the proxy was recreated and loaded 0 routers. With this rule, the error would have been seen again at 18:15, and the last good config would have been restored about 15 minutes before the outage. In normal operation the proxy rejects no config files, so this should not fire. The 5-minute wait keeps a brief error during a file write from triggering the action. Mode is enforce rather than the default audit, because an audit-only rule would not have prevented this outage; please confirm that before it is enabled."
+ }
+}

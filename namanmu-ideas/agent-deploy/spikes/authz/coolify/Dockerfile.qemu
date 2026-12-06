@@ -1,0 +1,5 @@
+# Runner image for the Phase B KVM VM (nmm-qemu:local). Needs --device /dev/kvm.
+FROM ubuntu:noble
+RUN apt-get update && DEBIAN_FRONTEND=noninteractive apt-get install -y --no-install-recommends \
+      qemu-system-x86 qemu-utils cloud-image-utils openssh-client curl ca-certificates jq \
+    && rm -rf /var/lib/apt/lists/*

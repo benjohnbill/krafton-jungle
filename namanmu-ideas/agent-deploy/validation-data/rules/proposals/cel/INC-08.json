@@ -1,0 +1,19 @@
+{
+ "incident_id": "INC-08",
+ "format": "cel",
+ "attempts": [
+  {
+   "model": "anthropic/claude-opus-5-5",
+   "effort": null,
+   "outcome": "succeeded"
+  }
+ ],
+ "seconds": 11.1,
+ "prompt_sha256": "193baf9bc8631ed4f90120b9d1a0cffcd7c0c38d48bdb33e33a30a334d4431ab",
+ "prompt_chars": 31746,
+ "response": {
+  "decision": "no_rule",
+  "rule_text": "",
+  "rationale": "Nothing in the recorded data changes before the user-visible failure. Container RSS stayed flat at about 185 MiB, host memory was 45% free, there were no OOM kills or restarts, and CPU, disk and load were constant until the route suddenly returned 504s at 15:00. So a memory limit gate or OOM/crash-loop guard would never have triggered. The only usable signal (proxy_timeout / 504 probes) is the outage itself, so a restart guard would act only after impact and would restart on a symptom whose cause is unknown. A health check gate would not restart the container either, because Docker outside swarm does not act on unhealthy status. Finding the cause needs more data first (PHP-FPM worker pool, database connections, per-request latency)."
+ }
+}

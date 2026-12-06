@@ -1,0 +1,7 @@
+/e0k5z6xsiwsld3rzfgvenb55-20261206T081745 mem=0
+/coolify-proxy-error-pages mem=0
+/coolify-proxy mem=0
+/coolify-sentinel mem=0
+/coolify mem=0
+/coolify-db mem=0
+/coolify-redis mem=0

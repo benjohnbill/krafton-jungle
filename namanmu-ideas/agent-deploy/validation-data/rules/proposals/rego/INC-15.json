@@ -1,0 +1,19 @@
+{
+ "incident_id": "INC-15",
+ "format": "rego",
+ "attempts": [
+  {
+   "model": "anthropic/claude-opus-5-5",
+   "effort": null,
+   "outcome": "succeeded"
+  }
+ ],
+ "seconds": 10.0,
+ "prompt_sha256": "0889b4bceba1f71f73db368d1afa934ff04b8624fa1d193e141479185821df5f",
+ "prompt_chars": 65501,
+ "response": {
+  "decision": "rule",
+  "rule_text": "package ratchet.proposal\n\nimport rego.v1\n\nmeta := {\n\t\"id\": \"R-PROPOSED\",\n\t\"kind\": \"Guard\",\n\t\"title\": \"Certificate not renewed: under 21 days remaining (ACME renewal is failing)\",\n\t\"template\": \"cert-expiry\",\n\t\"tags\": [\"tls\", \"acme\", \"cert-expiry\"],\n\t\"origin\": {\"incident\": \"INC-15\", \"proposer\": \"llm\"},\n\t\"mode\": \"audit\",\n\t\"for_seconds\": 0,\n\t\"action\": {\"name\": \"open_incident\", \"params\": {\"reason\": \"TLS certificate below 21 days remaining; ACME renewal is failing (check the HTTP-01 reachability or switch to DNS-01)\"}},\n}\n\nfire if {\n\tsome c in input.sample.probes.tls\n\tnot c.self_signed\n\tc.days_remaining < 21\n}\n\nfire if {\n\tsome c in input.sample.probes.tls\n\tc.days_remaining < 21\n\tsome s in input.sample.signals\n\ts.name == \"acme_failure\"\n}",
+  "rationale": "Traefik/Let's Encrypt normally renews a certificate when it has about 30 days left. If a certificate drops below 21 days, renewal has been failing for over a week. In this incident the rule would have fired on 2025-10-24, 20 days before the site broke on 2025-11-14. The action is open_incident rather than restart_proxy, because a proxy restart can't fix an HTTP-01 challenge that can't reach port 80; a person has to switch to DNS-01. I didn't use a deploy gate on http01_reachable=false: the resolver name doesn't say which challenge type it uses, so that gate would also block correctly set-up DNS-01 deploys, including the fix itself."
+ }
+}

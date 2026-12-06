@@ -1,0 +1,275 @@
+{
+ "cross_catch": {
+  "cel/INC-01": [],
+  "cel/INC-02": [],
+  "cel/INC-03": [
+   "INC-01",
+   "INC-02",
+   "INC-04",
+   "INC-05"
+  ],
+  "cel/INC-04": [
+   "INC-01",
+   "INC-02",
+   "INC-03",
+   "INC-05"
+  ],
+  "cel/INC-05": [
+   "INC-02"
+  ],
+  "cel/INC-06": [],
+  "cel/INC-07": [],
+  "cel/INC-11": [],
+  "cel/INC-15": [
+   "INC-03",
+   "INC-16"
+  ],
+  "cel/INC-16": [
+   "INC-15"
+  ],
+  "cel/INC-17": [
+   "INC-19"
+  ],
+  "cel/INC-18": [],
+  "cel/INC-19": [],
+  "cel/INC-20": [],
+  "rego/INC-01": [],
+  "rego/INC-02": [
+   "INC-05"
+  ],
+  "rego/INC-03": [
+   "INC-01",
+   "INC-02",
+   "INC-04",
+   "INC-05"
+  ],
+  "rego/INC-04": [
+   "INC-03"
+  ],
+  "rego/INC-05": [
+   "INC-02"
+  ],
+  "rego/INC-06": [],
+  "rego/INC-07": [],
+  "rego/INC-08": [],
+  "rego/INC-11": [],
+  "rego/INC-15": [
+   "INC-03",
+   "INC-16"
+  ],
+  "rego/INC-16": [
+   "INC-15"
+  ],
+  "rego/INC-17": [
+   "INC-19"
+  ],
+  "rego/INC-18": [],
+  "rego/INC-19": [],
+  "rego/INC-20": []
+ },
+ "literals": {
+  "cel/INC-01": [],
+  "cel/INC-02": [
+   "buildx_buildkit_coolify-railpack0"
+  ],
+  "cel/INC-03": [],
+  "cel/INC-04": [],
+  "cel/INC-05": [],
+  "cel/INC-06": [
+   "coolify-helper"
+  ],
+  "cel/INC-07": [],
+  "cel/INC-11": [],
+  "cel/INC-15": [],
+  "cel/INC-16": [],
+  "cel/INC-17": [],
+  "cel/INC-18": [],
+  "cel/INC-19": [],
+  "cel/INC-20": [
+   "dokploy-traefik"
+  ],
+  "rego/INC-01": [],
+  "rego/INC-02": [],
+  "rego/INC-03": [],
+  "rego/INC-04": [],
+  "rego/INC-05": [],
+  "rego/INC-06": [
+   "coolify-helper"
+  ],
+  "rego/INC-07": [],
+  "rego/INC-08": [
+   "app.example.com",
+   "laravel",
+   "laravel.web.1"
+  ],
+  "rego/INC-11": [],
+  "rego/INC-15": [],
+  "rego/INC-16": [],
+  "rego/INC-17": [],
+  "rego/INC-18": [],
+  "rego/INC-19": [],
+  "rego/INC-20": [
+   "dokploy-traefik"
+  ]
+ },
+ "size": {
+  "cel/INC-01": {
+   "lines": 12,
+   "chars": 294
+  },
+  "cel/INC-02": {
+   "lines": 19,
+   "chars": 702
+  },
+  "cel/INC-03": {
+   "lines": 12,
+   "chars": 270
+  },
+  "cel/INC-04": {
+   "lines": 12,
+   "chars": 356
+  },
+  "cel/INC-05": {
+   "lines": 14,
+   "chars": 536
+  },
+  "cel/INC-06": {
+   "lines": 15,
+   "chars": 440
+  },
+  "cel/INC-07": {
+   "lines": 16,
+   "chars": 489
+  },
+  "cel/INC-11": {
+   "lines": 16,
+   "chars": 623
+  },
+  "cel/INC-15": {
+   "lines": 12,
+   "chars": 328
+  },
+  "cel/INC-16": {
+   "lines": 15,
+   "chars": 725
+  },
+  "cel/INC-17": {
+   "lines": 14,
+   "chars": 810
+  },
+  "cel/INC-18": {
+   "lines": 21,
+   "chars": 1111
+  },
+  "cel/INC-19": {
+   "lines": 15,
+   "chars": 814
+  },
+  "cel/INC-20": {
+   "lines": 12,
+   "chars": 329
+  },
+  "rego/INC-01": {
+   "lines": 13,
+   "chars": 369
+  },
+  "rego/INC-02": {
+   "lines": 13,
+   "chars": 552
+  },
+  "rego/INC-03": {
+   "lines": 11,
+   "chars": 276
+  },
+  "rego/INC-04": {
+   "lines": 13,
+   "chars": 394
+  },
+  "rego/INC-05": {
+   "lines": 13,
+   "chars": 476
+  },
+  "rego/INC-06": {
+   "lines": 20,
+   "chars": 508
+  },
+  "rego/INC-07": {
+   "lines": 16,
+   "chars": 444
+  },
+  "rego/INC-08": {
+   "lines": 23,
+   "chars": 623
+  },
+  "rego/INC-11": {
+   "lines": 23,
+   "chars": 479
+  },
+  "rego/INC-15": {
+   "lines": 19,
+   "chars": 580
+  },
+  "rego/INC-16": {
+   "lines": 22,
+   "chars": 712
+  },
+  "rego/INC-17": {
+   "lines": 25,
+   "chars": 1215
+  },
+  "rego/INC-18": {
+   "lines": 23,
+   "chars": 902
+  },
+  "rego/INC-19": {
+   "lines": 17,
+   "chars": 641
+  },
+  "rego/INC-20": {
+   "lines": 12,
+   "chars": 361
+  }
+ },
+ "timing": {
+  "cel/INC-01": 18.0,
+  "cel/INC-02": null,
+  "cel/INC-03": 13.6,
+  "cel/INC-04": 11.2,
+  "cel/INC-05": 10.4,
+  "cel/INC-06": 17.0,
+  "cel/INC-07": 14.4,
+  "cel/INC-08": 11.1,
+  "cel/INC-09": 12.2,
+  "cel/INC-10": 6.9,
+  "cel/INC-11": 17.1,
+  "cel/INC-12": 8.1,
+  "cel/INC-13": 4.7,
+  "cel/INC-14": 10.6,
+  "cel/INC-15": 14.0,
+  "cel/INC-16": 8.7,
+  "cel/INC-17": 10.9,
+  "cel/INC-18": 10.9,
+  "cel/INC-19": 7.6,
+  "cel/INC-20": 8.2,
+  "rego/INC-01": 16.1,
+  "rego/INC-02": 12.3,
+  "rego/INC-03": 10.8,
+  "rego/INC-04": 11.1,
+  "rego/INC-05": 13.5,
+  "rego/INC-06": 12.4,
+  "rego/INC-07": null,
+  "rego/INC-08": 11.9,
+  "rego/INC-09": 11.1,
+  "rego/INC-10": 8.7,
+  "rego/INC-11": 14.2,
+  "rego/INC-12": 7.7,
+  "rego/INC-13": 9.6,
+  "rego/INC-14": 10.9,
+  "rego/INC-15": 10.0,
+  "rego/INC-16": 10.0,
+  "rego/INC-17": 11.0,
+  "rego/INC-18": 8.5,
+  "rego/INC-19": 6.9,
+  "rego/INC-20": 8.0
+ }
+}

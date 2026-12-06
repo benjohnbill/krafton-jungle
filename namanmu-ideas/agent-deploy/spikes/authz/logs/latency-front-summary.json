@@ -1,0 +1,26 @@
+{
+ "label": "front",
+ "n_per_condition": 200,
+ "create": {
+  "with_p50": 90.7,
+  "with_p95": 148.73,
+  "without_p50": 74.12,
+  "without_p95": 148.58,
+  "diff_of_p50": 16.57,
+  "diff_of_p95": 0.15,
+  "paired_diff_p95": 84.78,
+  "with_mean": 97.93,
+  "without_mean": 86.21
+ },
+ "ps": {
+  "with_p50": 9.04,
+  "with_p95": 12.31,
+  "without_p50": 8.32,
+  "without_p95": 11.67,
+  "diff_of_p50": 0.73,
+  "diff_of_p95": 0.64,
+  "paired_diff_p95": 5.28,
+  "with_mean": 9.39,
+  "without_mean": 8.58
+ }
+}

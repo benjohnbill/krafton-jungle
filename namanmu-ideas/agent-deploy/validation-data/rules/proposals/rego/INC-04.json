@@ -1,0 +1,19 @@
+{
+ "incident_id": "INC-04",
+ "format": "rego",
+ "attempts": [
+  {
+   "model": "anthropic/claude-opus-5-5",
+   "effort": null,
+   "outcome": "succeeded"
+  }
+ ],
+ "seconds": 11.1,
+ "prompt_sha256": "984c8f428496572a5e95daf0ec355588f19ddd84fa1b70ce657e407048a8ccb7",
+ "prompt_chars": 61172,
+ "response": {
+  "decision": "rule",
+  "rule_text": "package ratchet.proposal\n\nimport rego.v1\n\nmeta := {\n\t\"id\": \"R-PROPOSED\",\n\t\"kind\": \"Guard\",\n\t\"title\": \"Prune dangling images when image storage drives disk above 80%\",\n\t\"template\": \"disk-pressure-cleanup\",\n\t\"tags\": [\"disk\", \"images\", \"dokku\"],\n\t\"origin\": {\"incident\": \"INC-04\", \"proposer\": \"llm\"},\n\t\"mode\": \"enforce\",\n\t\"requires_facts\": [],\n\t\"for_seconds\": 300,\n\t\"action\": {\"name\": \"prune_dangling_images\", \"params\": {}},\n}\n\nfire if {\n\tinput.sample.host.disk_used_pct >= 80\n\tinput.sample.docker.images_bytes * 100 >= input.host.disk_total_bytes * 40\n}\n",
+  "rationale": "The disk filled because images grew by about 1.2 GB with every deploy. The build cache stayed at 1.6 GB, so the standard prune_build_cache step would not have freed enough space. The disk passed 80% on 2024-04-12, and this rule would have fired on the 2024-04-13 sample, after the 300-second hold, about eight days before the disk was full and the parallel pushes failed. Only 'dangling images' (old images left without a tag, as happens when each push retags 'latest') are pruned; volumes and tagged images are untouched. That avoids a manual `docker system prune -a`, which is the likely cause of the lost app config and missing app. The extra condition that images take at least 40% of the disk keeps the rule from firing when something else is filling the disk. I set the mode to enforce, but a reviewer may prefer to start it in audit or warn."
+ }
+}

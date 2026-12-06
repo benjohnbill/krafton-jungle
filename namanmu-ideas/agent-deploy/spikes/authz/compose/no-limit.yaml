@@ -1,0 +1,4 @@
+name: nmmnolimit
+services:
+  web:
+    image: nginx:alpine

@@ -1,0 +1,15 @@
+{
+  "revision": 1,
+  "rules": [
+    {
+      "id": "R-0012",
+      "mode": "enforce",
+      "check": "memory_limit_required",
+      "message": "App containers must set a memory limit (incident: unlimited app starved its neighbours).",
+      "fix_hint": "docker run --memory 256m | compose: services.<svc>.mem_limit or deploy.resources.limits.memory | Coolify: Resource Limits > Maximum Memory Limit",
+      "exempt_image_prefixes": [],
+      "exempt_name_prefixes": [],
+      "exempt_labels": []
+    }
+  ]
+}

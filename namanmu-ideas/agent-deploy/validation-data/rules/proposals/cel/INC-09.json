@@ -1,0 +1,19 @@
+{
+ "incident_id": "INC-09",
+ "format": "cel",
+ "attempts": [
+  {
+   "model": "anthropic/claude-opus-5-5",
+   "effort": null,
+   "outcome": "succeeded"
+  }
+ ],
+ "seconds": 12.2,
+ "prompt_sha256": "65cc14fcb80b799227327e4e55b294fbfe322241a556c97e57d75f4d9de5c09a",
+ "prompt_chars": 24301,
+ "response": {
+  "decision": "no_rule",
+  "rule_text": "",
+  "rationale": "The root cause is the content of DATABASE_URL (missing database name), but Gate rules only see env variable names, never values, so the umami create request is indistinguishable from a healthy deploy. This is a first deploy with no last-known-good spec, so rollback_to_lkg has nothing to restore, and restart or stop cannot fix a bad config value. The route returned 502 from the first sample where the crash loop showed up, so any Guard would fire only after the user-visible impact. Preventing this needs value-level validation in the one-click service template, which this rule format cannot express."
+ }
+}

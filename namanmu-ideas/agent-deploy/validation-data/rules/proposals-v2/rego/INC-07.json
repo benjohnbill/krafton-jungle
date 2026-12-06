@@ -1,0 +1,19 @@
+{
+ "incident_id": "INC-07",
+ "format": "rego",
+ "attempts": [
+  {
+   "model": "anthropic/claude-opus-5-5",
+   "effort": null,
+   "outcome": "succeeded"
+  }
+ ],
+ "seconds": 15.0,
+ "prompt_sha256": "1cdd571bfa6865fc861499b36d005614c026feb3dc4cef703314a396e91a454c",
+ "prompt_chars": 32093,
+ "response": {
+  "decision": "rule",
+  "rule_text": "package ratchet.proposal\n\nimport rego.v1\n\nmeta := {\n\t\"id\": \"R-PROPOSED\",\n\t\"kind\": \"Gate\",\n\t\"title\": \"App containers must have a memory limit of at most 50% of host RAM\",\n\t\"template\": \"require-memory-limit\",\n\t\"tags\": [\"oom\", \"memory\"],\n\t\"origin\": {\"incident\": \"INC-07\", \"proposer\": \"llm\"},\n\t\"mode\": \"enforce\",\n\t\"requires_facts\": [],\n}\n\ndeny contains msg if {\n\tnot input.container.platform\n\tinput.container.memory_bytes == 0\n\tmsg := sprintf(\"Memory limit is missing for %s. Set a memory limit (this app peaked at %d bytes in the last 7 days) so a leak cannot exhaust host RAM.\", [input.container.name, input.app.peak_rss_bytes_7d])\n}\n\ndeny contains msg if {\n\tnot input.container.platform\n\tinput.container.memory_bytes > input.host.mem_total_bytes / 2\n\tmsg := sprintf(\"Memory limit for %s is above 50%% of host RAM.\", [input.container.name])\n}\n",
+  "rationale": "Container api-2 was created with no memory limit (memory_bytes 0). On a 4 GiB host with no swap, a leak grew it to about 3.6 GB, starving the Dokploy UI and SSH, and restarts didn't help because each new copy was also unlimited. This gate would have refused that deploy. With a limit in place, a leak gets killed inside the container's own memory budget instead of taking down the host. Platform containers are exempt, and the app's 7-day peak of about 350 MB shows that a normal limit of 512 MB to 1 GB would not block normal operation."
+ }
+}

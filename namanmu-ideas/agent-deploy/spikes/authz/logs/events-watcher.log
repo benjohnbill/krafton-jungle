@@ -1,0 +1,40 @@
+# watcher kills: start_event_ns killed_ns id name -> window_ms
+nmm-ev-long1	window_ms=252.0
+nmm-ev-long2	window_ms=265.5
+nmm-ev-long3	window_ms=271.9
+nmm-ev-long4	window_ms=250.7
+nmm-ev-long5	window_ms=271.5
+nmm-ev-long6	window_ms=263.8
+nmm-ev-long7	window_ms=283.1
+nmm-ev-long8	window_ms=277.2
+nmm-ev-long9	window_ms=268.1
+nmm-ev-long10	window_ms=333.1
+nmm-ev-short	window_ms=242.9
+nmmnolimit-web-1	window_ms=368.4
+# work done before kill (loop iterations written by each long container)
+long1	
+long10	240
+long2	229
+long3	
+long4	217
+long5	
+long6	
+long7	215
+long8	
+long9	
+short	side-effect-done
+# state
+nmmnolimit-web-1	Exited (137) 4 seconds ago
+nmm-ev-ok	Up 5 seconds
+nmm-ev-short	Exited (0) 5 seconds ago
+nmm-ev-long10	Exited (137) 5 seconds ago
+nmm-ev-long9	Exited (137) 6 seconds ago
+nmm-ev-long8	Exited (137) 6 seconds ago
+nmm-ev-long7	Exited (137) 6 seconds ago
+nmm-ev-long6	Exited (137) 7 seconds ago
+nmm-ev-long5	Exited (137) 7 seconds ago
+nmm-ev-long4	Exited (137) 7 seconds ago
+nmm-ev-long3	Exited (137) 8 seconds ago
+nmm-ev-long2	Exited (137) 8 seconds ago
+nmm-ev-long1	Exited (137) 8 seconds ago
+ctr-task	nmm-ev-ctr                                                          25766    RUNNING

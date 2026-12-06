@@ -1,0 +1,5 @@
+name: nmmmemlimit
+services:
+  web:
+    image: nginx:alpine
+    mem_limit: 128m

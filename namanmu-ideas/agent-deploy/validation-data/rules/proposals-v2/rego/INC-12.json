@@ -1,0 +1,19 @@
+{
+ "incident_id": "INC-12",
+ "format": "rego",
+ "attempts": [
+  {
+   "model": "anthropic/claude-opus-5-5",
+   "effort": null,
+   "outcome": "succeeded"
+  }
+ ],
+ "seconds": 4.5,
+ "prompt_sha256": "0ac5f929d31f57143b925525260e414112ba0ceb17d00ec30d0e27f79bcea2f5",
+ "prompt_chars": 29997,
+ "response": {
+  "decision": "no_rule",
+  "rule_text": "",
+  "rationale": "The root cause was the registrar letting the root domain expire, and none of the rule inputs carry a domain-registration expiry date. Every sample before 2022-07-12T00:00Z is normal: certificates have 52 days left, routes return 200, and there are no signals. So a Guard has nothing to fire on before users are affected. No deploys happened, so a Gate (including the DNS preflight template) would never have been evaluated. A Guard on NXDOMAIN or dns_resolution_error would fire only after the outage started, and no action in the catalog can renew a domain, so it would not have prevented or reduced the outage."
+ }
+}

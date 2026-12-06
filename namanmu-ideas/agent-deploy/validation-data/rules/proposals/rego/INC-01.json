@@ -1,0 +1,19 @@
+{
+ "incident_id": "INC-01",
+ "format": "rego",
+ "attempts": [
+  {
+   "model": "anthropic/claude-opus-5-5",
+   "effort": null,
+   "outcome": "succeeded"
+  }
+ ],
+ "seconds": 16.1,
+ "prompt_sha256": "56385fe3ed18af0c84ee8251cfd3619c91b265b3573572c4a864fd8c0b810d3e",
+ "prompt_chars": 39141,
+ "response": {
+  "decision": "rule",
+  "rule_text": "package ratchet.proposal\n\nimport rego.v1\n\nmeta := {\n\t\"id\": \"R-PROPOSED\",\n\t\"kind\": \"Guard\",\n\t\"title\": \"Open an incident when a container floods its logs continuously\",\n\t\"template\": \"custom\",\n\t\"tags\": [\"logs\", \"disk\"],\n\t\"origin\": {\"incident\": \"INC-01\", \"proposer\": \"llm\"},\n\t\"mode\": \"audit\",\n\t\"for_seconds\": 3600,\n\t\"action\": {\"name\": \"open_incident\", \"params\": {\"reason\": \"sustained high log line rate; disk will fill\"}},\n}\n\nfire if {\n\tsome s in input.sample.signals\n\ts.name == \"log_line_rate_high\"\n\ts.count >= 5000\n}\n",
+  "rationale": "In this incident, a misconfigured proxy logged the same provider error about once per second for eight days until the disk was full. The log_line_rate_high signal was present from the first sample. This Guard opens an incident after the log flood has lasted an hour, which would have been about 12 hours in at this sample rate, while disk use was around 72% and days before any impact. It alerts rather than acts because the fix (removing the swarm provider from the worker's proxy config) needs a human. Truncating the container log alone wouldn't stop the journal growth, and a log-rotation gate would block the proxy's own bootstrap. Requiring a high count on every sample for an hour keeps short bursts from triggering it."
+ }
+}

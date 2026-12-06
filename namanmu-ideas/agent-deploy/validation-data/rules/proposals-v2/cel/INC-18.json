@@ -1,0 +1,19 @@
+{
+ "incident_id": "INC-18",
+ "format": "cel",
+ "attempts": [
+  {
+   "model": "anthropic/claude-opus-5-5",
+   "effort": null,
+   "outcome": "succeeded"
+  }
+ ],
+ "seconds": 8.3,
+ "prompt_sha256": "5d23c4308c185e759787211ba75706714dc9618ccc0a785e30ca5df7b4928383",
+ "prompt_chars": 21774,
+ "response": {
+  "decision": "rule",
+  "rule_text": "apiVersion: ratchet/v0\nkind: Gate\nmetadata:\n  id: R-PROPOSED\n  title: Deny privileged app containers and writable bind mounts of host root or system paths\n  template: custom\n  tags: [security, privileged, host-mount, container-escape]\n  origin: {incident: INC-18, proposer: llm}\nspec:\n  mode: enforce\n  match: \"!container.platform\"\n  validations:\n    - expression: \"!container.privileged\"\n      message: \"App containers may not run privileged.\"\n    - expression: >\n        container.mounts.all(m, m.type != 'bind' || m.read_only ||\n          !(m.source == '/' || m.source == '/root' || m.source.startsWith('/root/') ||\n            m.source == '/etc' || m.source.startsWith('/etc/') ||\n            m.source == '/home' || m.source.startsWith('/home/')))\n      message: \"App containers may not bind-mount the host root, /root, /etc or /home read-write.\"\n  fixHint: \"Drop privileged: true and replace host root/system bind mounts with a named volume or a read-only mount of the specific path the app needs.\"\n",
+  "rationale": "I'm proposing a gate that blocks app containers from running privileged or mounting the host's /, /root, /etc or /home with write access. Both containers in this incident were privileged and had the host root mounted read-write, so this rule would have rejected both creates. That would have stopped the SSH key from being added to root's authorized_keys, which is what let the attacker log in and install the miner. It doesn't apply to the platform's own containers (control plane, proxy and the like), and normal app deploys don't need these settings. I set it to enforce rather than audit, because an audit-only rule would only have logged this attack, not stopped it."
+ }
+}

@@ -1,0 +1,19 @@
+{
+ "incident_id": "INC-09",
+ "format": "rego",
+ "attempts": [
+  {
+   "model": "anthropic/claude-opus-5-5",
+   "effort": null,
+   "outcome": "succeeded"
+  }
+ ],
+ "seconds": 5.6,
+ "prompt_sha256": "a2283457dfe8730357e07edd34008c0859a04d5ba73419d8a565f76b2e3a4ba3",
+ "prompt_chars": 24383,
+ "response": {
+  "decision": "no_rule",
+  "rule_text": "",
+  "rationale": "The root cause is in the value of DATABASE_URL (it has no database name), but a Gate only sees env_names and never the values, so no Gate can tell this deploy apart from a correct umami deploy. This was a fresh first deploy, so there is no last known good version for a crash-loop Guard to roll back to. The app never served traffic, so the user saw the problem as soon as it started, and a notify or stop action would only report it afterward. No rule in this format and action catalog could have prevented the incident or acted before users saw it. The real fix belongs in the one-click template: build the URL with the database name and set POSTGRES_DB."
+ }
+}

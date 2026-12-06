@@ -1,0 +1,19 @@
+{
+ "incident_id": "INC-20",
+ "format": "cel",
+ "attempts": [
+  {
+   "model": "anthropic/claude-opus-5-5",
+   "effort": null,
+   "outcome": "succeeded"
+  }
+ ],
+ "seconds": 6.3,
+ "prompt_sha256": "bcf06afd456764f65961f06bc90a4f7db3641770e27c1b6e323173e7fe711e97",
+ "prompt_chars": 27340,
+ "response": {
+  "decision": "rule",
+  "rule_text": "apiVersion: ratchet/v0\nkind: Guard\nmetadata:\n  id: R-PROPOSED\n  title: Restore last good proxy dynamic config when the proxy rejects a config file\n  template: proxy-config-guard\n  tags: [proxy, traefik, config, platform-self-defect]\n  origin: {incident: INC-20, proposer: llm}\nspec:\n  mode: audit\n  condition: \"sample.probes.proxy.config_errors > 0\"\n  for: 5m\n  action:\n    name: restore_proxy_config\n    params: {container: \"dokploy-traefik\"}\n",
+  "rationale": "The proxy started rejecting a dynamic config file at 18:10 (config_errors = 1). Users saw no impact until 18:30, when the proxy was recreated and loaded 0 routers, so this rule had a 20-minute window to act. Requiring the error to last 5 minutes means the rule fires at the 18:15 sample and puts back the last good config before the recreate, so the restarted proxy would have loaded all 12 routers. In normal operation config_errors stays at 0, and the 5-minute wait keeps it from firing on a brief error during a file write."
+ }
+}

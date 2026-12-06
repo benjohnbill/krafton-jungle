@@ -1,0 +1,15 @@
+run helper image, no limit	allowed 1619e0e5d0d74f4f771c
+run nginx retagged as helper, no limit	allowed 3ee9c266d47390cd4d50
+/nmm-exempt-1 mem=0 running
+/nmm-exempt-2 mem=0 running
+# recreate a Coolify infra container as an upgrade would (compose --force-recreate coolify-redis)
+bash: line 9: cd: /data/coolify/source: Permission denied
+coolify-redis	Up 7 minutes (healthy)
+# recreate a Coolify infra container as an upgrade would (compose --force-recreate redis)
+ Container coolify-redis Recreate 
+ Container coolify-redis Error response from daemon: authorization denied by plugin ratchet: [R-0012 rev 11] App containers must set a memory limit (incident: unlimited app starved its neighbours). Fix: docker run --memory 256m | compose: services.<svc>.mem_li
+Error response from daemon: authorization denied by plugin ratchet: [R-0012 rev 11] App containers must set a memory limit (incident: unlimited app starved its neighbours). Fix: docker run --memory 256m | compose: services.<svc>.mem_limit or deploy.resources.l
+coolify-redis	Up 8 minutes (healthy)
+# temporarily set R-0012 to audit (rule file only), recreate, set back to enforce
+ Container coolify-redis Running 
+coolify-redis	Up 8 minutes (healthy)

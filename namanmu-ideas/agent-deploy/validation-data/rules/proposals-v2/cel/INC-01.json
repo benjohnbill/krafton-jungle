@@ -1,0 +1,19 @@
+{
+ "incident_id": "INC-01",
+ "format": "cel",
+ "attempts": [
+  {
+   "model": "anthropic/claude-opus-5-5",
+   "effort": null,
+   "outcome": "succeeded"
+  }
+ ],
+ "seconds": 15.8,
+ "prompt_sha256": "6ae445eebaaa9b372eb2d65aa80a4c1003c74d3052068e62d76e1a6fbd69921b",
+ "prompt_chars": 39148,
+ "response": {
+  "decision": "rule",
+  "rule_text": "apiVersion: ratchet/v0\nkind: Guard\nmetadata:\n  id: R-PROPOSED\n  title: Truncate any container log that grows past 5% of the disk\n  template: custom\n  tags: [disk, logs, log-rotation]\n  origin: {incident: INC-01, proposer: llm}\nspec:\n  mode: enforce\n  condition: \"sample.containers.exists(c, c.log_bytes * 20 >= host.disk_total_bytes)\"\n  for: 0s\n  action:\n    name: truncate_container_log\n    params: {}\n",
+  "rationale": "The disk filled because the proxy container had no log rotation (the daemon default was 0) and logged an error about once per second for days. This Guard would have truncated the proxy log when it reached 1 GiB (5% of the 20 GiB disk) around 2026-08-13 21:00, more than 4 days before the disk filled. In normal operation no container gets close: the app log stayed at about 30 MB. I chose this over a Gate requiring log rotation because that Gate would have blocked the proxy at platform bootstrap and would also block the normal app deploys."
+ }
+}

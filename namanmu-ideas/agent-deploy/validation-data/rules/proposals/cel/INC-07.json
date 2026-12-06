@@ -1,0 +1,19 @@
+{
+ "incident_id": "INC-07",
+ "format": "cel",
+ "attempts": [
+  {
+   "model": "anthropic/claude-opus-5-5",
+   "effort": null,
+   "outcome": "succeeded"
+  }
+ ],
+ "seconds": 14.4,
+ "prompt_sha256": "dda7a1b540be0ee2f202c844f0cad3d4aba6bae7de3fd630804cdb5ad18ca936",
+ "prompt_chars": 32004,
+ "response": {
+  "decision": "rule",
+  "rule_text": "apiVersion: ratchet/v0\nkind: Guard\nmetadata:\n  id: R-PROPOSED\n  title: Roll back a recently deployed unlimited app container that is consuming host memory\n  template: custom\n  tags: [oom, memory, leak, rollback]\n  origin: {incident: INC-07, proposer: llm}\nspec:\n  mode: enforce\n  condition: >\n    sample.host.mem_available_pct < 30.0 &&\n    sample.containers.exists(c, !c.platform && c.status == 'running' &&\n      c.memory_limit_bytes == 0 && c.minutes_since_deploy <= 1440 &&\n      c.rss_bytes * 5 > host.mem_total_bytes * 2)\n  for: 2m\n  action:\n    name: rollback_to_lkg\n    params: {}\n",
+  "rationale": "The cause was an app container with no memory limit that leaked after a redeploy. Restarting didn't help because the container came back and grew again. This guard fires when a non-platform container with no memory limit, deployed in the last 24h, uses more than 40% of host RAM while less than 30% of host memory is free, and it rolls back to the last known good release. In the incident samples it would have fired at 23:16, before the timeouts and SSH slowdown at 23:18. Normal operation does not meet these conditions: the app's 7-day peak was about 350 MB on a 4 GiB host."
+ }
+}

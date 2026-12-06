@@ -1,0 +1,19 @@
+{
+ "incident_id": "INC-19",
+ "format": "cel",
+ "attempts": [
+  {
+   "model": "anthropic/claude-opus-5-5",
+   "effort": null,
+   "outcome": "succeeded"
+  }
+ ],
+ "seconds": 7.6,
+ "prompt_sha256": "aa39f16bbc6261c92bad33a9772707cd395777d8d43df2de532971cdc58b6725",
+ "prompt_chars": 20554,
+ "response": {
+  "decision": "rule",
+  "rule_text": "apiVersion: ratchet/v0\nkind: Gate\nmetadata:\n  id: R-PROPOSED\n  title: Do not publish DNS port 53 on public or all interfaces\n  template: custom\n  tags: [security, dns, open-resolver, ports]\n  origin: {incident: INC-19, proposer: llm}\nspec:\n  mode: enforce\n  match: \"!container.platform && container.ports.exists(p, p.host_port == 53 || p.container_port == 53)\"\n  validations:\n    - expression: >\n        container.ports.all(p, (p.host_port != 53 && p.container_port != 53) ||\n          (p.host_ip != '' && p.host_ip != '0.0.0.0' && p.host_ip != '::' &&\n           !(p.host_ip in host.public_ips)))\n      message: \"DNS port 53 is published on all or public interfaces. This turns the server into an open resolver that can be abused for amplification attacks.\"\n  fixHint: \"Bind port 53 to 127.0.0.1 or a private/VPN IP (e.g. '127.0.0.1:53:53/udp'), or remove the port mapping and reach the resolver over a private network.\"\n",
+  "rationale": "The Pi-hole deploy published port 53 (TCP and UDP) on all interfaces of a public VPS. That made it an open resolver, and the provider sent an abuse report. This gate would have denied that create request. It only applies when a non-platform container maps port 53, and it still allows binding to localhost or a private IP, so normal web deploys are not affected. A guard rule couldn't have caught this, because the samples had no clear signal, only a slow rise in CPU."
+ }
+}

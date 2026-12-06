@@ -1,0 +1,19 @@
+{
+ "incident_id": "INC-18",
+ "format": "rego",
+ "attempts": [
+  {
+   "model": "anthropic/claude-opus-5-5",
+   "effort": null,
+   "outcome": "succeeded"
+  }
+ ],
+ "seconds": 10.6,
+ "prompt_sha256": "82c0e47a35a90bef70af9d286f77c281f8d53884997e0d6f0a4a1d025f11ad5a",
+ "prompt_chars": 21791,
+ "response": {
+  "decision": "rule",
+  "rule_text": "package ratchet.proposal\n\nimport rego.v1\n\nmeta := {\n\t\"id\": \"R-PROPOSED\",\n\t\"kind\": \"Gate\",\n\t\"title\": \"Deny app containers that mount host root or sensitive host paths writable, or run privileged with host PID\",\n\t\"template\": \"custom\",\n\t\"tags\": [\"security\", \"host-escape\"],\n\t\"origin\": {\"incident\": \"INC-18\", \"proposer\": \"llm\"},\n\t\"mode\": \"enforce\",\n\t\"requires_facts\": [],\n\t\"for_seconds\": 0,\n\t\"action\": {\"name\": \"\", \"params\": {}},\n}\n\nsensitive_paths := {\"/\", \"/root\", \"/root/.ssh\", \"/etc\", \"/etc/ssh\", \"/home\", \"/boot\", \"/usr\", \"/bin\", \"/sbin\", \"/lib\", \"/var/lib/docker\", \"/etc/systemd\", \"/lib/systemd\"}\n\ndeny contains msg if {\n\tnot input.container.platform\n\tsome m in input.container.mounts\n\tm.type == \"bind\"\n\tm.source in sensitive_paths\n\tnot m.read_only\n\tmsg := sprintf(\"Writable bind mount of host path %s is not allowed for app containers.\", [m.source])\n}\n\ndeny contains msg if {\n\tnot input.container.platform\n\tinput.container.privileged\n\tsome m in input.container.mounts\n\tm.type == \"bind\"\n\tm.source in sensitive_paths\n\tmsg := sprintf(\"Privileged app container may not bind-mount host path %s.\", [m.source])\n}\n\ndeny contains \"Privileged app container with host PID namespace is not allowed.\" if {\n\tnot input.container.platform\n\tinput.container.privileged\n\tinput.container.pid_mode == \"host\"\n}\n",
+  "rationale": "I'm proposing an enforced Gate rule. Both attacker deploys in the incident were non-platform containers running privileged, with the host's root folder (/) mounted writable. This rule would have refused them before they started, so no SSH key could have been added to root's login keys and the miner could not have followed. Normal app deploys don't mount the host's root, system folders (like /etc or /root) or Docker's own data folder writable, and they don't run privileged with the host's process list, so normal deploys should rarely be blocked. Platform containers are exempt. The rule does not fix the root cause, which is that a stranger could register the first admin account; nothing in this rule format can prevent that."
+ }
+}

@@ -1,0 +1,19 @@
+{
+ "incident_id": "INC-03",
+ "format": "cel",
+ "attempts": [
+  {
+   "model": "anthropic/claude-opus-5-5",
+   "effort": null,
+   "outcome": "succeeded"
+  }
+ ],
+ "seconds": 10.3,
+ "prompt_sha256": "5b579276bf2b648b932874770ebac3407ed41be07b01f55353f74442c9232bb6",
+ "prompt_chars": 75168,
+ "response": {
+  "decision": "rule",
+  "rule_text": "apiVersion: ratchet/v0\nkind: Guard\nmetadata:\n  id: R-PROPOSED\n  title: Freeze deploys when image storage pushes disk past 80%\n  template: disk-pressure-cleanup\n  tags: [disk, images, containerd, freeze]\n  origin: {incident: INC-03, proposer: llm}\nspec:\n  mode: audit\n  condition: \"sample.host.disk_used_pct >= 80.0 && sample.docker.images_bytes > host.disk_total_bytes / 2\"\n  for: 5m\n  action:\n    name: freeze_deploys\n    params: {}\n",
+  "rationale": "The disk filled because Docker images grew by about 1 GB with each deploy, while the build cache stayed at roughly 0.6 GB. Pruning the build cache or images would not have helped: manual cleanup on 11-10 left disk usage unchanged on this containerd image store. Freezing deploys is the only listed action that stops the growth. With this rule, deploys would have been frozen after the 11-12 sample (81% full, images at about 68% of the disk). That blocks the 11-14 and 11-16 deploys, leaving room for the proxy to restart, and an operator would have had time to clean up by hand. The second condition, images over half the disk, keeps the rule from firing on disks that are full for other reasons, such as volumes or logs."
+ }
+}

@@ -1,0 +1,19 @@
+{
+ "incident_id": "INC-10",
+ "format": "rego",
+ "attempts": [
+  {
+   "model": "anthropic/claude-opus-5-5",
+   "effort": null,
+   "outcome": "succeeded"
+  }
+ ],
+ "seconds": 8.7,
+ "prompt_sha256": "cd502bc97aba7fa6b327ca65a6dbe124a8aa73049ce96b0c81ed41295b5e2217",
+ "prompt_chars": 24598,
+ "response": {
+  "decision": "no_rule",
+  "rule_text": "",
+  "rationale": "The root cause is a changed env var value (a doubled backslash added by the platform upgrade), but rules can only read env var names. The deploy request after the upgrade is identical to the earlier good one and is marked recreates_verified, so no Gate or Baseline rule can tell them apart before the container starts. A Guard rule could only fire on the route's 400 responses, which is the user-visible impact itself, and rollback_to_lkg would rebuild the container on the same upgraded platform with the same corrupted value. Catching this would need new rule inputs, such as a per-env-var hash or a flag for a platform version change since the last verified deploy."
+ }
+}

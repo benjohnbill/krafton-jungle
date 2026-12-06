@@ -1,0 +1,19 @@
+{
+ "incident_id": "INC-06",
+ "format": "cel",
+ "attempts": [
+  {
+   "model": "anthropic/claude-opus-5-5",
+   "effort": null,
+   "outcome": "succeeded"
+  }
+ ],
+ "seconds": 13.3,
+ "prompt_sha256": "1f6208de53742197dae940663c0e1ff259f5513998703db58edea6155fa20bab",
+ "prompt_chars": 26710,
+ "response": {
+  "decision": "rule",
+  "rule_text": "apiVersion: ratchet/v0\nkind: Guard\nmetadata:\n  id: R-PROPOSED\n  title: Stop a running platform build when it exhausts host memory\n  template: custom\n  tags: [oom, build, memory, coolify-helper]\n  origin: {incident: INC-06, proposer: llm}\nspec:\n  mode: audit\n  condition: >\n    sample.host.mem_available_pct < 25.0 &&\n    sample.host.dockerd_rss_bytes > 2147483648 &&\n    sample.containers.exists(c, c.platform && c.app == 'coolify-helper' &&\n      c.status == 'running' && c.minutes_since_deploy <= 60)\n  for: 1m\n  action:\n    name: stop_container\n    params: {app: \"coolify-helper\"}\n",
+  "rationale": "The build ran inside Docker's build engine, outside the helper container, so the helper's memory limit would not have capped it. A deploy Gate on the helper would not have stopped this incident. The Guard instead fires when host free memory drops below 25% while Docker's own memory use is above 2 GiB and a recently started coolify-helper build is running. In this incident that was true at 18:03 and 18:04, so it would have stopped the build at 18:04, before the 504s at 18:05. Stopping the helper should cancel the build, but this record does not confirm that. Normal operation sat at about 55% free memory with Docker under 0.6 GiB, so the rule should not fire outside builds. Before enforcing, review needs to confirm two things: that `stop_container` can target a container by app (the helper's name is random for each build), and that stopping the helper really cancels the build."
+ }
+}

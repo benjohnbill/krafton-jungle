@@ -1,0 +1,19 @@
+{
+ "incident_id": "INC-16",
+ "format": "cel",
+ "attempts": [
+  {
+   "model": "anthropic/claude-opus-5-5",
+   "effort": null,
+   "outcome": "succeeded"
+  }
+ ],
+ "seconds": 6.9,
+ "prompt_sha256": "979ccd0a579b9cc8bea2dd288e15de1d277be344c4dd611d52b9e12da0609d18",
+ "prompt_chars": 24043,
+ "response": {
+  "decision": "rule",
+  "rule_text": "apiVersion: ratchet/v0\nkind: Gate\nmetadata:\n  id: R-PROPOSED\n  title: New TLS domains must resolve to this server before deploy\n  template: domain-preflight\n  tags: [tls, acme, dns, domain]\n  origin: {incident: INC-16, proposer: llm}\nspec:\n  mode: enforce\n  requiresFacts: [dns]\n  match: \"container.routes.exists(r, r.tls && !(r.host in deploy.known_hosts))\"\n  validations:\n    - expression: >\n        container.routes.all(r, !r.tls || r.host in deploy.known_hosts ||\n          facts.dns.exists(d, d.host == r.host && d.ips.exists(ip, ip in host.public_ips)))\n      message: \"DNS for the new HTTPS domain does not point to this server; the ACME HTTP-01 challenge would fail and the proxy may not retry.\"\n  fixHint: \"Point the domain's A/AAAA record to this server's public IP, wait for it to propagate, then deploy again.\"\n",
+  "rationale": "I chose the domain-preflight gate. With this rule in place, the deploy that added app.example.com would have been blocked. The domain was new (no prior valid certificate), and its DNS pointed to 198.51.100.7, not this server's 203.0.113.40. So the ACME challenge would never have been tried and failed, and the proxy would not have gotten stuck afterward. The rule only checks new HTTPS domains, so it won't block domains that already have a certificate or properly configured new domains."
+ }
+}

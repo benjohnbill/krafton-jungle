@@ -1,0 +1,7 @@
+start	info=[ratchet]	nolimit_run=denied
+reload {}	info=[ratchet]	nolimit_run=allowed
+reload {"authorization-plugins": []}	info=[ratchet]	nolimit_run=allowed
+reload {"authorization-plugins": ["ratchet"]}	info=[ratchet]	nolimit_run=denied
+reload {}	info=[ratchet]	nolimit_run=allowed
+reload {"authorization-plugins": []}	info=[ratchet]	nolimit_run=allowed
+reload {"authorization-plugins": ["ratchet"]}	info=[ratchet]	nolimit_run=denied

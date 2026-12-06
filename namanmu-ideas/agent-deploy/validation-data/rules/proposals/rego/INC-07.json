@@ -1,0 +1,20 @@
+{
+ "incident_id": "INC-07",
+ "format": "rego",
+ "attempts": [
+  {
+   "model": "anthropic/claude-opus-5-5",
+   "outcome": "succeeded (text), structured output parse failed"
+  }
+ ],
+ "prompt_sha256": "c55eabd8604f60259d7a03436bf4f5ff835c54cfd03657a90b49c5e2bf067153",
+ "prompt_chars": 32021,
+ "structured_output_failed": true,
+ "note": "completion() did not return the schema-shaped object; the model's streamed text is kept in raw_text and the first fenced code block is used as rule_text. Not re-run.",
+ "raw_text": "I'm proposing a Guard rule that rolls the app back to its last known good version when one of its containers starts taking over the host's memory.\n\n```rego\npackage ratchet.proposal\n\nimport rego.v1\n\nmeta := {\n\t\"id\": \"R-PROPOSED\",\n\t\"kind\": \"Guard\",\n\t\"title\": \"Roll back an app container that is eating host memory before the host runs out\",\n\t\"template\": \"custom\",\n\t\"tags\": [\"oom\", \"memory\", \"runaway\"],\n\t\"origin\": {\"incident\": \"INC-07\", \"proposer\": \"llm\"},\n\t\"mode\": \"enforce\",\n\t\"for_seconds\": 0,\n\t\"action\": {\"name\": \"rollback_to_lkg\", \"params\": {}},\n}\n\nfire if {\n\tinput.sample.host.mem_available_pct < 30\n\tsome c in input.sample.containers\n\tnot c.platform\n\tc.status == \"running\"\n\tc.memory_limit_bytes == 0\n\tc.rss_bytes > (input.host.mem_total_bytes * 2) / 5\n}\n```\n\nThe rule fires when free host memory is below 30% and an app container with no memory limit uses more than 40% of host RAM. Platform containers are ignored. On this incident's data it would have fired at the 23:14 sample (api-2 at 2.25 GB, 25% memory free), four minutes before the 23:18 sample showing 504 timeouts and an unreachable UI. It does not fire on the 23:12 sample, where api-2 was 1.6 GB, under the 1.72 GB line.\n\n**Why rollback and not restart:** the incident shows restarting didn't help, because the container came back and grew again. The app's 7-day peak before this was about 350 MB, so the runaway came with the latest redeploys (image tag dev2). Rolling back to the last known good version removes the cause.\n\n**False alarms:** both conditions must be true at once, and a healthy app using over 40% of a 4 GB host with less than 30% free is already near an OOM kill.\n\n**Check before enforcing:** the action has no `container` target because the rule can't pass the matched container's name into the parameters. This relies on the engine rolling back the container that triggered the rule; if it doesn't, the rule needs a fixed target or the engine needs to pass one through.\n\nA Gate rule requiring memory limits (template 1) would have contained the leak too. But no container on this host sets a memory limit, so it would block every normal deploy, which is why I chose the Guard.",
+ "response": {
+  "decision": "rule",
+  "rule_text": "package ratchet.proposal\n\nimport rego.v1\n\nmeta := {\n\t\"id\": \"R-PROPOSED\",\n\t\"kind\": \"Guard\",\n\t\"title\": \"Roll back an app container that is eating host memory before the host runs out\",\n\t\"template\": \"custom\",\n\t\"tags\": [\"oom\", \"memory\", \"runaway\"],\n\t\"origin\": {\"incident\": \"INC-07\", \"proposer\": \"llm\"},\n\t\"mode\": \"enforce\",\n\t\"for_seconds\": 0,\n\t\"action\": {\"name\": \"rollback_to_lkg\", \"params\": {}},\n}\n\nfire if {\n\tinput.sample.host.mem_available_pct < 30\n\tsome c in input.sample.containers\n\tnot c.platform\n\tc.status == \"running\"\n\tc.memory_limit_bytes == 0\n\tc.rss_bytes > (input.host.mem_total_bytes * 2) / 5\n}",
+  "rationale": ""
+ }
+}

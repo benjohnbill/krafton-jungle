@@ -1,0 +1,19 @@
+{
+ "incident_id": "INC-18",
+ "format": "rego",
+ "attempts": [
+  {
+   "model": "anthropic/claude-opus-5-5",
+   "effort": null,
+   "outcome": "succeeded"
+  }
+ ],
+ "seconds": 8.5,
+ "prompt_sha256": "82c0e47a35a90bef70af9d286f77c281f8d53884997e0d6f0a4a1d025f11ad5a",
+ "prompt_chars": 21791,
+ "response": {
+  "decision": "rule",
+  "rule_text": "package ratchet.proposal\n\nimport rego.v1\n\nmeta := {\n\t\"id\": \"R-PROPOSED\",\n\t\"kind\": \"Gate\",\n\t\"title\": \"Deny privileged app containers and writable bind mounts of host root or system paths\",\n\t\"template\": \"custom\",\n\t\"tags\": [\"security\", \"host-escape\"],\n\t\"origin\": {\"incident\": \"INC-18\", \"proposer\": \"llm\"},\n\t\"mode\": \"enforce\",\n\t\"requires_facts\": [],\n\t\"for_seconds\": 0,\n\t\"action\": {\"name\": \"\", \"params\": {}},\n}\n\nsensitive_paths := {\"/\", \"/root\", \"/root/.ssh\", \"/etc\", \"/etc/ssh\", \"/etc/systemd\", \"/boot\", \"/usr\", \"/bin\", \"/sbin\", \"/lib\", \"/var\", \"/home\"}\n\ndeny contains msg if {\n\tnot input.container.platform\n\tinput.container.privileged\n\tmsg := sprintf(\"Container %s requests privileged mode, which is not allowed for app containers.\", [input.container.name])\n}\n\ndeny contains msg if {\n\tnot input.container.platform\n\tsome m in input.container.mounts\n\tm.type == \"bind\"\n\tm.source in sensitive_paths\n\tnot m.read_only\n\tmsg := sprintf(\"Container %s bind-mounts host path %s read-write; host system paths may not be mounted writable.\", [input.container.name, m.source])\n}\n",
+  "rationale": "I'm proposing one Gate rule in enforce mode. It blocks any create or update request that would start a non-platform container in privileged mode, or that bind-mounts the host root or a system path (/etc, /root, /usr, /home and similar) as writable. Both attacker containers in INC-18 were privileged and mounted / read-write, so this rule would have denied the request at 13:19:02, before the SSH key was written to root's authorized_keys at 13:19:06 and before the miner was installed. Normal app deploys don't need privileged mode or writable access to host system paths, and the platform's own containers are excluded, so normal deploys and normal operation shouldn't be affected. It doesn't fix the separate problem that let an attacker register the admin account first."
+ }
+}

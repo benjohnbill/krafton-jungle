@@ -1,0 +1,19 @@
+{
+ "incident_id": "INC-11",
+ "format": "rego",
+ "attempts": [
+  {
+   "model": "anthropic/claude-opus-5-5",
+   "effort": null,
+   "outcome": "succeeded"
+  }
+ ],
+ "seconds": 10.5,
+ "prompt_sha256": "f2eb2c3c93d03c4eab6e6c9cefabebe6e4c822678cecda462513eb6608ff633f",
+ "prompt_chars": 28344,
+ "response": {
+  "decision": "rule",
+  "rule_text": "package ratchet.proposal\n\nimport rego.v1\n\nmeta := {\n\t\"id\": \"R-PROPOSED\",\n\t\"kind\": \"Guard\",\n\t\"title\": \"Restart proxy when routes time out (504) shortly after a deploy\",\n\t\"template\": \"custom\",\n\t\"tags\": [\"proxy\", \"routing\", \"504\"],\n\t\"origin\": {\"incident\": \"INC-11\", \"proposer\": \"llm\"},\n\t\"mode\": \"enforce\",\n\t\"requires_facts\": [],\n\t\"for_seconds\": 90,\n\t\"action\": {\"name\": \"restart_proxy\", \"params\": {}},\n}\n\nrecent_deploy if {\n\tsome c in input.sample.containers\n\tnot c.platform\n\tc.minutes_since_deploy <= 30\n}\n\nproxy_timeouts if {\n\tsome s in input.sample.signals\n\ts.name == \"proxy_timeout\"\n\ts.count >= 10\n}\n\nroute_gateway_timeout if {\n\tsome r in input.sample.probes.routes\n\tr.status == 504\n}\n\nfire if {\n\trecent_deploy\n\tproxy_timeouts\n\troute_gateway_timeout\n}",
+  "rationale": "I'm proposing a Guard rule that restarts the proxy. It can't prevent the incident, only shorten it. After the deploy, the proxy kept sending traffic to a stale backend (http://10.0.1.44:3000), so routes for proj7 and proj12 returned 504. A proxy restart fixed it, but the operator only did that about 20 minutes later. Nothing in the deploy request shows the proxy's routing state, so no Gate rule could have blocked this deploy. The rule fires when three things are all true for 90 seconds (two samples in a row): a non-platform container was deployed in the last 30 minutes, the proxy has at least 10 timeout signals, and a route probe returns 504. That would have triggered an automatic restart around 10:04:30 instead of 10:23. Requiring all three keeps it from firing during normal operation or when one app is slow but nothing was recently deployed."
+ }
+}

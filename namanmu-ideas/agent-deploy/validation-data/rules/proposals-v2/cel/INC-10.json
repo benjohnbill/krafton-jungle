@@ -1,0 +1,19 @@
+{
+ "incident_id": "INC-10",
+ "format": "cel",
+ "attempts": [
+  {
+   "model": "anthropic/claude-opus-5-5",
+   "effort": null,
+   "outcome": "succeeded"
+  }
+ ],
+ "seconds": 7.8,
+ "prompt_sha256": "b1953f4d02040fb313f757f447c5c69a409f27e2af2e3fabd8f0f43184fe28e7",
+ "prompt_chars": 24713,
+ "response": {
+  "decision": "no_rule",
+  "rule_text": "",
+  "rationale": "The cause was the upgraded platform doubling a backslash inside an environment variable's value. Gate rules can only read env_names, never values, and both deploy requests were identical, so no Gate could tell the bad deploy from a good one. There is also no field for a recent platform upgrade or the previous platform version, so a Gate can't hold back the first redeploy after an upgrade either. A Guard could catch the 400s on the route after a deploy, but the errors started on the first sample after the restart, so it would only react after users were hit. Its only repair action, rollback_to_lkg, would redeploy the same spec through the same broken env handling and fail the same way."
+ }
+}

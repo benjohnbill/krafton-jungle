@@ -1,0 +1,19 @@
+{
+ "incident_id": "INC-12",
+ "format": "cel",
+ "attempts": [
+  {
+   "model": "anthropic/claude-opus-5-5",
+   "effort": null,
+   "outcome": "succeeded"
+  }
+ ],
+ "seconds": 5.2,
+ "prompt_sha256": "f15b14a6418cc85a67e40bdcc4c6086134d3f6b3b2da456e152fb66f8e17c3bc",
+ "prompt_chars": 29980,
+ "response": {
+  "decision": "no_rule",
+  "rule_text": "",
+  "rationale": "No rule is possible here. The cause was the root domain's registration expiring at the registrar. The schema has no field for domain registration expiry, and every signal before the failure looked healthy: DNS resolved, TLS had 52 days left and all routes returned 200. The first sign was NXDOMAIN at 2022-07-12T00:00, the same moment users lost access, so a Guard could only react after the impact had started. A Gate couldn't help either, because there were no deploys. No action in the catalog fixes registrar-side expiry. change_domain via request_approval could only be proposed after the outage began, so it wouldn't have prevented it."
+ }
+}

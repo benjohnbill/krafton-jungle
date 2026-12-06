@@ -1,0 +1,19 @@
+{
+ "incident_id": "INC-05",
+ "format": "rego",
+ "attempts": [
+  {
+   "model": "anthropic/claude-opus-5-5",
+   "effort": null,
+   "outcome": "succeeded"
+  }
+ ],
+ "seconds": 13.9,
+ "prompt_sha256": "8cb8770b0f852220330e295f391c1a698761561bfd77b80ab440f16efb0b1d7e",
+ "prompt_chars": 42614,
+ "response": {
+  "decision": "rule",
+  "rule_text": "package ratchet.proposal\n\nimport rego.v1\n\nmeta := {\n\t\"id\": \"R-PROPOSED\",\n\t\"kind\": \"Guard\",\n\t\"title\": \"Disk >= 80% driven by volume data: open incident before the disk fills\",\n\t\"template\": \"custom\",\n\t\"tags\": [\"disk\", \"volumes\", \"database\"],\n\t\"origin\": {\"incident\": \"INC-05\", \"proposer\": \"llm\"},\n\t\"mode\": \"audit\",\n\t\"for_seconds\": 0,\n\t\"action\": {\"name\": \"open_incident\", \"params\": {\"reason\": \"Disk at or above 80% and Docker volumes use more than half the disk. Check database data such as MySQL binary logs or WAL. Pruning the build cache or images will not free this space.\"}},\n}\n\nfire if {\n\tinput.sample.host.disk_used_pct >= 80\n\tinput.sample.docker.volumes_bytes * 2 > input.host.disk_total_bytes\n}\n",
+  "rationale": "Disk filled at about 4% a day for three weeks, all of it from volume data (MySQL binary logs). The build cache was empty, so the existing prune_build_cache template could not have freed anything. On this incident's data the rule fires on 2026-06-04 at 81% disk with 57 GB of volumes, about five days before MySQL hit errno 28 and the site started returning 502. That gives a human time to purge binary logs or set binlog expiry. It needs both high disk use and volumes using more than half the disk, so normal operation and other disk-pressure cases shouldn't trigger it. The only action is open_incident, which deletes nothing, because only a human can safely decide what data to remove."
+ }
+}

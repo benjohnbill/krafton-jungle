@@ -1,0 +1,23 @@
+{
+ "incident_id": "INC-07",
+ "format": "cel",
+ "attempts": [
+  {
+   "model": "anthropic/claude-opus-5-5",
+   "effort": null,
+   "outcome": "failed",
+   "error": "completion() did not return a structured response matching the schema."
+  }
+ ],
+ "seconds": 16.3,
+ "prompt_sha256": "12d7fbf8a6f7c9eb755c426ca1df551b40c9b8bdcc68e0f670c8f554d373395f",
+ "prompt_chars": 32076,
+ "structured_output_failed": true,
+ "raw_text": "I'm proposing a Guard rule that restarts the container about four minutes before the host ran out of memory. A restart only buys time, so a memory limit on the app is still needed.\n\n**What went wrong:** the `api-2` container had no memory limit and kept growing, from about 322 MB to 3.87 GB on a 4 GB host with no swap. Users first saw errors at 23:18, when the route started returning 504 and SSH logins took over 60 seconds.\n\n**When the rule would have fired:** the rule checks for an app container with no memory limit using more than 40% of host RAM while less than 30% of host memory is free. That first happened in the 23:14 sample: 2.25 GB used, 25% free.\n\n- **Normal operation:** this app's 7-day peak is about 350 MB, well below the roughly 1.7 GB threshold, so the rule shouldn't fire. Platform containers are excluded.\n- **Restart, not rollback:** I chose restart over rollback because the record doesn't show whether the earlier versions (`dev0`/`dev1`) leak too.\n- **Two things to check before enforcing:**\n  - The catalog only takes fixed text parameters, so I couldn't name the container inside the rule. I'm assuming `restart_container` acts on the container that matched the condition. That needs confirming.\n  - In this incident the container took about 20 minutes to refill memory after restarting, so the rule may restart it again and again until it gets a limit.\n\n```yaml\napiVersion: ratchet/v0\nkind: Guard\nmetadata:\n  id: R-PROPOSED\n  title: Restart an unlimited app container that is taking over host memory\n  template: custom\n  tags: [oom, memory, runaway]\n  origin: {incident: INC-07, proposer: llm}\nspec:\n  mode: audit\n  condition: >\n    sample.host.mem_available_pct < 30.0 &&\n    sample.containers.exists(c, !c.platform && c.status == 'running' &&\n      c.memory_limit_bytes == 0 && c.rss_bytes > host.mem_total_bytes * 2 / 5)\n  for: 0s\n  action:\n    name: restart_container\n    params: {}\n```",
+ "note": "completion() did not return the schema object; rule_text is the first fenced block of raw_text. Not re-run.",
+ "response": {
+  "decision": "rule",
+  "rule_text": "apiVersion: ratchet/v0\nkind: Guard\nmetadata:\n  id: R-PROPOSED\n  title: Restart an unlimited app container that is taking over host memory\n  template: custom\n  tags: [oom, memory, runaway]\n  origin: {incident: INC-07, proposer: llm}\nspec:\n  mode: audit\n  condition: >\n    sample.host.mem_available_pct < 30.0 &&\n    sample.containers.exists(c, !c.platform && c.status == 'running' &&\n      c.memory_limit_bytes == 0 && c.rss_bytes > host.mem_total_bytes * 2 / 5)\n  for: 0s\n  action:\n    name: restart_container\n    params: {}",
+  "rationale": ""
+ }
+}

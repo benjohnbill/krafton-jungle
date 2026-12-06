@@ -1,0 +1,19 @@
+{
+ "incident_id": "INC-11",
+ "format": "cel",
+ "attempts": [
+  {
+   "model": "anthropic/claude-opus-5-5",
+   "effort": null,
+   "outcome": "succeeded"
+  }
+ ],
+ "seconds": 17.1,
+ "prompt_sha256": "656458e4800fe56f8915ba261226698d14241b6a301271119710137693ece632",
+ "prompt_chars": 28303,
+ "response": {
+  "decision": "rule",
+  "rule_text": "apiVersion: ratchet/v0\nkind: Guard\nmetadata:\n  id: R-PROPOSED\n  title: Restart proxy when routes time out shortly after a deploy (stale upstream)\n  template: custom\n  tags: [proxy, routing, 504, stale-upstream]\n  origin: {incident: INC-11, proposer: llm}\nspec:\n  mode: audit\n  condition: >\n    sample.signals.exists(s, s.name == 'proxy_timeout' && s.count >= 10) &&\n    sample.probes.routes.exists(r, r.status == 504) &&\n    sample.containers.exists(c, !c.platform && c.minutes_since_deploy <= 30 && c.status == 'running') &&\n    sample.containers.exists(p, p.platform && p.name == 'coolify-proxy' && p.status == 'running' && p.restarts_1h == 0)\n  for: 3m\n  action:\n    name: restart_proxy\n    params: {container: \"coolify-proxy\"}\n",
+  "rationale": "The proxy was still sending proj7 traffic to an address that timed out (http://10.0.1.44:3000). The new container showed as running, the proxy reported no config errors, and a proxy restart fixed every site. So the problem was a stale route in the proxy, and no pre-deploy check could have caught it. This Guard fires when the proxy keeps timing out and a route probe returns 504 within 30 minutes of an app deploy, then restarts the proxy, which is what the operator did. It would have fired at about 10:06 instead of the manual fix at 10:23. The 3-minute window, the recent-deploy condition and the limit of one proxy restart per hour are meant to keep it from firing on normal slow apps or restarting the proxy over and over, though the hourly limit only works if a proxy restart is counted in restarts_1h, which I couldn't confirm."
+ }
+}

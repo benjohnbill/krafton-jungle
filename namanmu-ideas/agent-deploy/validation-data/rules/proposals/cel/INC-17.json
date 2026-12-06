@@ -1,0 +1,19 @@
+{
+ "incident_id": "INC-17",
+ "format": "cel",
+ "attempts": [
+  {
+   "model": "anthropic/claude-opus-5-5",
+   "effort": null,
+   "outcome": "succeeded"
+  }
+ ],
+ "seconds": 10.9,
+ "prompt_sha256": "69e9c5f2353c4788d791fc39299205714a92f4f54d0e63dbab187d68e4262559",
+ "prompt_chars": 21098,
+ "response": {
+  "decision": "rule",
+  "rule_text": "apiVersion: ratchet/v0\nkind: Gate\nmetadata:\n  id: R-PROPOSED\n  title: Routed containers on multiple networks must pin the proxy network\n  template: custom\n  tags: [proxy, routing, networks, 502]\n  origin: {incident: INC-17, proposer: llm}\nspec:\n  mode: warn\n  match: \"!container.platform && size(container.routes) > 0 && size(container.networks) > 1\"\n  validations:\n    - expression: >\n        'traefik.docker.network' in container.labels &&\n        container.labels['traefik.docker.network'] in container.networks\n      message: \"This routed container joins more than one network, but no traefik.docker.network label says which one the proxy should use. The proxy may connect to an address the app does not listen on, which causes 502s.\"\n  fixHint: \"Add the label traefik.docker.network=dokploy-network to the service. Also make the app listen on all interfaces (for Next.js standalone, set HOSTNAME=0.0.0.0).\"\n",
+  "rationale": "The 502 happened because myapp-web-1 was on two networks (dokploy-network and myapp_default). The proxy connected to one network's address (10.0.1.12) while Next.js listened only on the other (172.19.0.4), so whether it worked depended on which address the proxy picked at each deploy. This rule checks that root cause when the container is created. It only flags routed app containers on more than one network that don't name the proxy's network with the traefik.docker.network label, so single-network apps and correctly labelled multi-network services are not affected. It starts in warn mode because running compose services on several networks is common, and the label is easy to add before switching to enforce."
+ }
+}

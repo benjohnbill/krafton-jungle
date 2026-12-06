@@ -1,0 +1,19 @@
+{
+ "incident_id": "INC-11",
+ "format": "cel",
+ "attempts": [
+  {
+   "model": "anthropic/claude-opus-5-5",
+   "effort": null,
+   "outcome": "succeeded"
+  }
+ ],
+ "seconds": 18.9,
+ "prompt_sha256": "6e4033687d8e142130d6ae5aaa1259ae4f9aee854725a218331bc14c6de8fd15",
+ "prompt_chars": 28327,
+ "response": {
+  "decision": "rule",
+  "rule_text": "apiVersion: ratchet/v0\nkind: Guard\nmetadata:\n  id: R-PROPOSED\n  title: Restart proxy when routes time out (504) shortly after a deploy\n  template: custom\n  tags: [proxy, routing, 504, stale-backend]\n  origin: {incident: INC-11, proposer: llm}\nspec:\n  mode: audit\n  condition: >\n    sample.probes.routes.exists(r, r.status == 504) &&\n    sample.signals.exists(s, s.name == 'proxy_timeout' && s.count > 0) &&\n    sample.containers.exists(c, !c.platform && c.minutes_since_deploy <= 30)\n  for: 3m\n  action:\n    name: restart_proxy\n    params: {}\n",
+  "rationale": "The proxy log shows it still sending proj7 traffic to an old address (10.0.1.44:3000) after the redeploy. Nothing in the deploy request could have predicted this, and it only happens on some deploys, so a Gate would not help. The rule watches for the symptom instead: 504s on routes plus proxy timeout signals within 30 minutes of a deploy, lasting 3 minutes. It then runs restart_proxy, the fix that worked here. That would have acted around 10:06 instead of the manual restart at 10:23. It starts in audit mode because it fires on a 504 from even one site, so a single broken app could cause repeated restarts that briefly interrupt every site."
+ }
+}

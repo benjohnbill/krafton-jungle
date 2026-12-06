@@ -1,0 +1,19 @@
+{
+ "incident_id": "INC-15",
+ "format": "cel",
+ "attempts": [
+  {
+   "model": "anthropic/claude-opus-5-5",
+   "effort": null,
+   "outcome": "succeeded"
+  }
+ ],
+ "seconds": 13.4,
+ "prompt_sha256": "1d20315c930171de43e3cd00ae024f1666abc30e4a7060e4404d99c910f61a9f",
+ "prompt_chars": 65508,
+ "response": {
+  "decision": "rule",
+  "rule_text": "apiVersion: ratchet/v0\nkind: Guard\nmetadata:\n  id: R-PROPOSED\n  title: Open an incident when a served certificate is not renewed in time\n  template: cert-expiry\n  tags: [tls, acme, certificate, renewal]\n  origin: {incident: INC-15, proposer: llm}\nspec:\n  mode: audit\n  condition: \"sample.probes.tls.exists(c, c.days_remaining < 21)\"\n  for: 0s\n  action:\n    name: open_incident\n    params: {reason: \"TLS certificate under 21 days remaining; ACME renewal is likely failing (check HTTP-01 reachability or switch to DNS-01)\"}\n",
+  "rationale": "Let's Encrypt renews at about 30 days left, so a certificate below 21 days means renewal has been failing for over a week. Healthy setups shouldn't trigger it, and here it would have opened an incident on 2025-10-24, about 20 days before the site broke. Restarting the proxy can't fix a firewalled HTTP-01 challenge, so the action brings in a person to switch to DNS-01. A deploy-time check on port 80 or DNS would also block correct private setups that use DNS-01, because the rule input doesn't say which challenge type a resolver uses."
+ }
+}

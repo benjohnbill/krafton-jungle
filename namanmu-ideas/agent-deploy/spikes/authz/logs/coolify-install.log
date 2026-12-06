@@ -1,0 +1,27 @@
+
+  Welcome to Coolify Installer!
+  This script will install everything for you. Sit back and relax.
+  Log file: /data/coolify/source/installation-20261206-081029.log
+
+  1/9  Installing required packages  already installed                    0.0s ✓
+  2/9  Checking OpenSSH server configuration                              0.6s ✓
+  3/9  Installing Docker Engine  v29.10.1                               1m 23s ✓
+  4/9  Configuring Docker daemon  log rotation · address pools            1.8s ✓
+  5/9  Downloading required files from CDN                                0.4s ✓
+  6/9  Setting up environment variables                                   0.1s ✓
+  7/9  Checking SSH key for localhost access  generated new key           0.1s ✓
+  8/9  Pulling images  coolify · postgres · redis · helper              2m 52s ✓
+  9/9  Starting Coolify  v4.7.10                                         56.0s ✓
+
+  Coolify is ready!  Installed in 5m 20s
+
+  Public IPv4   http://<public-ip-redacted>:8000
+  Private IP    http://10.0.0.1:8000
+                http://10.0.1.1:8000
+                http://10.0.3.1:8000
+                http://fec0::5054:ff:fe12:3456:8000
+                http://fd56:c4c6:d26c::1:8000
+
+  ! Back up /data/coolify/source/.env to a safe place outside this server (e.g. a password manager).
+  Log file: /data/coolify/source/installation-20261206-081029.log
+

@@ -1,0 +1,81 @@
+{"id": "P001", "incident_type": "proxy_routing", "recurrence": "no", "workaround": false, "repeat_in_post": false, "notes": "Traefik unreachable after Coolify upgrade; worked on prior version"}
+{"id": "P002", "incident_type": "crash_loop", "recurrence": "no", "workaround": false, "repeat_in_post": false, "notes": "overlapping deploys left no running container; proxy 503. Ambiguous: proxy_routing requires container up, so crash_loop"}
+{"id": "P003", "incident_type": "config_env", "recurrence": "no", "workaround": false, "repeat_in_post": false, "notes": "confirmed: unquoted ROOT_USERNAME in .env -> 500"}
+{"id": "P004", "incident_type": "oom_runtime", "recurrence": "no", "workaround": false, "repeat_in_post": false, "notes": "dockerd OOM-killed (Sentinel collector)"}
+{"id": "P005", "incident_type": "config_env", "recurrence": "no", "workaround": false, "repeat_in_post": false, "notes": "platform compose file missing image lines; author fixed config. Ambiguous config_env vs crash_loop"}
+{"id": "P006", "incident_type": "config_env", "recurrence": "no", "workaround": false, "repeat_in_post": false, "notes": "template healthcheck broken by Mattermost update; fixed by removing healthcheck from compose"}
+{"id": "P007", "incident_type": "config_env", "recurrence": "no", "workaround": false, "repeat_in_post": false, "notes": "PGDATA path mismatch, fixed by env var"}
+{"id": "P008", "incident_type": "db_connection", "recurrence": "no", "workaround": false, "repeat_in_post": true, "notes": "Redis connection drops every 10 min"}
+{"id": "P009", "incident_type": "crash_loop", "recurrence": "no", "workaround": false, "repeat_in_post": false, "notes": "exec format error, restarting after update"}
+{"id": "P010", "incident_type": "platform_self_defect", "recurrence": "no", "workaround": false, "repeat_in_post": true, "notes": "deploys fail sporadically due to SSH mux refresh"}
+{"id": "P011", "incident_type": "proxy_routing", "recurrence": "no", "workaround": false, "repeat_in_post": true, "notes": "intermittent 504 after deploys, proxy restart fixes until it happens again"}
+{"id": "P012", "incident_type": "crash_loop", "recurrence": "no", "workaround": false, "repeat_in_post": false, "notes": "permission error after Traefik upgrade; other post (invoiceninja PDF timeout) different type"}
+{"id": "P013", "incident_type": "proxy_routing", "recurrence": "no", "workaround": false, "repeat_in_post": false, "notes": "corrupted port label -> 502"}
+{"id": "P014", "incident_type": "crash_loop", "recurrence": "no", "workaround": false, "repeat_in_post": false, "notes": "SeaweedFS crashes after upgrade"}
+{"id": "P015", "incident_type": "platform_self_defect", "recurrence": "no", "workaround": false, "repeat_in_post": false, "notes": "deploy failures from malformed IPv6 gateway after upgrade; other post (HA integration) different type"}
+{"id": "P016", "incident_type": "oom_runtime", "recurrence": "unknown", "workaround": false, "repeat_in_post": false, "notes": "author history not checked"}
+{"id": "P017", "incident_type": "db_connection", "recurrence": "no", "workaround": false, "repeat_in_post": false, "notes": "connection refused to postgres -> Bad Gateway; other posts are crash/platform/app types"}
+{"id": "P018", "incident_type": "crash_loop", "recurrence": "no", "workaround": false, "repeat_in_post": false, "notes": "core containers gone after reboot, reinstall fails"}
+{"id": "P019", "incident_type": "proxy_routing", "recurrence": "no", "workaround": false, "repeat_in_post": true, "notes": "domain breaks after each restart/Traefik reload"}
+{"id": "P020", "incident_type": "cert_acme", "recurrence": "no", "workaround": false, "repeat_in_post": false, "notes": "cert expired; other posts 3053/4040 are proxy_routing"}
+{"id": "P021", "incident_type": "proxy_routing", "recurrence": "no", "workaround": false, "repeat_in_post": false, "notes": "504 on 2FA endpoint, locked out of dashboard. Ambiguous vs platform_self_defect; literal order picks proxy_routing"}
+{"id": "P022", "incident_type": "disk_full", "recurrence": "no", "workaround": false, "repeat_in_post": false, "notes": "worker nodes out of disk; feature-ish but concrete"}
+{"id": "P023", "incident_type": "proxy_routing", "recurrence": "no", "workaround": false, "repeat_in_post": false, "notes": "Traefik routes to stale IP, 502"}
+{"id": "P024", "incident_type": "proxy_routing", "recurrence": "no", "workaround": false, "repeat_in_post": false, "notes": "404/bad gateway after update; others: update mechanism, typesense, bitbucket auth - not proxy"}
+{"id": "P025", "incident_type": "crash_loop", "recurrence": "no", "workaround": false, "repeat_in_post": false, "notes": "postgres crash-loop after dockerd crash, UI setup screen; schema errors suspected only. Ambiguous vs db_migration/platform_self_defect"}
+{"id": "P026", "incident_type": "crash_loop", "recurrence": "no", "workaround": false, "repeat_in_post": false, "notes": "healthcheck restart loop"}
+{"id": "P027", "incident_type": "proxy_routing", "recurrence": "no", "workaround": false, "repeat_in_post": false, "notes": "dashboard 502 after ghost install; overload without OOM evidence"}
+{"id": "P028", "incident_type": "proxy_routing", "recurrence": "no", "workaround": false, "repeat_in_post": false, "notes": "502; other post 2077 (error 400) platform_self_defect"}
+{"id": "P029", "incident_type": "proxy_routing", "recurrence": "yes", "workaround": false, "repeat_in_post": true, "notes": "other post dokploy#3053 (404 after update) is a separate proxy_routing incident"}
+{"id": "P030", "incident_type": "disk_full", "recurrence": "no", "workaround": false, "repeat_in_post": false, "notes": "feature request describing own disk-full outage"}
+{"id": "P031", "incident_type": "crash_loop", "recurrence": "no", "workaround": false, "repeat_in_post": false, "notes": "captain restart loop after CapRover upgrade, Docker API mismatch (Docker not changed by host upgrade)"}
+{"id": "P032", "incident_type": "cert_acme", "recurrence": "no", "workaround": false, "repeat_in_post": false, "notes": "restart loop plus expired captain cert; cert ranks before crash_loop. Ambiguous"}
+{"id": "P033", "incident_type": "host_runtime_drift", "recurrence": "no", "workaround": false, "repeat_in_post": false, "notes": "apt upgrade Docker -> API error; others umami RAM, rtorrent image break - different"}
+{"id": "P034", "incident_type": "config_env", "recurrence": "no", "workaround": false, "repeat_in_post": false, "notes": "custom template var renamed -> 500 (confirmed); others platform_self_defect/db"}
+{"id": "P035", "incident_type": "crash_loop", "recurrence": "no", "workaround": false, "repeat_in_post": false, "notes": "captain crash on startup loop; Docker 29 not confirmed cause"}
+{"id": "P036", "incident_type": "proxy_routing", "recurrence": "no", "workaround": false, "repeat_in_post": false, "notes": "BORDERLINE: new server via old script = first deploy (exclusion); labeled by symptom. others are perf/platform"}
+{"id": "P037", "incident_type": "cert_acme", "recurrence": "no", "workaround": false, "repeat_in_post": false, "notes": "nginx bootloop with missing SSL cert paths after domain expiry. Ambiguous vs external_dependency/crash_loop"}
+{"id": "P038", "incident_type": "crash_loop", "recurrence": "no", "workaround": false, "repeat_in_post": false, "notes": "self-update Docker API mismatch, captain restart loop, 502"}
+{"id": "P039", "incident_type": "crash_loop", "recurrence": "no", "workaround": false, "repeat_in_post": false, "notes": "captain keeps rebooting"}
+{"id": "P040", "incident_type": "crash_loop", "recurrence": "no", "workaround": false, "repeat_in_post": true, "notes": "sometimes after restarts; other post (pgautoupgrade no space) disk_full"}
+{"id": "P041", "incident_type": "platform_self_defect", "recurrence": "yes", "workaround": false, "repeat_in_post": false, "notes": "login broken by password limit; other caprover#2466 (update check stuck) also platform_self_defect"}
+{"id": "P042", "incident_type": "cert_acme", "recurrence": "no", "workaround": false, "repeat_in_post": false, "notes": "certbot-related captain issue blocks app updates. Ambiguous vs platform_self_defect"}
+{"id": "P043", "incident_type": "platform_self_defect", "recurrence": "no", "workaround": false, "repeat_in_post": false, "notes": "build fails after Ubuntu upgrade; host cause not confirmed"}
+{"id": "P044", "incident_type": "proxy_routing", "recurrence": "no", "workaround": false, "repeat_in_post": false, "notes": "redeploy via Dockerfile; app unreachable (301)"}
+{"id": "P045", "incident_type": "crash_loop", "recurrence": "no", "workaround": false, "repeat_in_post": false, "notes": "ambassador crash-looping; possibly first-time expose (borderline)"}
+{"id": "P046", "incident_type": "proxy_routing", "recurrence": "no", "workaround": false, "repeat_in_post": false, "notes": "random wrong port URL"}
+{"id": "P047", "incident_type": "proxy_routing", "recurrence": "no", "workaround": false, "repeat_in_post": false, "notes": "nginx pre-validation fails after upgrade (proxy config)"}
+{"id": "P048", "incident_type": "platform_self_defect", "recurrence": "no", "workaround": false, "repeat_in_post": false, "notes": "storage migration wrong owner; chown one-off not workaround. not schema migration"}
+{"id": "P049", "incident_type": "config_env", "recurrence": "no", "workaround": false, "repeat_in_post": false, "notes": "port settings lost on upgrade; others platform/crash"}
+{"id": "P050", "incident_type": "proxy_routing", "recurrence": "no", "workaround": false, "repeat_in_post": false, "notes": "rename corrupted port mapping, 403"}
+{"id": "P051", "incident_type": "crash_loop", "recurrence": "no", "workaround": false, "repeat_in_post": false, "notes": "BORDERLINE: fresh server first push (exclusion); labeled by symptom"}
+{"id": "P052", "incident_type": "config_env", "recurrence": "yes", "workaround": false, "repeat_in_post": false, "notes": "other dokku#8875 separate config_env incident on earlier upgrade"}
+{"id": "P053", "incident_type": "platform_self_defect", "recurrence": "no", "workaround": false, "repeat_in_post": false, "notes": "failed rebuild, image later removed"}
+{"id": "P054", "incident_type": "crash_loop", "recurrence": "no", "workaround": false, "repeat_in_post": true, "notes": "container disappeared again days after rebuild; other post buildpack 404 different"}
+{"id": "P055", "incident_type": "other", "recurrence": "no", "workaround": false, "repeat_in_post": false, "notes": "home router down"}
+{"id": "P056", "incident_type": "other", "recurrence": "no", "workaround": false, "repeat_in_post": false, "notes": "server crashed; memory spike only suspected"}
+{"id": "P057", "incident_type": "crash_loop", "recurrence": "no", "workaround": true, "repeat_in_post": true, "notes": "Pi-hole crashed 50+ times; built watchdog"}
+{"id": "P058", "incident_type": "cert_acme", "recurrence": "no", "workaround": false, "repeat_in_post": false, "notes": "ACME renewal failing -> 502; config change not repeated device"}
+{"id": "P059", "incident_type": "external_dependency", "recurrence": "no", "workaround": false, "repeat_in_post": true, "notes": "DDNS IP change propagation outages repeat"}
+{"id": "P060", "incident_type": "config_env", "recurrence": "no", "workaround": false, "repeat_in_post": false, "notes": "ALLOWED_HOSTS env fix"}
+{"id": "P061", "incident_type": "other", "recurrence": "no", "workaround": false, "repeat_in_post": false, "notes": "machine crashed; other post also other (other!=other)"}
+{"id": "P062", "incident_type": "host_runtime_drift", "recurrence": "no", "workaround": false, "repeat_in_post": false, "notes": "TrueNAS OS update broke containers"}
+{"id": "P063", "incident_type": "other", "recurrence": "no", "workaround": false, "repeat_in_post": true, "notes": "crashes every few months; other post (unRAID hang) other/perf"}
+{"id": "P064", "incident_type": "proxy_routing", "recurrence": "no", "workaround": false, "repeat_in_post": true, "notes": "502 after each reboot"}
+{"id": "P065", "incident_type": "other", "recurrence": "no", "workaround": false, "repeat_in_post": false, "notes": "power loss, IP conflict, nextcloud files missing"}
+{"id": "P066", "incident_type": "other", "recurrence": "no", "workaround": false, "repeat_in_post": false, "notes": "server crashed; other post 1of7pxb also other (other!=other)"}
+{"id": "P067", "incident_type": "disk_full", "recurrence": "no", "workaround": false, "repeat_in_post": false, "notes": "others crash/boot error"}
+{"id": "P068", "incident_type": "other", "recurrence": "no", "workaround": false, "repeat_in_post": true, "notes": "radio RF restarts server repeatedly"}
+{"id": "P069", "incident_type": "disk_full", "recurrence": "no", "workaround": true, "repeat_in_post": false, "notes": "tmpfs no space; added systemd drop-in TMPDIR/MemoryHigh/ExecStopPost. others different types"}
+{"id": "P070", "incident_type": "other", "recurrence": "no", "workaround": false, "repeat_in_post": true, "notes": "UPS config restart loop of host; other post different"}
+{"id": "P071", "incident_type": "other", "recurrence": "no", "workaround": false, "repeat_in_post": false, "notes": "power outage reset router"}
+{"id": "P072", "incident_type": "disk_full", "recurrence": "no", "workaround": false, "repeat_in_post": false, "notes": "LXC root fs full"}
+{"id": "P073", "incident_type": "external_dependency", "recurrence": "no", "workaround": false, "repeat_in_post": false, "notes": "ISP changed port forwarding; other nextcloud crash different"}
+{"id": "P074", "incident_type": "config_env", "recurrence": "no", "workaround": false, "repeat_in_post": true, "notes": "OPNsense not autostarting after every reboot"}
+{"id": "P075", "incident_type": "other", "recurrence": "no", "workaround": false, "repeat_in_post": false, "notes": "drive hardware failure"}
+{"id": "P076", "incident_type": "other", "recurrence": "no", "workaround": false, "repeat_in_post": false, "notes": "hardware died in power outage"}
+{"id": "P077", "incident_type": "security", "recurrence": "no", "workaround": false, "repeat_in_post": false, "notes": "crypto miner"}
+{"id": "P078", "incident_type": "oom_runtime", "recurrence": "no", "workaround": true, "repeat_in_post": false, "notes": "fail2ban RAM exhaustion kernel panic; built XDP filtering"}
+{"id": "P079", "incident_type": "performance", "recurrence": "no", "workaround": false, "repeat_in_post": false, "notes": "build slowdown after auto-update"}
+{"id": "P080", "incident_type": "external_dependency", "recurrence": "no", "workaround": false, "repeat_in_post": false, "notes": "cloud provider suspended server"}
+{"id": "P081", "incident_type": "performance", "recurrence": "no", "workaround": true, "repeat_in_post": false, "notes": "scrapers overloading server; set up rate limiting/blocking. earlier recovery mention ambiguous; other HN comment type unclear"}

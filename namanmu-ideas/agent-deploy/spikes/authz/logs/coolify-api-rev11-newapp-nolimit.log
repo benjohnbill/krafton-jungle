@@ -1,0 +1,15 @@
+status=failed
+Docker 29.10.1 with BuildKit and Buildx detected on deployment server (localhost).
+Starting deployment of nginx:alpine to localhost.
+Preparing container with helper image: docker.io/coollabsio/coolify-helper:1.0.19
+----------------------------------------
+Rolling update started.
+Pulling latest images from the registry.
+========================================
+Deployment failed: Rolling update failed (App\Exceptions\DeploymentException): Failed to start container: Command execution failed (exit code 1): docker exec dhmtrtdnkl3phihvjrffzuqq bash -c ' docker compose --project-name 02bsjlcgnksb7wfntwmnn3xu --project-directory /artifacts/dhmtrtdnkl3phihvjrffzuqq up --build -d'
+Error:  Container 02bsjlcgnksb7wfntwmnn3xu-20261206T081914 Creating 
+ service:02bsjlcgnksb7wfntwmnn3xu-20261206T081914:1 Error response from daemon: authorization denied by plugin ratchet: [R-0012 rev 11] App containers must set a memory limit (incident: unlimited app starved its neighbours). Fix: docker run --memory 256m | compose: services.<svc>.mem_limit or deploy.resources.limits.memory | Coolify: Resource Limits > Maximum Memory Limit 
+Error response from daemon: authorization denied by plugin ratchet: [R-0012 rev 11] App containers must set a memory limit (incident: unlimited app starved its neighbours). Fix: docker run --memory 256m | compose: services.<svc>.mem_limit or deploy.resources.limits.memory | Coolify: Resource Limits > Maximum Memory Limit
+========================================
+Deployment failed. Removing the new version of your application.
+Gracefully shutting down build container: dhmtrtdnkl3phihvjrffzuqq

@@ -1,0 +1,19 @@
+{
+ "incident_id": "INC-11",
+ "format": "rego",
+ "attempts": [
+  {
+   "model": "anthropic/claude-opus-5-5",
+   "effort": null,
+   "outcome": "succeeded"
+  }
+ ],
+ "seconds": 14.2,
+ "prompt_sha256": "1ad6d34be052d38d69019846869d33f66e3da9c92d08876a59ccb0ab5a443d44",
+ "prompt_chars": 28320,
+ "response": {
+  "decision": "rule",
+  "rule_text": "package ratchet.proposal\n\nimport rego.v1\n\nmeta := {\n\t\"id\": \"R-PROPOSED\",\n\t\"kind\": \"Guard\",\n\t\"title\": \"Restart proxy when routes return sustained gateway timeouts\",\n\t\"template\": \"custom\",\n\t\"tags\": [\"proxy\", \"routing\", \"504\"],\n\t\"origin\": {\"incident\": \"INC-11\", \"proposer\": \"llm\"},\n\t\"mode\": \"audit\",\n\t\"requires_facts\": [],\n\t\"for_seconds\": 180,\n\t\"action\": {\"name\": \"restart_proxy\", \"params\": {}},\n}\n\nproxy_timeouts if {\n\tsome s in input.sample.signals\n\ts.name == \"proxy_timeout\"\n\ts.count > 0\n}\n\ntimed_out_route if {\n\tsome r in input.sample.probes.routes\n\tr.status == 504\n\tr.latency_ms >= 25000\n}\n\nfire if {\n\tproxy_timeouts\n\ttimed_out_route\n}\n",
+  "rationale": "After a deploy, the proxy kept sending requests to a backend address that didn't answer, so proj7 and an unrelated project returned 504s after 30 seconds. Container health, DNS, certificates and the proxy config check all looked normal, so no Gate rule could have caught it at deploy time. This Guard rule fires when proxy_timeout signals and 504 route probes (25 s or slower) last for 180 seconds, then runs restart_proxy, the automatic action that fixed it by hand. In this incident it would have restarted the proxy around 10:06 instead of 10:23, and normal operation never shows sustained gateway timeouts."
+ }
+}

@@ -1,0 +1,34 @@
+# API version 1.57
+run-nolimit	deny	blocked	docker: Error response from daemon: authorization denied by plugin ratchet: [R-0012 rev 1] App containers must set a memory limit (incident: unlimited app starved its neighbours). Fix: docker run --memory 256m | compose: services.<svc>.mem_limit or deploy.resources.limits.memory | Coolify: Resource Limits > Maximum Memory Limit
+
+Run 'docker run --help' for more information
+run-limit	allow	created(mem=67108864)	
+create-nolimit	deny	blocked	Error response from daemon: authorization denied by plugin ratchet: [R-0012 rev 1] App containers must set a memory limit (incident: unlimited app starved its neighbours). Fix: docker run --memory 256m | compose: services.<svc>.mem_limit or deploy.resources.limits.memory | Coolify: Resource Limits > Maximum Memory Limit
+api-nolimit	deny	blocked	{"message":"authorization denied by plugin ratchet: [R-0012 rev 1] App containers must set a memory limit (incident: unlimited app starved its neighbours). Fix:
+api-limit	allow	created(mem=67108864)	{"Id":"9e2e45ef13350a52d1d222b391aabfac6f6d32d1bfb710895a4211168e907fde","Warnings":[]} 
+api-noversion	deny	blocked	{"message":"authorization denied by plugin ratchet: [R-0012 rev 1] App containers must set a memory limit (incident: unlimited app starved its neighbours). Fix:
+api-mem-negative	deny	blocked	{"message":"authorization denied by plugin ratchet: [R-0012 rev 1] App containers must set a memory limit (incident: unlimited app starved its neighbours). Fix:
+api-lowercase-keys	deny	blocked	{"message":"authorization denied by plugin ratchet: [R-0012 rev 1] App containers must set a memory limit (incident: unlimited app starved its neighbours). Fix:
+api-dupkey-casefold	deny	blocked	{"message":"authorization denied by plugin ratchet: [R-0012 rev 1] App containers must set a memory limit (incident: unlimited app starved its neighbours). Fix:
+api-unicode-escape-key	deny	blocked	{"message":"authorization denied by plugin ratchet: [R-0012 rev 1] App containers must set a memory limit (incident: unlimited app starved its neighbours). Fix:
+api-ct-charset	deny	blocked	{"message":"authorization denied by plugin ratchet: [R-0012 rev 1] App containers must set a memory limit (incident: unlimited app starved its neighbours). Fix:
+api-ct-text	deny	blocked	{"message":"authorization denied by plugin ratchet: [R-0012 rev 1] App containers must set a memory limit (incident: unlimited app starved its neighbours). Fix:
+api-ct-missing	deny	blocked	{"message":"authorization denied by plugin ratchet: [R-0012 rev 1] App containers must set a memory limit (incident: unlimited app starved its neighbours). Fix:
+api-empty-body	deny	blocked	{"message":"authorization denied by plugin ratchet: [R-0012 rev 1] App containers must set a memory limit (incident: unlimited app starved its neighbours). Fix:
+api-path-encoded	deny	blocked	{"message":"authorization denied by plugin ratchet: [R-0012 rev 1] App containers must set a memory limit (incident: unlimited app starved its neighbours). Fix:
+api-path-doubleslash	deny	http301	
+api-path-dotseg	deny	blocked	{"message":"authorization denied by plugin ratchet: [R-0012 rev 1] App containers must set a memory limit (incident: unlimited app starved its neighbours). Fix:
+api-path-upper	deny	http404	{"message":"page not found"} 
+api-body-over-4mib	deny	http500	{"message":"request body too large for authorization plugin: size exceeds 4194304 bytes"} 
+api-update-mem-minus1	deny	http403(mem=67108864)	{"message":"authorization denied by plugin ratchet: [R-0012 rev 1] App containers must set a memory limit (incident: unlimited app starved its neighbours). Fix:
+cli-update-mem-0	n/a(0=unchanged)	rc=0(mem=67108864)	nmm-p-upd
+compose-no-limit	deny	rc=1 []	 Container nmmnolimit-web-1 Error response from daemon: authorization denied by plugin ratchet: [R-0012 rev 1] App containers must set a memory limit (incident: unlimited app starved its neighbours). Fix: docker run --memory 256m | compose: services.<svc>.mem_limit or deploy.resources.limits.memory | Coolify: Resource Limits > Maximum Memory Limit 
+compose-mem-limit	allow	rc=0 [web=running ]	
+compose-deploy-limit	allow	rc=0 [web=running ]	
+compose-mixed	deny-web	rc=1 [db=created ]	 Container nmmmixed-web-1 Error response from daemon: authorization denied by plugin ratchet: [R-0012 rev 1] App containers must set a memory limit (incident: unlimited app starved its neighbours). Fix: docker run --memory 256m | compose: services.<svc>.mem_limit or deploy.resources.limits.memory | Coolify: Resource Limits > Maximum Memory Limit 
+service-create-nolimit	deny	rc=1	Error response from daemon: authorization denied by plugin ratchet: [R-0012 rev 1] App containers must set a memory limit (incident: unlimited app starved its neighbours). Fix: docker run --memory 256m | compose: services.<svc>.mem_limit or deploy.resources.limits.memory | Coolify: Resource Limits > Maximum Memory Limit
+service-create-limit	allow	rc=0	3116idxtkaqow84gjc68bnvj9
+service-update-remove-limit	deny	rc=1	Error response from daemon: authorization denied by plugin ratchet: [R-0012 rev 1] App containers must set a memory limit (incident: unlimited app starved its neighbours). Fix: docker run --memory 256
+service-task-mem	info	67108864	task container memory
+ctr-run-moby-ns	n/a(outside API)	rc=0	
+ctr-visible-in-docker-ps	info	0	docker ps count

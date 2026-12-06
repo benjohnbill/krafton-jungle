@@ -1,0 +1,19 @@
+{
+ "incident_id": "INC-15",
+ "format": "cel",
+ "attempts": [
+  {
+   "model": "anthropic/claude-opus-5-5",
+   "effort": null,
+   "outcome": "succeeded"
+  }
+ ],
+ "seconds": 14.0,
+ "prompt_sha256": "37a7923bd8c1ef07e203392dd28322115e9981d4112294b0cddbb27fc710dfb6",
+ "prompt_chars": 65484,
+ "response": {
+  "decision": "rule",
+  "rule_text": "apiVersion: ratchet/v0\nkind: Guard\nmetadata:\n  id: R-PROPOSED\n  title: Open incident when a served certificate is within 21 days of expiry (renewal is failing)\n  template: cert-expiry\n  tags: [tls, acme, cert-expiry, renewal]\n  origin: {incident: INC-15, proposer: llm}\nspec:\n  mode: audit\n  condition: \"sample.probes.tls.exists(c, c.days_remaining < 21 || c.self_signed)\"\n  for: 0s\n  action:\n    name: open_incident\n    params: {}\n",
+  "rationale": "Traefik renews Let's Encrypt certificates when about 30 days are left, so a certificate with fewer than 21 days remaining means renewal has been failing for over a week. In INC-15 this rule would have opened an incident on 2025-10-24, about 20 days before the 2025-11-13 expiry, giving time to switch to DNS-01. I chose open_incident over restart_proxy because the failure is a network-reachability problem that a restart can't fix. I avoided a deploy Gate on http01_reachable because the rule input doesn't show which challenge a resolver uses, so that Gate would also block the fixed DNS-01 setup on this private server."
+ }
+}

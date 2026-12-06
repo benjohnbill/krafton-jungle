@@ -1,0 +1,19 @@
+{
+ "incident_id": "INC-19",
+ "format": "rego",
+ "attempts": [
+  {
+   "model": "anthropic/claude-opus-5-5",
+   "effort": null,
+   "outcome": "succeeded"
+  }
+ ],
+ "seconds": 6.9,
+ "prompt_sha256": "bb196a5ef43c0c84c9dbebf38e3500f0811d43144955373a45fed085144de5f6",
+ "prompt_chars": 20571,
+ "response": {
+  "decision": "rule",
+  "rule_text": "package ratchet.proposal\n\nimport rego.v1\n\nmeta := {\n\t\"id\": \"R-PROPOSED\",\n\t\"kind\": \"Gate\",\n\t\"title\": \"Deny publishing DNS port 53 on all host interfaces (open resolver risk)\",\n\t\"template\": \"custom\",\n\t\"tags\": [\"security\", \"network\", \"dns\", \"open-resolver\"],\n\t\"origin\": {\"incident\": \"INC-19\", \"proposer\": \"llm\"},\n\t\"mode\": \"enforce\",\n\t\"requires_facts\": [],\n}\n\nall_interfaces(ip) if ip == \"\"\n\nall_interfaces(ip) if ip == \"0.0.0.0\"\n\nall_interfaces(ip) if ip == \"::\"\n\ndeny contains msg if {\n\tnot input.container.platform\n\tsome p in input.container.ports\n\tp.host_port == 53\n\tall_interfaces(p.host_ip)\n\tmsg := sprintf(\"Container %s publishes DNS port 53/%s on all host interfaces, which makes this server an open resolver. Bind it to a private or loopback IP (host_ip) or don't publish it.\", [input.container.name, p.protocol])\n}",
+  "rationale": "The incident started when a create request published host port 53 (tcp and udp) with an empty host_ip, which binds it to every interface. On a public VPS that makes the server an open DNS resolver. This Gate rule would have denied that deploy before any outside traffic arrived, and it still allows binding 53 to a specific private or loopback IP. Normal web apps go through the proxy and don't publish port 53, and platform containers are exempt, so false positives should be rare."
+ }
+}

@@ -1,0 +1,19 @@
+{
+ "incident_id": "INC-18",
+ "format": "cel",
+ "attempts": [
+  {
+   "model": "anthropic/claude-opus-5-5",
+   "effort": null,
+   "outcome": "succeeded"
+  }
+ ],
+ "seconds": 10.9,
+ "prompt_sha256": "5d23c4308c185e759787211ba75706714dc9618ccc0a785e30ca5df7b4928383",
+ "prompt_chars": 21774,
+ "response": {
+  "decision": "rule",
+  "rule_text": "apiVersion: ratchet/v0\nkind: Gate\nmetadata:\n  id: R-PROPOSED\n  title: Deny privileged containers and writable host-root/system bind mounts for app deploys\n  template: custom\n  tags: [security, privileged, host-mount, container-escape]\n  origin: {incident: INC-18, proposer: llm}\nspec:\n  mode: enforce\n  requiresFacts: []\n  match: \"!container.platform\"\n  validations:\n    - expression: \"!container.privileged\"\n      message: \"Privileged containers are not allowed for app deploys.\"\n    - expression: >\n        container.mounts.all(m, m.type != 'bind' || m.read_only ||\n          !(m.source == '/' || m.source == '/root' || m.source.startsWith('/root/') ||\n            m.source == '/etc' || m.source.startsWith('/etc/') ||\n            m.source == '/home' || m.source.startsWith('/home/') ||\n            m.source == '/boot' || m.source.startsWith('/boot/') ||\n            m.source == '/usr' || m.source.startsWith('/usr/')))\n      message: \"Writable bind mounts of the host root or system directories (/, /root, /etc, /home, /boot, /usr) are not allowed.\"\n  fixHint: \"Drop privileged: true and use named volumes or narrow, read-only bind mounts. If a container really needs host access, have an operator run it as a platform container.\"\n",
+  "rationale": "I'm proposing a Gate rule in enforce mode. Each attack container was a non-platform app that ran privileged and had the host's / bind-mounted with write access. That is how the attacker wrote an SSH key into root's authorized_keys. This rule would have denied both creates (d-orch-1 and d-orch-2), so no key would have been written, and the SSH login and miner install would not have happened. Normal app deploys don't need privileged mode or write access to /, /root, /etc, /home, /boot or /usr. Platform containers are exempt, and named volumes, read-only binds and other host paths (like the Docker socket) are still allowed. The rule doesn't fix the unprotected admin signup. That can't be expressed as a container rule."
+ }
+}

@@ -1,0 +1,19 @@
+{
+ "incident_id": "INC-08",
+ "format": "rego",
+ "attempts": [
+  {
+   "model": "anthropic/claude-opus-5-5",
+   "effort": null,
+   "outcome": "succeeded"
+  }
+ ],
+ "seconds": 12.8,
+ "prompt_sha256": "07d004f5f768f7f6aacf6a0fd239a3b22a0e1d51071503ef6390018e1379f16e",
+ "prompt_chars": 31787,
+ "response": {
+  "decision": "rule",
+  "rule_text": "package ratchet.proposal\n\nimport rego.v1\n\nmeta := {\n\t\"id\": \"R-PROPOSED\",\n\t\"kind\": \"Guard\",\n\t\"title\": \"Restart an app container that keeps timing out behind the proxy while still running\",\n\t\"template\": \"custom\",\n\t\"tags\": [\"hang\", \"timeout\", \"self-heal\"],\n\t\"origin\": {\"incident\": \"INC-08\", \"proposer\": \"llm\"},\n\t\"mode\": \"audit\",\n\t\"for_seconds\": 600,\n\t\"action\": {\"name\": \"restart_container\", \"params\": {\"container\": \"signal.container\"}},\n}\n\nhung(name) if {\n\tsome s in input.sample.signals\n\ts.name == \"proxy_timeout\"\n\ts.count >= 10\n\ts.container == name\n}\n\nfire if {\n\tsome c in input.sample.containers\n\tnot c.platform\n\tc.status == \"running\"\n\tc.minutes_since_deploy >= 10\n\thung(c.name)\n\tsome r in input.sample.probes.routes\n\tr.status >= 502\n\tr.status <= 504\n}\n",
+  "rationale": "This Guard fires when a running, non-platform app container has at least 10 proxy timeouts and the route check gets a 502, 503 or 504, and both conditions hold for 10 minutes. It then restarts that container. In this incident the app hung without crashing, its memory stayed flat and nothing was OOM-killed (killed for running out of memory). So no Gate on memory or deploy settings would have caught it, and the only fix that worked was a restart. Requiring the problem to last 10 minutes, and skipping containers deployed less than 10 minutes ago, should keep it from firing on brief 5xx errors or during normal deploys. Two caveats: it can't stop the first timeouts, and the samples are 30 minutes apart, so it would fire at the 15:30 sample, 30 minutes before the operator's restart at 16:00."
+ }
+}

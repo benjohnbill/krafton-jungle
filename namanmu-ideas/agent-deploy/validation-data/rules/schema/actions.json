@@ -1,0 +1,8 @@
+{
+  "description": "Action catalog for Guard rules (tiers from 07: T0 read-only, T1 reversible, T2 needs human approval, T3 forbidden). Gate and Baseline rules have no action: a Gate denies the request, a Baseline reports a violation.",
+  "T0": ["notify", "open_incident"],
+  "T1": ["restart_container", "stop_container", "rollback_to_lkg", "prune_build_cache", "prune_dangling_images", "truncate_container_log", "restart_proxy", "restore_proxy_config", "freeze_deploys"],
+  "T2_via_request_approval": ["change_memory_limit", "change_log_config", "change_domain", "rotate_secret", "expire_volume_data", "change_daemon_config", "change_healthcheck", "unpublish_port", "add_swap"],
+  "T3_forbidden": ["delete_volume", "prune_volumes", "system_prune_all", "exec_shell", "mount_host_root", "run_privileged", "kill_dockerd", "reboot_host"],
+  "known_facts": ["dns", "http01_reachable"]
+}

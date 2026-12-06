@@ -1,0 +1,19 @@
+{
+ "incident_id": "INC-08",
+ "format": "rego",
+ "attempts": [
+  {
+   "model": "anthropic/claude-opus-5-5",
+   "effort": null,
+   "outcome": "succeeded"
+  }
+ ],
+ "seconds": 11.9,
+ "prompt_sha256": "c191655cd1e521dcbd0d64d2ef04d19f10dc3d5d5b8fb9f1dbba9c99700ab7a2",
+ "prompt_chars": 31763,
+ "response": {
+  "decision": "rule",
+  "rule_text": "package ratchet.proposal\n\nimport rego.v1\n\nmeta := {\n\t\"id\": \"R-PROPOSED\",\n\t\"kind\": \"Guard\",\n\t\"title\": \"Restart laravel web container when it hangs (sustained proxy timeouts and 504s)\",\n\t\"template\": \"custom\",\n\t\"tags\": [\"hang\", \"proxy_timeout\", \"auto-restart\"],\n\t\"origin\": {\"incident\": \"INC-08\", \"proposer\": \"llm\"},\n\t\"mode\": \"audit\",\n\t\"requires_facts\": [],\n\t\"for_seconds\": 0,\n\t\"action\": {\"name\": \"restart_container\", \"params\": {\"container\": \"laravel.web.1\"}},\n}\n\nfire if {\n\tsome c in input.sample.containers\n\tc.name == \"laravel.web.1\"\n\tnot c.platform\n\tc.status == \"running\"\n\tc.minutes_since_deploy >= 10\n\tsome s in input.sample.signals\n\ts.name == \"proxy_timeout\"\n\ts.container == c.name\n\ts.count >= 10\n\tsome r in input.sample.probes.routes\n\tr.host == \"app.example.com\"\n\tr.status in {0, 502, 504}\n}",
+  "rationale": "The data never shows the cause. Memory, CPU and disk stay flat, and there is no OOM. All the record shows is that the Laravel container stops answering while still running: 22 proxy timeouts per sample, 504s on the route probe, and a manual restart that fixed it. This rule can't prevent the hang, but it acts on it automatically: it restarts the container as soon as one sample shows both many proxy timeouts and a failing route probe. Without it, the operator restarted by hand about an hour after the timeouts began. Normal operation never shows proxy timeouts together with 504s (or no response) for that route, so it shouldn't fire on healthy samples. It starts in audit mode so it can be checked before enforcing."
+ }
+}

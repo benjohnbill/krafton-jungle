@@ -1,0 +1,19 @@
+{
+ "incident_id": "INC-02",
+ "format": "cel",
+ "attempts": [
+  {
+   "model": "anthropic/claude-opus-5-5",
+   "effort": null,
+   "outcome": "succeeded"
+  }
+ ],
+ "seconds": 11.1,
+ "prompt_sha256": "dc48766031a6f4bacbba72c5befbc5644cb1ba660c12de6f21227c0d8a091611",
+ "prompt_chars": 57944,
+ "response": {
+  "decision": "rule",
+  "rule_text": "apiVersion: ratchet/v0\nkind: Guard\nmetadata:\n  id: R-PROPOSED\n  title: Volume-driven disk growth needs approval to expire builder state before disk fills\n  template: custom\n  tags: [disk, volumes, buildkit, builder, cache]\n  origin: {incident: INC-02, proposer: llm}\nspec:\n  mode: audit\n  condition: \"sample.host.disk_used_pct >= 70.0 && sample.docker.volumes_bytes > host.disk_total_bytes / 4\"\n  for: 0s\n  action:\n    name: request_approval\n    params:\n      proposed: expire_volume_data\n      volume: buildx_buildkit_coolify-railpack0_state\n      container: buildx_buildkit_coolify-railpack0\n      reason: \"Docker volumes are over 25% of the disk and the disk is over 70% full; the buildkit state volume grows without a GC limit\"",
+  "rationale": "What filled the disk was the buildkit state volume, which shows up in volumes_bytes. build_cache_bytes stayed at about 0.4 GB the whole time, so the existing cleanup at 80% (and prune_build_cache) could not free any space, as the log shows. This rule watches the metric that actually grew. It would first have fired on 2026-06-09, when the disk was about 71% full and volumes were about 42 GB, which is roughly two weeks before builds failed at 90.67%. Normally volumes were about 5 GB, under a quarter of the 120 GB disk, so normal operation won't trigger it. Expiring volume data deletes cached state, so the action asks a human to approve it instead of running automatically."
+ }
+}

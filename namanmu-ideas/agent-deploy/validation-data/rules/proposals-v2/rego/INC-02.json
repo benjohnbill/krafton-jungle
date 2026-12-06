@@ -1,0 +1,19 @@
+{
+ "incident_id": "INC-02",
+ "format": "rego",
+ "attempts": [
+  {
+   "model": "anthropic/claude-opus-5-5",
+   "effort": null,
+   "outcome": "succeeded"
+  }
+ ],
+ "seconds": 11.9,
+ "prompt_sha256": "0fb3a9ae1a7a99e470ec6a2ed9544e59f7de83185d7109b5ea720a102adababb",
+ "prompt_chars": 57961,
+ "response": {
+  "decision": "rule",
+  "rule_text": "package ratchet.proposal\n\nimport rego.v1\n\nmeta := {\n\t\"id\": \"R-PROPOSED\",\n\t\"kind\": \"Guard\",\n\t\"title\": \"Disk pressure that build-cache pruning cannot relieve opens an incident\",\n\t\"template\": \"custom\",\n\t\"tags\": [\"disk\", \"buildkit\", \"volumes\"],\n\t\"origin\": {\"incident\": \"INC-02\", \"proposer\": \"llm\"},\n\t\"mode\": \"audit\",\n\t\"requires_facts\": [],\n\t\"for_seconds\": 0,\n\t\"action\": {\"name\": \"open_incident\", \"params\": {\"reason\": \"disk >= 85% and build cache is too small for pruning to help; check volumes such as the buildx builder state\"}},\n}\n\nfire if {\n\tinput.sample.host.disk_used_pct >= 85\n\tinput.sample.docker.build_cache_bytes * 20 < input.host.disk_total_bytes\n}\n",
+  "rationale": "The space went into the Railpack builder's buildx state volume, not the Docker build cache, which stayed at about 0.4 GB. So pruning the build cache (and the platform's 80% cleanup) could not help. The input has no per-volume sizes or builder GC settings, so a gate or an automatic cleanup cannot target the real cause; the strongest safe action is opening an incident (always allowed). It fires when the disk is at least 85% full and the build cache is under 5% of the disk. On this incident's daily samples that first happens on 2026-06-19, four days before builds failed with \"no space left on device\", leaving time to prune the builder by hand and add GC limits. A normal server stays well below 85%, so it should not fire in day-to-day running. It is in audit mode; you'd need to switch it to enforce before it actually opens incidents."
+ }
+}

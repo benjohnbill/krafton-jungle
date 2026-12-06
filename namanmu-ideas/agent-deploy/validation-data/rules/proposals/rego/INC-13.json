@@ -1,0 +1,19 @@
+{
+ "incident_id": "INC-13",
+ "format": "rego",
+ "attempts": [
+  {
+   "model": "anthropic/claude-opus-5-5",
+   "effort": null,
+   "outcome": "succeeded"
+  }
+ ],
+ "seconds": 9.6,
+ "prompt_sha256": "529f78f2731aedfb79d871efe5c7e464e7bd34e5a6aa1e6afc2bb94144d18510",
+ "prompt_chars": 21200,
+ "response": {
+  "decision": "no_rule",
+  "rule_text": "",
+  "rationale": "There was no deploy behind this incident. The user changed DNS at their provider to put the domain behind a CDN, so no Gate could have caught it. All samples look normal (routes return 200, no signals, no proxy config errors). The websocket upgrade failures between the CDN and the server match no available signal, so a Guard had nothing to fire on. A DNS check that denies domains not resolving to this server would block valid CDN-fronted setups and would only run on deploys anyway. The fix is to enable websockets at the CDN or reach the panel through a domain that points straight to the server."
+ }
+}

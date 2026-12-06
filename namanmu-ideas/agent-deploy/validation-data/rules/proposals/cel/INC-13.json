@@ -1,0 +1,19 @@
+{
+ "incident_id": "INC-13",
+ "format": "cel",
+ "attempts": [
+  {
+   "model": "anthropic/claude-opus-5-5",
+   "effort": null,
+   "outcome": "succeeded"
+  }
+ ],
+ "seconds": 4.7,
+ "prompt_sha256": "d2c032dbd939692cbd364fc31a99a6881534d5547bd647e6042934c3eb18b423",
+ "prompt_chars": 21183,
+ "response": {
+  "decision": "no_rule",
+  "rule_text": "",
+  "rationale": "The trigger was an outside change: the user moved the domain's DNS behind a CDN, and the CDN broke the websocket upgrade. No container create or deploy happened, so a Gate rule, including the domain-preflight DNS check, would never have run. Every metric sample looks normal: route probes return 200, there are no signals, and no proxy or TLS errors. The input schema has no websocket probe and no per-sample DNS fact, so no Guard condition could tell this incident apart from normal operation without firing all the time. The fix belongs in the platform itself, either a websocket health probe or a warning when DNS changes, not in a rule this format can express."
+ }
+}

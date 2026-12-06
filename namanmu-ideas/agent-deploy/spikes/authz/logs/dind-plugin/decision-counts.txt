@@ -1,0 +1,3 @@
+single decisions: 1176 (allow=false: 646)
+eval decisions: 2122 (allow=false: 685)
+front decisions: 2124 (allow=false: 688)

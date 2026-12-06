@@ -1,0 +1,19 @@
+{
+ "incident_id": "INC-05",
+ "format": "cel",
+ "attempts": [
+  {
+   "model": "anthropic/claude-opus-5-5",
+   "effort": null,
+   "outcome": "succeeded"
+  }
+ ],
+ "seconds": 10.4,
+ "prompt_sha256": "d6b4e8aa6e1065a728e24d0408355548e09eb380aa9e98623cb301a9103417b8",
+ "prompt_chars": 42530,
+ "response": {
+  "decision": "rule",
+  "rule_text": "apiVersion: ratchet/v0\nkind: Guard\nmetadata:\n  id: R-PROPOSED\n  title: Disk pressure driven by volume data - request approval to expire volume data\n  template: custom\n  tags: [disk, volumes, database, binlog]\n  origin: {incident: INC-05, proposer: llm}\nspec:\n  mode: audit\n  condition: \"sample.host.disk_used_pct >= 80.0 && sample.docker.volumes_bytes >= host.disk_total_bytes / 2\"\n  for: 0s\n  action:\n    name: request_approval\n    params:\n      proposed: expire_volume_data\n      reason: \"Disk is above 80% and Docker volumes use at least half of it (for example, database binlogs). Review and free the data before writes start failing.\"\n",
+  "rationale": "MySQL binlogs in a volume grew about 3.5 GB a day. Disk use first crossed 80% on 2026-06-04, when volumes held about 57 GB, five days before the disk filled and the site returned 502. The template action, pruning the build cache, would not have helped because the build cache was empty; this rule instead asks a human to approve expiring volume data, the same fix that was done by hand. It only fires when disk use is high and volumes are the main cause, so normal deploys and normal operation won't set it off. I set the wait to 0s because samples here come once a day, and the action only asks for approval, so firing on a single sample is safe."
+ }
+}

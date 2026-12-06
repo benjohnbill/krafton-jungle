@@ -1,0 +1,19 @@
+{
+ "incident_id": "INC-15",
+ "format": "rego",
+ "attempts": [
+  {
+   "model": "anthropic/claude-opus-5-5",
+   "effort": null,
+   "outcome": "succeeded"
+  }
+ ],
+ "seconds": 10.3,
+ "prompt_sha256": "4b00355c62acf7bfa299581f8c45e8e09f4aeb882d5952d58d5dc32ed5ec72cc",
+ "prompt_chars": 65525,
+ "response": {
+  "decision": "rule",
+  "rule_text": "package ratchet.proposal\n\nimport rego.v1\n\nmeta := {\n\t\"id\": \"R-PROPOSED\",\n\t\"kind\": \"Guard\",\n\t\"title\": \"Open an incident when a served TLS certificate is within 14 days of expiry or the proxy default cert is served\",\n\t\"template\": \"cert-expiry\",\n\t\"tags\": [\"tls\", \"acme\", \"cert-expiry\"],\n\t\"origin\": {\"incident\": \"INC-15\", \"proposer\": \"llm\"},\n\t\"mode\": \"audit\",\n\t\"requires_facts\": [],\n\t\"for_seconds\": 0,\n\t\"action\": {\"name\": \"open_incident\", \"params\": {}},\n}\n\nfire if {\n\tsome c in input.sample.probes.tls\n\tc.days_remaining < 14\n}\n\nfire if {\n\tsome c in input.sample.probes.tls\n\tc.self_signed\n}\n",
+  "rationale": "I'm proposing the cert-expiry Guard, but with open_incident as the action instead of restart_proxy. On this server port 80 can't be reached from the internet, so restarting the proxy would not have renewed the certificate. Only a person can fix it, by switching to the DNS-01 challenge. In this incident the rule would have fired on 2025-10-31, when the probe showed 13 days left, about two weeks before browsers showed the expired-certificate error. Let's Encrypt certificates normally renew with about 30 days left, so a healthy setup should never get under 14 days and the rule shouldn't fire in normal operation. I didn't use a deploy-time Gate on http01_reachable because the rule can't tell which challenge type a certresolver uses, so it would also block valid DNS-01 setups on private hosts, including the fix used here."
+ }
+}

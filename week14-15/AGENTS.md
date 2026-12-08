@@ -6,6 +6,8 @@ Two team assignments over two weeks. First `mnist`: a two-layer MNIST classifier
 
 This file is the personal layer. It sits above the team repositories, so no teammate's clone has it.
 
+Glossary: this folder keeps its own `GLOSSARY.md` for personal terms. It replaces the global one-root-glossary rule (harness-pattern.md § Terminology): the folder sits above two team repositories and has its own entry file (user decided 2026-12-08).
+
 ## Mode
 
 Course words (LMS `learning/1325`, read 2026-11-26): "AI는 개념 이해, PyTorch API 확인, 자신이 작성한 코드의 오류 메시지 해석에 사용할 수 있습니다. TODO 함수 전체 구현이나 테스트 정답 코드를 생성해 붙여 넣는 용도로는 사용하지 않습니다. 받은 설명은 작은 tensor나 테스트로 직접 검증하고 REPORT.md의 "참고와 AI 사용"에 기록합니다."

@@ -1,8 +1,7 @@
 ---
-scope: This workspace and its descendants during Krafton Jungle
-role: Entry point for every agent CLI (Claude Code reads it through the CLAUDE.md shim); routes to shared and repository-specific instructions
-truth: Referenced policies define behavior; source and build files define current implementation
-updated: 2026-11-24
+scope: This workspace and its descendants during Krafton Jungle. The entry point for every agent CLI (Claude Code reads it through the CLAUDE.md shim); routes to shared and repository-specific instructions
+authority: Referenced policies define behavior; source and build files define current implementation
+decided: 2026-11-24
 ---
 
 # Krafton Jungle workspace

@@ -27,20 +27,17 @@ Course words (LMS `learning/1325`, read 2026-11-26): "AI는 개념 이해, PyTor
 - Spoiler list: none. Quote the statements, `HINTS.md`, and the book source freely (user said 2026-11-26).
 - Sheets (`mnist`): `notes/sheets/mnist/<stage>.md`. Glossary: the site glossary, `../benjohnbill.github.io/GLOSSARY.md`: § "Neural networks (week14-15)" for `mnist`, and § "LLM (week14-15)" for `LLM-from-scratch`. It is the one source for the pages and for this work (user decided 2026-12-03).
 
-## LLM plan (grilling, user approved 2026-12-01)
+## LLM plan (user decided 2026-12-08)
 
-The coach's direction outranks LMS fidelity: study when a device is used, by running it, plotting the problem, and choosing the fix. Tests still gate `main`, so the TODOs are the floor, not the focus.
+Tests still gate `main`, so the TODOs are the floor. The work above them has three stages, to be clean by the morning of 2026-12-10 (presentation 13:00, 4 minutes, from the team `README.md`):
 
-- **P0**: the 12 TODOs pass; he can place each TODO in the README flow in one line; Smoke and Light runs; `REPORT.md`. Math goes as far as following shapes.
-- **P1**: hyperparameter experiments, each written as problem → device → result: (a) `learning_rate` and the loss curve, (b) model size and the train–val gap, (c) `drop_rate` and `weight_decay` against that gap, (d) `temperature` and `top_k` in generation, (e) which layers to freeze in fine-tuning. Cut order is decided on Day 7.
-- **P2**: one-line definitions: softmax, GELU, LayerNorm internals, byte-level UTF-8 details, AdamW, `grad_clip`. **P3**: backprop derivations for attention and LayerNorm, Basic on CPU to the end, KV cache, instruction tuning, the Karpathy 3.5-hour talk.
-- A tier is a draft: a P2 item moves to P1 when an experiment breaks its definition.
-- Definitions: one line in the site glossary (see "Glossary" above), enough to predict an experiment result. When an experiment breaks one, overwrite it; the old definition and why it broke go in that day's page.
-- Schedule: transcription of Day 2–7 by 2026-12-05; 2026-12-06 to 12-09 for P1 experiments and `REPORT.md`. Presentation 2026-12-10. On a transcription day, check only one sentence per part: what problem appears without it.
-- No transcription sheet for `LLM-from-scratch`. `selfcheck.py` shows progress. Open questions go in `notes/llm-questions.md`, each with the Day whose code answers it. Work on a question after he passes that Day. His one-line answer goes on that day's page.
-- Experiment code and PNG figures: `LLM-from-scratch/experiments/` on `CJG`, so teammates can rerun them and `REPORT.md` §4 can use them.
-- Daily sharing: one page per Day, `notes/pages/llm-daily/`. The agent writes it at close and publishes it on Pages. Page shape, build, and publish steps: `notes/pages/llm-daily/README.md`.
-- PRs: open one only when the team picks an implementation to merge. Daily sharing is the Pages URL in Slack.
+1. Experiments on our own Light model. He names each complaint a Problem (1 byte fragments, 2 no answers, 3 repetition, 4 next-token guessing) and runs the loop that `memory/experiment-ownership.md` describes. Logs go in `LLM-from-scratch/experiments/logs/` (his words, one file per revision). Code, results, and figures go in `experiments/` on `CJG`.
+2. Load pretrained KoGPT2 into our `GPTModel` and compare with stage 1.
+3. Make it conversational. He decides how to judge answers after he reads real outputs.
+
+"Problem 1" and "P1" are not the same thing: P0–P3 in `GLOSSARY.md` are study-priority tiers.
+
+- Daily sharing: one page per Day, `notes/pages/llm-daily/` (shape, build, publish: its `README.md`). PRs only when the team picks an implementation to merge.
 
 ## Environment
 

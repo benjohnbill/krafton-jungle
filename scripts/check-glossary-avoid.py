@@ -68,8 +68,9 @@ def load_reply_reader():
 
 
 def avoid_words(glossary_text):
-    """Hangul _Avoid_ words without a qualifier, from the LLM section."""
-    words = []
+    """Hangul _Avoid_ words without a qualifier, from the LLM section, each mapped to its term."""
+    words = {}
+    term = None
     in_section = False
     for line in glossary_text.splitlines():
         if line.startswith(SECTION):
@@ -77,13 +78,18 @@ def avoid_words(glossary_text):
             continue
         if in_section and line.startswith("##"):
             break
-        if not in_section or not line.startswith("_Avoid_:"):
+        if not in_section:
+            continue
+        heading = re.match(r"\*\*(.+?)\*\*:", line)
+        if heading:
+            term = heading.group(1)
+        if not line.startswith("_Avoid_:"):
             continue
         for item in line[len("_Avoid_:") :].split(","):
             word = item.strip()
             if "(" in word or not re.search(HANGUL, word):
                 continue
-            words.append(word)
+            words.setdefault(word, term)
     return words
 
 
@@ -151,14 +157,14 @@ def main():
     found = find_avoided(text, words)
     if not found:
         return
+    pairs = ", ".join(f"{word} → {words[word]}" for word in found)
     print(
         json.dumps(
             {
                 "decision": "block",
                 "reason": (
-                    f"{where} glossary _Avoid_ words: {', '.join(found)}. "
-                    "Use the glossary term instead (benjohnbill.github.io/GLOSSARY.md, "
-                    f'"LLM (week14-15)"). {retry}'
+                    f"{where} glossary _Avoid_ words. Replace each with its glossary term "
+                    f'(benjohnbill.github.io/GLOSSARY.md, "LLM (week14-15)"): {pairs}. {retry}'
                 ),
             },
             ensure_ascii=False,
@@ -169,15 +175,20 @@ def main():
 def self_test():
     glossary = (
         "### LLM (week14-15)\n"
+        "**key**:\n"
         "_Avoid_: 키\n"
+        "**seed spread**:\n"
         "_Avoid_: 흔들림, 오차, 노이즈\n"
+        "**sample**:\n"
         "_Avoid_: 조각 (for a sample), 샘플\n"
+        "**tokens seen**:\n"
         "_Avoid_: 학습량 (alone), test loss\n"
         "### Other\n"
         "_Avoid_: 모양\n"
     )
     words = avoid_words(glossary)
-    assert words == ["키", "흔들림", "오차", "노이즈", "샘플"], words
+    assert list(words) == ["키", "흔들림", "오차", "노이즈", "샘플"], words
+    assert words["흔들림"] == "seed spread" and words["샘플"] == "sample", words
     cases = [
         ("seed 흔들림이 커요.", ["흔들림"]),
         ("모델 키우기를 했어요.", []),

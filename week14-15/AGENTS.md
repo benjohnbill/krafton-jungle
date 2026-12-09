@@ -38,6 +38,7 @@ Tests still gate `main`, so the TODOs are the floor. The work above them has thr
 "Problem 1" and "P1" are not the same thing: P0–P3 in `GLOSSARY.md` are study-priority tiers.
 
 - Daily sharing: one page per Day, `notes/pages/llm-daily/` (shape, build, publish: its `README.md`). PRs only when the team picks an implementation to merge.
+- Presentation README (`LLM-from-scratch/README.md` on `CJG`): look at each change with `../scripts/preview-gh-markdown.py <file>` before showing it to him. GitHub drops some HTML and restyles the rest, so the source does not show the page.
 
 ## Environment
 

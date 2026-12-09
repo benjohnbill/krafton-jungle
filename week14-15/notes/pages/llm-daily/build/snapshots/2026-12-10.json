@@ -1,0 +1,101 @@
+[
+ {
+  "db/id": 2786,
+  "block/title": "안녕?\n\n2 tokens: [‘▁안녕‘, ‘?’]\nnext-token top 5:\n10.0%  ‘“\\n’\n6.1%  ‘!’\n5.8%  ‘“’\n5.3%  ‘?’\n2.7%  ‘▁’\n\n(greedy) 안녕?”\n“그럼, 그건 뭐야?”\n“그럼, 그건 뭐야?”\n“그럼, 그건 뭐야?”\n“그럼, 그건 뭐야?\n\n(t=0.5) 안녕?!!!!!!!!!!!!!\n아니면 뭔가...\n파이팅!!!!!!!!!!!!!!!!!\n\n옹알이를 할 줄 아니..?\n\n8 tokens: [‘▁옹‘, ‘알’, ‘이를‘, ‘▁할‘, ‘▁줄‘, ‘▁아니‘, ‘..‘, ‘?’]\nnext-token top 5:\n19.1%  ‘?’\n9.6%  ‘!’\n6.3%  ‘?\\n’\n5.8%  ‘▁’\n4.6%  ‘!\\n’\n\n(greedy) 옹알이를 할 줄 아니..?????????????????????????????????????????\n\n(t=0.5) 옹알이를 할 줄 아니..?!!!!!\n#미롱이 #미롱이 #반려견 #강아지 #강아지스타그램 #곰돌이컷 #포메라니안\n\n너는 어떤 걸로 학습된 모델이니?\n\n10 tokens: [‘▁너‘, ‘는’, ‘▁어떤‘, ‘▁걸‘, ‘로’, ‘▁학습‘, ‘된’, ‘▁모델‘, ‘이니‘, ‘?’]\nnext-token top 5:\n29.6%  ‘“\\n’\n7.4%  ‘“’\n4.6%  ‘“라고’\n2.0%  ‘“라는’\n1.8%  “’”\n\n(greedy) 너는 어떤 걸로 학습된 모델이니?”\n“그럼, 그건 뭐지?”\n“그럼, 그건 뭐지?”\n“그럼, 그건 뭐지?”\n“그럼, 그건 뭐지?\n\n(t=0.5) 너는 어떤 걸로 학습된 모델이니?”\n“그냥, 그냥, 그냥, 그냥, 그냥, 그냥, 그냥, 그냥, 그냥, 그냥, 그냥, 그냥, 그냥, 그냥, 그냥, 그냥, 그냥, 그냥, 그냥",
+  "logseq.property.code/lang": "Plain Text"
+ },
+ {
+  "db/id": 2787,
+  "block/title": ""
+ },
+ {
+  "db/id": 2781,
+  "block/title": "1. greedy를 쓰니까, 오히려 val loss가 낮아서(1등의 확률이 공고해서), 반복률이 사실상 거의 100%가 되어버리네. 심지어 temperature 0.5로 해도, 반복률이 꽤 상당하고. 근데, 꽤 신긴한건 greedy에서 \"한 글자를 반복\"하는게 아니라, \"한 문장이나 단어를 반복\"하는 사례가 꽤 많다는거? 이건 꽤 많이 궁금하긴 한데."
+ },
+ {
+  "db/id": 2788,
+  "block/title": ""
+ },
+ {
+  "db/id": 2782,
+  "block/title": "2. character는 전부 다 온전하고. broken 된거 없이. 이건, 아마 vocab size가 충분하다는 이유로 해석이 되겠지."
+ },
+ {
+  "db/id": 2790,
+  "block/title": ""
+ },
+ {
+  "db/id": 2783,
+  "block/title": "3. val loss가 상당히 낮아. 10%, 20%, 30% 정도가 1등 확률로 예측이 될 정도니까."
+ },
+ {
+  "db/id": 2791,
+  "block/title": ""
+ },
+ {
+  "db/id": 2784,
+  "block/title": "4. 다만, 여전히 질문에 답을 하지는 않아. 그렇게 학습을 받지는 않았으니까."
+ },
+ {
+  "db/id": 2792,
+  "block/title": ""
+ },
+ {
+  "db/id": 2793,
+  "block/title": "Ablation Study",
+  "logseq.property/heading": 2,
+  "block/children": [
+   {
+    "db/id": 2794,
+    "block/title": "`dropout`",
+    "logseq.property/heading": 3,
+    "block/children": [
+     {
+      "db/id": 2799,
+      "block/title": "`loss가 높아지는 이유` : 없으면 모델이 학습 글을 외워버린다. '특정 루트를 외워버림'",
+      "block/children": [
+       {
+        "db/id": 2802,
+        "block/title": "`repetition rate가 낮아지는 이유` :",
+        "block/children": [
+         {
+          "db/id": 2800,
+          "block/title": "더 확신하면서 골라서?"
+         },
+         {
+          "db/id": 2801,
+          "block/title": "가장 흔한 `token`을 더 자주 써서?"
+         },
+         {
+          "db/id": 2803,
+          "block/title": "=> 모름"
+         }
+        ]
+       }
+      ]
+     },
+     {
+      "db/id": 2804,
+      "block/title": "Ba"
+     }
+    ]
+   },
+   {
+    "db/id": 2795,
+    "block/title": "`LayerNorm`"
+   },
+   {
+    "db/id": 2796,
+    "block/title": "`Shortcut`"
+   },
+   {
+    "db/id": 2797,
+    "block/title": "`Parameter`"
+   },
+   {
+    "db/id": 2798,
+    "block/title": ""
+   }
+  ]
+ }
+]

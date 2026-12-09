@@ -1,0 +1,5 @@
+{
+  "source_page": "LLM day - Presentation",
+  "spell": {"됀다": "된다", "tran loss": "train loss", "voca_size": "vocab_size"},
+  "evidence": {"2569": "#p1", "2608": "#p2", "2678": "#p2", "2592": "#p3", "2687": "#p3", "2770": "#ablation"}
+}

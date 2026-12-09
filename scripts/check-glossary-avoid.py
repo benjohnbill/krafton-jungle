@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Stop hook: block a week14-15 reply that uses an _Avoid_ word of the LLM glossary.
+"""Stop and ask-form hook: block week14-15 text that uses an _Avoid_ word of the LLM glossary.
 
 Rule: the site glossary (benjohnbill.github.io/GLOSSARY.md, section "LLM (week14-15)")
 is the one source of terms for this work (week14-15/AGENTS.md, "Glossary"). Each entry's
@@ -13,10 +13,13 @@ word and, after it, either a non-Hangul character or a Korean particle ("흔들�
 "키우기" does not match "키"). Text in code fences, inline code, block quotes, and double
 quotes is skipped: quoting his own words is allowed.
 
-Input: the Stop hook JSON on stdin. Acts only when cwd is under week14-15.
+Input: the Stop hook JSON on stdin (the reply), or the PreToolUse JSON of an omp `ask`
+call (the form; run.py passes its HTML as tool_input.text, and <pre> and <code> blocks
+count as quotes). Acts only when cwd is under week14-15.
 Self-test: check-glossary-avoid.py --test
 """
 
+import html
 import importlib.util
 import json
 import os
@@ -110,6 +113,17 @@ def find_avoided(text, words):
     return found
 
 
+VERBATIM = re.compile(r"<(pre|code)\b[^>]*>.*?</\1>", re.S | re.I)
+TAG = re.compile(r"<[^>]+>")
+
+
+def form_text(form_html):
+    """The words a user reads in an ask form, without <pre> and <code> blocks."""
+    text = VERBATIM.sub(" ", form_html)
+    text = TAG.sub("\n", text)
+    return html.unescape(text)
+
+
 def main():
     hook_input = json.load(sys.stdin)
     if hook_input.get("stop_hook_active"):
@@ -119,15 +133,22 @@ def main():
         return
     if not os.path.exists(GLOSSARY):
         return
-    reply = hook_input.get("last_assistant_message")
-    if not isinstance(reply, str):
-        path = hook_input.get("transcript_path")
-        if not path or not os.path.exists(path):
-            return
-        reply = load_reply_reader()(path)
+    if hook_input.get("hook_event_name") == "PreToolUse":
+        text = form_text((hook_input.get("tool_input") or {}).get("text", ""))
+        where = "This ask form uses"
+        retry = "Send the form again with the glossary terms."
+    else:
+        text = hook_input.get("last_assistant_message")
+        if not isinstance(text, str):
+            path = hook_input.get("transcript_path")
+            if not path or not os.path.exists(path):
+                return
+            text = load_reply_reader()(path)
+        where = "Your last reply uses"
+        retry = "Send the reply again, corrected, and say in one line that it replaces the last one."
     with open(GLOSSARY, encoding="utf-8") as glossary:
         words = avoid_words(glossary.read())
-    found = find_avoided(reply, words)
+    found = find_avoided(text, words)
     if not found:
         return
     print(
@@ -135,10 +156,9 @@ def main():
             {
                 "decision": "block",
                 "reason": (
-                    f"Your last reply uses glossary _Avoid_ words: {', '.join(found)}. "
+                    f"{where} glossary _Avoid_ words: {', '.join(found)}. "
                     "Use the glossary term instead (benjohnbill.github.io/GLOSSARY.md, "
-                    '"LLM (week14-15)"). Send the reply again, corrected, and say in one '
-                    "line that it replaces the last one."
+                    f'"LLM (week14-15)"). {retry}'
                 ),
             },
             ensure_ascii=False,
@@ -173,6 +193,15 @@ def self_test():
     for text, expected in cases:
         got = find_avoided(text, words)
         assert got == expected, (text, got, expected)
+    form_cases = [
+        ("<p>seed 흔들림이 커요.</p>", ["흔들림"]),
+        ("<pre>내 문장: 흔들림이 커</pre><p>seed spread</p>", []),
+        ("<label><input name='x'> 오차&nbsp;범위</label>", ["오차"]),
+        ("<p><code>오차</code>는 코드</p>", []),
+    ]
+    for form, expected in form_cases:
+        got = find_avoided(form_text(form), words)
+        assert got == expected, (form, got, expected)
     print("self-test ok")
 
 

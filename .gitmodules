@@ -52,3 +52,6 @@
 [submodule "week14-15/LLM-from-scratch"]
 	path = week14-15/LLM-from-scratch
 	url = https://github.com/jonggeonyu/LLM-from-scratch.git
+[submodule "week16/ai-board-helper"]
+	path = week16/ai-board-helper
+	url = https://github.com/benjohnbill/ai-board-helper.git
